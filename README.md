@@ -12,6 +12,10 @@ Alt innhold (program, restauranter, overnatting, transport, praktisk info og sje
 
 Ser siden tom ut etter en endring, er det nesten alltid et innrykk eller et kolon som mangler anførselstegn. Siden viser da en gul feilmelding øverst.
 
+## Oppsettet
+
+Kartet ligger rett under plakaten. Resten er delt i grupper (Turen, Mat og drikke, Ut på byen, Utforsk, Før vi drar) med seksjoner som er lukket til man trykker på dem. Bare programmet er åpent fra start. Raden med knapper under logoen hopper rett til en seksjon og åpner den.
+
 ## Kartet
 
 Kartet (OpenStreetMap) viser automatisk alle steder i `innhold.yml` som har en adresse. Posisjonen slås opp fra adressen første gang siden åpnes på en telefon.
