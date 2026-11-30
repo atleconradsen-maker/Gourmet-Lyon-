@@ -98,19 +98,6 @@ section{padding-block:56px;border-top:1px solid var(--line)}
 .stay .card h3{font-size:1.5rem}
 .stay ul{margin:0;padding-left:18px;font-size:.93rem;display:grid;gap:4px}
 
-/* map */
-.mapbox{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:24px;align-items:start}
-.map{background:var(--land);border:1px solid var(--line);border-radius:14px;padding:8px}
-.map svg{width:100%;height:auto;display:block}
-.legend{list-style:none;margin:0;padding:0;display:grid;gap:8px}
-.legend li{display:grid;grid-template-columns:28px 1fr;gap:10px;align-items:start;font-size:.92rem}
-.legend .pin{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-family:var(--f-mono);font-size:.75rem;color:var(--bg);background:var(--gamay)}
-.legend .pin.home{background:var(--saone)}
-.legend .pin.beer{background:var(--gold)}
-.legend a{color:var(--ink);text-decoration:none;font-weight:600}
-.legend a:hover{color:var(--gamay)}
-.legend small{display:block;color:var(--muted)}
-
 /* transport */
 .legs{display:grid;gap:12px}
 .leg{display:grid;grid-template-columns:150px 1fr auto;gap:16px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 18px}
@@ -151,7 +138,7 @@ footer img{height:40px;filter:var(--logo-filter);opacity:.8}
 @media (max-width:760px){
   .nav ul{display:none}
   .facts{grid-template-columns:1fr 1fr}
-  .stay,.mapbox,.lex{grid-template-columns:1fr}
+  .stay,.lex{grid-template-columns:1fr}
   .prac{grid-template-columns:1fr}
   .leg{grid-template-columns:minmax(0,1fr);gap:4px}
   .leg .dur{white-space:normal}
@@ -244,3 +231,35 @@ footer img{height:40px;filter:var(--logo-filter);opacity:.8}
 .lokal-rad span{color:var(--ink);font-size:.93rem}
 .lokal-tips{padding-top:14px;font-size:.95rem}
 @media (max-width:560px){.lokal-rad{grid-template-columns:1fr;gap:2px}}
+
+/* interaktivt kart */
+.kart-utsnitt,.kart-filter{display:flex;flex-wrap:wrap;gap:8px}
+.kart-utsnitt{margin-bottom:12px}
+.kart-utsnitt button,.kart-filter button{font:inherit;font-size:.88rem;font-weight:600;min-height:40px;padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;gap:8px}
+.kart-utsnitt button.på{background:var(--saone);border-color:var(--saone);color:var(--bg)}
+.kart-filter{margin-top:14px}
+.kart-filter i{width:12px;height:12px;border-radius:50%;background:var(--c);flex:none}
+.kart-filter small{font-family:var(--f-mono);color:var(--muted);font-size:.75rem}
+.kart-filter button[aria-pressed="false"]{opacity:.55}
+.kart-filter button[aria-pressed="false"] i{background:transparent;box-shadow:inset 0 0 0 2px var(--c)}
+.kart-status{color:var(--muted);font-size:.88rem;margin-top:10px}
+.kart-status:empty{display:none}
+.lkart-boks{position:relative}
+.lkart{height:min(70vh,560px);min-height:360px;border-radius:14px;border:1px solid var(--line);background:var(--land);z-index:0}
+.lkart-hint{position:absolute;inset:auto 0 16px;margin:auto;width:max-content;padding:8px 14px;border-radius:999px;background:rgba(29,26,25,.82);color:#fff;font-size:.85rem;font-weight:600;z-index:500;cursor:pointer}
+.nal span{display:grid;place-items:center;width:100%;height:100%;border-radius:50%;background:var(--c);border:2px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.45)}
+.nal svg{width:62%;height:62%;fill:#fff}
+.leaflet-container{font-family:var(--f-body)}
+.leaflet-popup-content{margin:14px 16px}
+.pop{display:grid;gap:3px;font-size:.88rem;line-height:1.4}
+.pop b{font-family:var(--f-display);font-size:1.15rem}
+.pop-kat{font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;font-weight:600;color:var(--gamay)}
+.pop-type,.pop-adr{color:var(--muted)}
+.pop-nar{font-family:var(--f-mono);font-size:.78rem;color:var(--gamay)}
+.pop-knapper{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.pop .mapbtn{min-height:36px;padding:6px 12px;font-size:.82rem}
+.leaflet-popup-content-wrapper,.leaflet-popup-tip{background:var(--surface);color:var(--ink)}
+.leaflet-container a.leaflet-popup-close-button{color:var(--muted)}
+.pop a.mapbtn{color:var(--ink)}.pop a.mapbtn.primary{color:var(--bg)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .leaflet-tile-pane{filter:invert(1) hue-rotate(180deg) brightness(.85) contrast(.9)}}
+:root[data-theme="dark"] .leaflet-tile-pane{filter:invert(1) hue-rotate(180deg) brightness(.85) contrast(.9)}
