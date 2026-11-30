@@ -90,9 +90,9 @@ program:
       - { tid: "11:45", tittel: Uber til flyplassen, sted: "Aéroport Lyon-Saint Exupéry", tekst: "Ca. 35–45 min, så vi er der rundt 12:30. Alternativ: Rhônexpress fra Part-Dieu, ca. 30 min." }
       - { tid: "14:40", tittel: "Fly hjem, DY 1455", sted: "Aéroport Lyon-Saint Exupéry", tekst: "Norwegian til Gardermoen, lander 17:10. Vær på flyplassen senest 12:40." }
 
-# Spisesteder og barer. "kart" plasserer en nål på Lyon-kartet:
-#   nr = tallet på nåla, x/y = posisjon (x 0–400 fra venstre, y 0–520 fra toppen),
-#   type = mat eller ol (øl). Utelat "kart" for steder utenfor Lyon.
+# Spisesteder og barer. Alle steder med adresse havner automatisk på kartet.
+# Havner en nål feil, legg til «pos: [breddegrad, lengdegrad]» på stedet
+# (høyreklikk i Google Maps og kopier tallene), f.eks. pos: [45.7628, 4.8270]
 steder:
   - navn: Le Comptoir Beaujolais
     type: Vinkjeller · Beaujeu
@@ -118,7 +118,6 @@ steder:
     adresse: 36 rue Tramassac, 69005 Lyon
     sok: Daniel et Denise Saint-Jean Lyon
     nettside: https://danieletdenise.fr/daniel-denise-saint-jean/
-    kart: { nr: 1, x: 128, y: 300, type: mat }
 
   - navn: Musée des Confluences
     type: Museum · Confluence
@@ -128,7 +127,6 @@ steder:
     adresse: 86 quai Perrache, 69002 Lyon
     sok: Musée des Confluences Lyon
     nettside: https://www.museedesconfluences.fr/
-    kart: { nr: 2, x: 232, y: 455, type: mat }
 
   - navn: Bateau Bellona
     type: Péniche-bar · Confluence
@@ -138,7 +136,6 @@ steder:
     adresse: 84 quai Perrache, 69002 Lyon
     sok: Bateau Bellona Lyon
     nettside: https://www.bateaubellona.fr/
-    kart: { nr: 3, x: 258, y: 480, type: ol }
 
   - navn: Ninkasi Guillotière
     type: Bryggeri · Guillotière
@@ -148,7 +145,6 @@ steder:
     adresse: 2 place Antonin Jutard, 69003 Lyon
     sok: Ninkasi Guillotière Lyon
     nettside: https://www.ninkasi.fr/lieux/ninkasi-guillotiere/
-    kart: { nr: 4, x: 270, y: 300, type: ol }
 
   - navn: Les Halles Paul Bocuse
     type: Matmarked · Part-Dieu
@@ -158,7 +154,6 @@ steder:
     adresse: 102 cours Lafayette, 69003 Lyon
     sok: Les Halles de Lyon Paul Bocuse
     nettside: https://www.halles-de-lyon-paulbocuse.com/
-    kart: { nr: 5, x: 342, y: 220, type: mat }
 
   - navn: Café Comptoir Abel
     type: Bouchon · Ainay
@@ -169,7 +164,6 @@ steder:
     adresse: 25 rue Guynemer, 69002 Lyon
     sok: Café Comptoir Abel Lyon
     nettside: https://www.maisonabel.fr/maison-abel/le-cafe-comptoir-chez-abel/
-    kart: { nr: 6, x: 210, y: 355, type: mat }
 
   - navn: Fourvière-basilikaen
     type: Utsikt · Fourvière
@@ -179,7 +173,6 @@ steder:
     adresse: 8 place de Fourvière, 69005 Lyon
     sok: Basilique Notre-Dame de Fourvière
     nettside: https://www.fourviere.org/
-    kart: { nr: 7, x: 95, y: 235, type: mat }
 
   - navn: Carousel Beer
     type: Taproom · Croix-Rousse
@@ -188,7 +181,6 @@ steder:
     bestill: det ferskeste IPA-fatet. Spør i baren.
     adresse: 3 place Marcel Bertone, 69004 Lyon · Metro C Croix-Rousse
     sok: Carousel Beer Lyon Croix-Rousse
-    kart: { nr: 8, x: 220, y: 80, type: ol }
 
   - navn: Têtedoie
     type: Gastronomi · Fourvière
@@ -198,7 +190,6 @@ steder:
     adresse: 4 rue du Professeur Pierre Marion, 69005 Lyon
     sok: Têtedoie Lyon
     nettside: https://tetedoie.fr/
-    kart: { nr: 9, x: 112, y: 200, type: mat }
 
   - navn: Boulangerie Saint-Vincent
     type: Bakeri · Quai Saint-Vincent
@@ -207,6 +198,19 @@ steder:
     bestill: pain au chocolat, en praline-brioche og en café crème.
     adresse: 49 quai Saint-Vincent, 69001 Lyon
     sok: Boulangerie Saint-Vincent 49 quai Saint-Vincent Lyon
+
+# ─── KART ────────────────────────────────────────────────────
+# Kartet viser automatisk overnatting, restauranter, barer, IPA osv.
+# ut fra adressene. Her kan du legge til ekstra punkter som ikke står
+# andre steder. Hvert punkt trenger navn og pos: [breddegrad, lengdegrad].
+kart:
+  ekstra:
+    - navn: Lyon-Saint Exupéry (LYS)
+      type: Flyplass
+      når: Torsdag 09:35 inn · søndag 14:40 ut
+      tekst: Norwegian DY 1454 og DY 1455. FLIZZR-leiebilen hentes og leveres her.
+      pos: [45.7226, 5.0810]
+      sok: Aéroport Lyon-Saint Exupéry
 
 overnatting:
   - navn: Vingården i Quincié
@@ -228,7 +232,6 @@ overnatting:
       - 10 min å gå til Daniel et Denise, 5 min til bakeriet over Saône
       - Kabelbanen til Fourvière går fra stasjonen Vieux Lyon, ca. 10 min unna
     sok: 4 Rue de la Loge 69005 Lyon
-    kart: { nr: H, x: 138, y: 248, type: hjem }
 
 transport:
   ingress: Bil i Beaujolais, beina og Uber i Lyon. Fem personer passer ikke i en vanlig Uber, så bestill to biler eller en UberXL.

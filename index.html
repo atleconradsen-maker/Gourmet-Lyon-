@@ -12,7 +12,8 @@
 <link rel="icon" href="logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,500;0,700;0,800;1,500&family=Work+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap">
-<link rel="stylesheet" href="style.css?v=1794897678">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<link rel="stylesheet" href="style.css?v=1796032000">
 </head>
 <body>
 <nav class="nav" aria-label="Hovedmeny">
@@ -136,26 +137,20 @@
 </div></section>
 
 <section id="kart"><div class="wrap">
-  <div class="sec-head"><span class="eyebrow">Kart</span><h2>Lyon på ett ark</h2><p class="lead">Skjematisk kart, ikke målestokk. Trykk på en nål eller et navn for veibeskrivelse i Google Maps.</p></div>
+  <div class="sec-head"><span class="eyebrow">Kart</span><h2>Alle stedene på ett kart</h2><p class="lead">Trykk på en nål for adresse og veibeskrivelse. Slå kategorier av og på med knappene.</p></div>
   <a class="btn primary hjem-btn" data-hjem href="#" target="_blank" rel="noopener">Ta meg hjem til leiligheten</a>
-  <div class="mapbox">
-    <div class="map" role="img" aria-label="Skjematisk kart over Lyon med Saône og Rhône og stedene vi besøker">
-      <svg viewBox="0 0 400 520" xmlns="http://www.w3.org/2000/svg">
-        <rect width="400" height="520" fill="var(--land)"/>
-        <path d="M150 0 C160 60 150 110 160 160 C170 210 150 250 160 300 C168 350 190 400 215 470" fill="none" stroke="var(--river)" stroke-width="16" stroke-linecap="round"/>
-        <path d="M400 70 C340 110 300 150 290 210 C280 270 270 330 250 400 C240 440 228 460 215 470 L210 520" fill="none" stroke="var(--river)" stroke-width="22" stroke-linecap="round"/>
-        <g fill="var(--muted)" font-size="10" font-family="Work Sans,sans-serif">
-          <text x="118" y="120" font-size="11" font-family="IBM Plex Mono,monospace" transform="rotate(-80 118 120)">SAÔNE</text>
-          <text x="318" y="300" font-size="11" font-family="IBM Plex Mono,monospace" transform="rotate(-80 318 300)">RHÔNE</text>
-          <text x="40" y="215">FOURVIÈRE</text><text x="40" y="285">VIEUX LYON</text>
-          <text x="195" y="60">CROIX-ROUSSE</text><text x="200" y="290">PRESQU'ÎLE</text>
-          <text x="320" y="200">PART-DIEU</text><text x="300" y="440">GERLAND</text>
-        </g>
-        <g id="naler" font-family="IBM Plex Mono,monospace" font-size="11" font-weight="600" text-anchor="middle"></g>
-      </svg>
-    </div>
-    <ol class="legend" id="tegnforklaring"></ol>
+  <div class="kart-utsnitt" id="kart-utsnitt" role="group" aria-label="Kartutsnitt">
+    <button type="button" data-utsnitt="lyon" class="på">Lyon sentrum</button>
+    <button type="button" data-utsnitt="beaujolais">Beaujolais</button>
+    <button type="button" data-utsnitt="alt">Hele turen</button>
+    <button type="button" data-utsnitt="meg">Hvor er jeg?</button>
   </div>
+  <div class="lkart-boks">
+    <div class="lkart" id="lkart" aria-label="Interaktivt kart over Lyon og Beaujolais"></div>
+    <div class="lkart-hint" id="lkart-hint" hidden>Trykk for å bruke kartet</div>
+  </div>
+  <div class="kart-filter" id="kart-filter" role="group" aria-label="Vis på kartet"></div>
+  <p class="kart-status" id="kart-status"></p>
 </div></section>
 
 <section id="transport"><div class="wrap">
@@ -210,8 +205,9 @@
   <a data-hjem href="#" target="_blank" rel="noopener" class="bnav-hjem"><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg>Ta meg hjem</a>
 </nav>
 
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/js-yaml/4.1.0/js-yaml.min.js"></script>
-<script src="app.js?v=1794897678"></script>
+<script src="app.js?v=1796032000"></script>
 <script>
 (function () {
   var btn = document.getElementById('menu-btn'), m = document.getElementById('meny');

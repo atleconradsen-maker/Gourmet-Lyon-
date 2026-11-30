@@ -12,6 +12,14 @@ Alt innhold (program, restauranter, overnatting, transport, praktisk info og sje
 
 Ser siden tom ut etter en endring, er det nesten alltid et innrykk eller et kolon som mangler anførselstegn. Siden viser da en gul feilmelding øverst.
 
+## Kartet
+
+Kartet (OpenStreetMap) viser automatisk alle steder i `innhold.yml` som har en adresse. Posisjonen slås opp fra adressen første gang siden åpnes på en telefon.
+
+- Havner en nål feil, legg til `pos: [breddegrad, lengdegrad]` på stedet, f.eks. `pos: [45.7628, 4.8270]`. Tallene får du ved å høyreklikke (eller holde fingeren) på stedet i Google Maps.
+- Ekstra punkter som ikke står andre steder (som flyplassen) legges under `kart:` → `ekstra:`.
+- Står det «Fant ikke på kartet: …» under kartet, mangler stedet en adresse som lar seg finne. Legg til `pos:`.
+
 ## Filene
 
 | Fil | Hva |

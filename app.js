@@ -144,18 +144,7 @@
         knapper(o.sok || o.navn, o.nettside) + '</article>';
     }).join('');
 
-    var farge = { mat: 'var(--gamay)', ol: 'var(--gold)', hjem: 'var(--saone)' };
-    var pinKl = { mat: '', ol: ' beer', hjem: ' home' };
-    var paKart = [].concat(d.overnatting || [], d.steder || []).filter(function (s) { return s.kart; });
-    $('naler').innerHTML = paKart.map(function (s) {
-      var k = s.kart;
-      return '<a href="' + dir(s.sok || s.navn) + '" target="_blank"><circle cx="' + (+k.x) + '" cy="' + (+k.y) + '" r="12" fill="' + (farge[k.type] || farge.mat) + '"/>' +
-        '<text x="' + (+k.x) + '" y="' + (+k.y + 4) + '" fill="var(--bg)">' + esc(k.nr) + '</text></a>';
-    }).join('');
-    $('tegnforklaring').innerHTML = paKart.map(function (s) {
-      var k = s.kart;
-      return '<li><span class="pin' + (pinKl[k.type] || '') + '">' + esc(k.nr) + '</span><div><a href="' + dir(s.sok || s.navn) + '" target="_blank" rel="noopener">' + esc(s.navn) + '</a><small>' + esc(s['når'] || '') + '</small></div></li>';
-    }).join('');
+    lagKart(d, dir, esc, trygg);
 
     $('strekninger').innerHTML = ((d.transport && d.transport.strekninger) || []).map(function (l) {
       return '<div class="leg"><span class="from">' + esc(l.fra) + '</span><span class="how">' + esc(l.hvordan) + '</span><span class="dur">' + esc(l.tid) + '</span></div>';
@@ -180,6 +169,201 @@
         try { localStorage.setItem('gk-lyon-todo', JSON.stringify(saved)); } catch (e) {}
       });
     });
+  }
+
+
+  // ─── Interaktivt kart (Leaflet + OpenStreetMap) ───────────────────
+  // Steder med pos: [lat, lng] i innhold.yml brukes direkte. Andre slås opp
+  // på adressen hos den franske adressetjenesten og huskes i nettleseren.
+  var KATEGORIER = [
+    { k: 'bo', navn: 'Overnatting', farge: '#2d5b4f', på: true },
+    { k: 'reise', navn: 'Flyplass', farge: '#3b4a6b', på: true },
+    { k: 'mat', navn: 'Restauranter', farge: '#7a1f3d', på: true },
+    { k: 'ipa', navn: 'IPA', farge: '#a66a12', på: true },
+    { k: 'bar', navn: 'Barer', farge: '#b5452f', på: true },
+    { k: 'speakeasy', navn: 'Skjulte barer', farge: '#4a2f5c', på: false },
+    { k: 'tak', navn: 'Takbarer', farge: '#2f6f8f', på: false },
+    { k: 'musikk', navn: 'Live musikk', farge: '#8a5a2b', på: false },
+    { k: 'gems', navn: 'Hidden gems', farge: '#5e7d2a', på: false },
+    { k: 'hemmelig', navn: 'Hemmelige Lyon', farge: '#555049', på: false },
+    { k: 'gutta', navn: 'Noe for gutta', farge: '#2a6b6b', på: false },
+    { k: 'sport', navn: 'Sport', farge: '#1f5f9e', på: false },
+    { k: 'vidar', navn: 'Vidars corner', farge: '#c2185b', på: false }
+  ];
+  var UTSNITT = {
+    lyon: [[45.748, 4.815], [45.782, 4.862]],
+    beaujolais: [[46.07, 4.55], [46.2, 4.72]]
+  };
+  var GEO_NØKKEL = 'gk-lyon-geo-v1';
+
+  function lagKart(d, dir, esc, trygg) {
+    var el = document.getElementById('lkart');
+    if (!el || typeof L === 'undefined') { if (el) el.closest('section').querySelector('.kart-status').textContent = 'Kartet kunne ikke lastes. Sjekk nettforbindelsen.'; return; }
+
+    // Samle alle steder, slå sammen duplikater på navn.
+    var steder = [], perNavn = {};
+    var legg = function (liste, kat) {
+      (liste || []).forEach(function (s) {
+        if (!s || !s.navn) return;
+        var x = perNavn[s.navn];
+        if (x) { if (x.kat.indexOf(kat) < 0) x.kat.push(kat); if (!x.pos && s.pos) x.pos = s.pos; return; }
+        x = { s: s, kat: [kat], pos: s.pos };
+        perNavn[s.navn] = x; steder.push(x);
+      });
+    };
+    var grupper = function (o) { return [].concat.apply([], ((o && o.grupper) || []).map(function (g) { return g.steder || []; })); };
+    legg(d.overnatting, 'bo');
+    legg(d.kart && d.kart.ekstra, 'reise');
+    legg(d.steder, 'mat');
+    legg(d.ipa && d.ipa.steder, 'ipa');
+    legg(d.barer, 'bar');
+    legg(d.speakeasy && d.speakeasy.steder, 'speakeasy');
+    legg(d.takbarer && d.takbarer.steder, 'tak');
+    legg(grupper(d.livemusikk), 'musikk');
+    legg(d.gems && d.gems.steder, 'gems');
+    legg(grupper(d.hemmelig), 'hemmelig');
+    legg([].concat.apply([], (d.gutta || []).map(function (g) { return g.steder || []; })), 'gutta');
+    legg(d.sport && d.sport.steder, 'sport');
+    legg(d.vidar && d.vidar.steder, 'vidar');
+
+    var katInfo = {}; KATEGORIER.forEach(function (k) { katInfo[k.k] = k; });
+    var aktiv = {}; KATEGORIER.forEach(function (k) { aktiv[k.k] = k.på; });
+
+    var map = L.map(el, { scrollWheelZoom: false, tap: true, zoomSnap: 0.5 });
+    L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      maxZoom: 19,
+      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>'
+    }).addTo(map);
+    map.fitBounds(UTSNITT.lyon);
+
+    // Scrollhjul og (på mobil) én-finger-dra først etter at man har trykket på kartet,
+    // så siden fortsatt kan scrolles forbi kartet.
+    var berøring = window.matchMedia && window.matchMedia('(pointer: coarse)').matches;
+    var hint = document.getElementById('lkart-hint');
+    if (berøring) { map.dragging.disable(); hint.hidden = false; }
+    var aktiver = function () { map.scrollWheelZoom.enable(); map.dragging.enable(); hint.hidden = true; };
+    map.on('click focus', aktiver);
+    hint.addEventListener('click', aktiver);
+    el.addEventListener('mouseleave', function () { map.scrollWheelZoom.disable(); });
+
+    var ikon = function (x) {
+      var k = katInfo[x.kat[0]];
+      var hjem = x.kat[0] === 'bo';
+      var fly = x.kat[0] === 'reise';
+      var inn = hjem ? '<svg viewBox="0 0 24 24"><path d="M4 11l8-6 8 6v8h-5v-5H9v5H4z"/></svg>' :
+        fly ? '<svg viewBox="0 0 24 24"><path d="M21 15v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V8l-8 5v2l8-2.5V18l-2 1.5V21l3.5-1 3.5 1v-1.5L13 18v-5.5z"/></svg>' : '';
+      var str = hjem || fly ? 34 : 22;
+      return L.divIcon({
+        className: 'nal' + (hjem || fly ? ' stor' : ''),
+        html: '<span style="--c:' + k.farge + '">' + inn + '</span>',
+        iconSize: [str, str], iconAnchor: [str / 2, str / 2], popupAnchor: [0, -str / 2]
+      });
+    };
+    var popup = function (x) {
+      var s = x.s, q = s.sok || s.adresse || s.navn;
+      return '<div class="pop"><span class="pop-kat">' + x.kat.map(function (k) { return esc(katInfo[k].navn); }).join(' · ') + '</span>' +
+        '<b>' + esc(s.navn) + '</b>' + (s.type ? '<span class="pop-type">' + esc(s.type) + '</span>' : '') +
+        (s['når'] ? '<span class="pop-nar">' + esc(s['når']) + '</span>' : '') +
+        (s.adresse || x.kat[0] === 'bo' ? '<span class="pop-adr">' + esc(String(s.adresse || s.sok).split(' · ')[0]) + '</span>' : '') +
+        '<span class="pop-knapper"><a class="mapbtn primary" href="' + dir(q) + '" target="_blank" rel="noopener">Veibeskrivelse</a>' +
+        (trygg(s.nettside) ? '<a class="mapbtn" href="' + esc(s.nettside) + '" target="_blank" rel="noopener">Nettside</a>' : '') + '</span></div>';
+    };
+
+    var synlig = function (x) { return x.kat.some(function (k) { return aktiv[k]; }); };
+    var oppdater = function () {
+      steder.forEach(function (x) {
+        if (!x.markør) return;
+        if (synlig(x)) x.markør.addTo(map); else x.markør.remove();
+      });
+    };
+    var plasser = function (x) {
+      if (x.markør || !x.pos) return;
+      x.markør = L.marker(x.pos, { icon: ikon(x), title: x.s.navn, riseOnHover: true, zIndexOffset: x.kat[0] === 'bo' ? 1000 : 0 })
+        .bindPopup(popup(x), { maxWidth: 280 });
+      if (synlig(x)) x.markør.addTo(map);
+    };
+
+    // Filterknapper
+    var antall = {};
+    steder.forEach(function (x) { x.kat.forEach(function (k) { antall[k] = (antall[k] || 0) + 1; }); });
+    var filter = document.getElementById('kart-filter');
+    filter.innerHTML = KATEGORIER.filter(function (k) { return antall[k.k]; }).map(function (k) {
+      return '<button type="button" data-kat="' + k.k + '" aria-pressed="' + k.på + '" style="--c:' + k.farge + '"><i></i>' + esc(k.navn) + ' <small>' + antall[k.k] + '</small></button>';
+    }).join('');
+    filter.addEventListener('click', function (e) {
+      var b = e.target.closest('button'); if (!b) return;
+      var k = b.dataset.kat; aktiv[k] = !aktiv[k];
+      b.setAttribute('aria-pressed', aktiv[k]);
+      oppdater();
+    });
+
+    // Utsnitt-knapper
+    var megMarkør;
+    document.getElementById('kart-utsnitt').addEventListener('click', function (e) {
+      var b = e.target.closest('button'); if (!b) return;
+      var u = b.dataset.utsnitt;
+      this.querySelectorAll('button').forEach(function (x) { x.classList.toggle('på', x === b); });
+      if (u === 'meg') {
+        map.locate({ setView: true, maxZoom: 16 });
+        return;
+      }
+      if (u === 'alt') {
+        var p = steder.filter(function (x) { return x.markør && synlig(x); }).map(function (x) { return x.pos; });
+        if (p.length) map.fitBounds(p, { padding: [30, 30] });
+        return;
+      }
+      map.fitBounds(UTSNITT[u]);
+    });
+    map.on('locationfound', function (e) {
+      if (megMarkør) megMarkør.remove();
+      megMarkør = L.circleMarker(e.latlng, { radius: 9, color: '#fff', weight: 3, fillColor: '#1a73e8', fillOpacity: 1 }).addTo(map).bindPopup('Du er her');
+    });
+    map.on('locationerror', function () { status('Fant ikke posisjonen din. Gi nettleseren lov til å bruke posisjon.'); });
+
+    var statusEl = document.getElementById('kart-status');
+    var status = function (t) { statusEl.textContent = t || ''; };
+
+    // Plasser de med fast pos, slå opp resten.
+    var lager = {};
+    try { lager = JSON.parse(localStorage.getItem(GEO_NØKKEL) || '{}'); } catch (e) {}
+    var adresseFor = function (s) {
+      var a = String(s.adresse || s.sok || '').split(' · ')[0].replace(/^Start ved /i, '');
+      return a;
+    };
+    var kø = [];
+    steder.forEach(function (x) {
+      if (!x.pos) { var a = adresseFor(x.s); if (a && lager[a]) x.pos = lager[a]; else if (a) kø.push({ x: x, a: a }); }
+      plasser(x);
+    });
+    if (!kø.length) return;
+    var igjen = kø.length, feil = [];
+    var ferdig = function () {
+      if (--igjen > 0) return;
+      try { localStorage.setItem(GEO_NØKKEL, JSON.stringify(lager)); } catch (e) {}
+      status(feil.length ? 'Fant ikke på kartet: ' + feil.join(', ') + '. Legg til pos: [lat, lng] i innhold.yml.' : '');
+    };
+    var slåOpp = function (j) {
+      // Geoplateforme (IGN) er den nye adressetjenesten, api-adresse er den gamle.
+      // lat/lon gir forrang til treff nær Lyon ved like gatenavn.
+      var sti = '?limit=1&lat=45.76&lon=4.83&q=' + encodeURIComponent(j.a);
+      var hent = function (u) { return fetch(u).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }); };
+      return hent('https://data.geopf.fr/geocodage/search' + sti)
+        .catch(function () { return hent('https://api-adresse.data.gouv.fr/search/' + sti); })
+        .then(function (res) {
+          var f = res.features && res.features[0];
+          if (f && f.properties.score >= 0.4) {
+            var c = f.geometry.coordinates;
+            j.x.pos = lager[j.a] = [+c[1].toFixed(5), +c[0].toFixed(5)];
+            plasser(j.x);
+          } else feil.push(j.x.s.navn);
+        })
+        .catch(function () { feil.push(j.x.s.navn); })
+        .then(ferdig);
+    };
+    // Fire og fire om gangen for å være snill mot tjenesten.
+    var i = 0;
+    var neste = function () { if (i < kø.length) slåOpp(kø[i++]).then(neste); };
+    for (var n = 0; n < 4; n++) neste();
   }
 
   fetch('innhold.yml?v=' + Date.now(), { cache: 'no-store' })
