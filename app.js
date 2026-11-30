@@ -178,6 +178,70 @@
         try { localStorage.setItem('gk-lyon-todo', JSON.stringify(saved)); } catch (e) {}
       });
     });
+    seksjoner();
+  }
+
+  // ─── Sammenleggbare seksjoner og hurtigmeny ───────────────────────
+  function seksjoner() {
+    // Antall steder i hver seksjon vises i overskriften.
+    document.querySelectorAll('details.sek').forEach(function (det) {
+      var n = det.querySelectorAll('.card .mapbtn.primary').length;
+      var dager = det.querySelectorAll('.day').length;
+      det.querySelector('.sek-antall').textContent = dager ? dager + ' dager' : n ? n + ' steder' : '';
+      var lukk = det.querySelector('.sek-lukk');
+      if (lukk) lukk.addEventListener('click', function () {
+        det.open = false;
+        det.querySelector('summary').scrollIntoView({ block: 'start' });
+      });
+    });
+
+    // Lenker til en seksjon (meny, hurtigmeny, bunnmeny) åpner den først.
+    var åpne = function (id) {
+      var mål = id && document.getElementById(id);
+      if (!mål) return null;
+      var det = mål.querySelector('details.sek') || mål.closest('details.sek');
+      if (det) det.open = true;
+      return mål;
+    };
+    document.addEventListener('click', function (e) {
+      var a = e.target.closest('a[href^="#"]');
+      if (!a || a.getAttribute('href').length < 2) return;
+      var mål = åpne(a.getAttribute('href').slice(1));
+      if (!mål) return;
+      e.preventDefault();
+      mål.scrollIntoView({ block: 'start' });
+      history.replaceState(null, '', a.getAttribute('href'));
+    });
+    if (location.hash.length > 1) {
+      var m = åpne(decodeURIComponent(location.hash.slice(1)));
+      if (m) setTimeout(function () { m.scrollIntoView({ block: 'start' }); }, 50);
+    }
+
+    // Marker seksjonen du er i, i hurtigmenyen.
+    var hurtig = document.getElementById('hurtig');
+    if (!hurtig || !('IntersectionObserver' in window)) return;
+    var lenker = {};
+    hurtig.querySelectorAll('a').forEach(function (a) { lenker[a.getAttribute('href').slice(1)] = a; });
+    var synlig = {};
+    var oppdater = function () {
+      var best = null, bestTopp = Infinity;
+      Object.keys(synlig).forEach(function (id) {
+        var t = document.getElementById(id).getBoundingClientRect().top;
+        if (t < bestTopp) { bestTopp = t; best = id; }
+      });
+      hurtig.querySelectorAll('a.aktiv').forEach(function (a) { a.classList.remove('aktiv'); });
+      var a = best && lenker[best];
+      if (a) {
+        a.classList.add('aktiv');
+        var rad = a.parentNode, x = a.offsetLeft - rad.clientWidth / 2 + a.offsetWidth / 2;
+        rad.scrollTo({ left: Math.max(0, x), behavior: 'smooth' });
+      }
+    };
+    var obs = new IntersectionObserver(function (inn) {
+      inn.forEach(function (e) { if (e.isIntersecting) synlig[e.target.id] = 1; else delete synlig[e.target.id]; });
+      oppdater();
+    }, { rootMargin: '-120px 0px -55% 0px' });
+    Object.keys(lenker).forEach(function (id) { var el = document.getElementById(id); if (el) obs.observe(el); });
   }
 
 

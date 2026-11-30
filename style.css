@@ -272,3 +272,64 @@ footer img{height:40px;filter:var(--logo-filter);opacity:.8}
 .pop a.mapbtn{color:var(--ink)}.pop a.mapbtn.primary{color:var(--bg)}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .leaflet-tile-pane{filter:invert(1) hue-rotate(180deg) brightness(.85) contrast(.9)}}
 :root[data-theme="dark"] .leaflet-tile-pane{filter:invert(1) hue-rotate(180deg) brightness(.85) contrast(.9)}
+
+/* ── Oversiktlig oppsett: hurtigmeny, kart først, sammenleggbare seksjoner ── */
+html{scroll-padding-top:116px}
+.hurtig{border-top:1px solid var(--line)}
+.nav .hurtig .wrap{height:auto;gap:6px;padding-block:7px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.hurtig .wrap::-webkit-scrollbar{display:none}
+.hurtig a{flex:none;padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--ink);text-decoration:none;font-size:.85rem;font-weight:600;white-space:nowrap}
+.hurtig a.aktiv{background:var(--gamay);border-color:var(--gamay);color:var(--bg)}
+.hero{padding-block:0 8px}
+.hero .wrap{gap:20px}
+#kart{border-top:0;padding-block:28px 24px}
+#kart .sec-head{margin-bottom:16px}
+#kart h2{font-size:clamp(1.5rem,4vw,2rem)}
+.lkart{height:min(62vh,540px)}
+
+.gruppe{padding-block:28px 6px}
+.gruppe span{font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;font-weight:700;color:var(--muted)}
+section.sek-sec{padding-block:0;border-top:0}
+.sek{background:var(--surface);border:1px solid var(--line);border-radius:14px;margin-bottom:10px}
+.vidar.sek-sec{background:none}
+.vidar .sek{background:var(--gamay-soft);border-color:color-mix(in srgb,var(--gamay) 30%,var(--line))}
+.sek>summary.sec-head{display:flex;align-items:center;gap:12px;margin:0;padding:14px 18px;cursor:pointer;list-style:none;user-select:none;-webkit-tap-highlight-color:transparent}
+.sek>summary::-webkit-details-marker{display:none}
+.sek-tittel{display:grid;gap:2px;min-width:0}
+.sek h2{font-size:clamp(1.2rem,3.2vw,1.6rem);font-weight:700}
+.sek .eyebrow{font-size:.68rem}
+.sek>summary:hover h2{color:var(--gamay)}
+.sek-toggle{margin-left:auto;display:inline-flex;align-items:center;gap:8px;color:var(--muted);font-size:.8rem;white-space:nowrap}
+.sek-toggle svg{color:var(--gamay);transition:transform .2s ease;flex:none}
+.sek[open] .sek-toggle svg{transform:rotate(180deg)}
+.sek[open]>summary{border-bottom:1px dashed var(--line)}
+.sek-body{padding:18px 18px 8px;display:grid;gap:18px}
+.sek-body>*{margin:0}
+.sek-body .note{margin:0}
+.sek-body .card{background:var(--bg)}
+.sek-body .day{background:var(--bg)}
+.sek-lukk{justify-self:center;font:600 .85rem var(--f-body);color:var(--muted);background:none;border:0;padding:10px 16px;min-height:44px;cursor:pointer}
+.sek-lukk::after{content:" ↑"}
+#ma .grid + .ma-tittel{margin-top:0}
+.ma-tittel{margin:0}
+.lokal{margin-top:0}
+footer{margin-top:40px}
+@media (max-width:760px){
+  html{scroll-padding-top:112px}
+  .sek>summary.sec-head{padding:12px 14px}
+  .sek-body{padding:14px 12px 4px;gap:14px}
+  .sek-antall{display:none}
+  .grid{grid-template-columns:minmax(0,1fr);gap:12px}
+  .card{padding:16px}
+  .poster-band{margin-bottom:20px}
+}
+@media (prefers-reduced-motion:reduce){.sek-toggle svg{transition:none}}
+.meny-h4-2{margin-top:14px!important}
+@media (max-width:760px){
+  #kart .lead{display:none}
+  #kart .hjem-btn{margin-bottom:12px;padding:9px 16px}
+  .kart-utsnitt{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-inline:-16px;padding-inline:16px}
+  .kart-utsnitt::-webkit-scrollbar{display:none}
+  .kart-utsnitt button{flex:none}
+  .gruppe{padding-block:22px 6px}
+}
