@@ -46,12 +46,21 @@
 
     $('merknad').innerHTML = d.merknad ? '<div class="note"><span>⚠︎</span><p><b>' + esc(d.merknad.tittel) + ':</b> ' + esc(d.merknad.tekst) + '</p></div>' : '';
 
-    $('dager').innerHTML = (d.program || []).map(function (dag) {
-      return '<article class="day"><div class="day-head"><h3>' + esc(dag.dag) + '</h3><span class="where">' + esc(dag.hvor) + '</span>' +
-        (dag.merke ? '<span class="tag">' + esc(dag.merke) + '</span>' : '') + '</div><ol class="tl">' +
+    // Dagens dag åpnes automatisk under turen; ellers er alle dagene lukket til man trykker.
+    var idag = -1;
+    if (d.tur && d.tur.start) {
+      var s0 = new Date(d.tur.start), n0 = new Date();
+      s0.setHours(0, 0, 0, 0); n0.setHours(0, 0, 0, 0);
+      idag = Math.round((n0 - s0) / 86400000);
+    }
+    $('dager').innerHTML = (d.program || []).map(function (dag, i) {
+      var antall = (dag.punkter || []).length;
+      return '<details class="day"' + (i === idag ? ' open' : '') + '><summary class="day-head"><h3>' + esc(dag.dag) + '</h3><span class="where">' + esc(dag.hvor) + '</span>' +
+        (dag.merke ? '<span class="tag">' + esc(dag.merke) + '</span>' : '') +
+        '<span class="day-toggle"><span class="day-count">' + antall + ' punkter</span><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></summary><ol class="tl">' +
         (dag.punkter || []).map(function (p) {
           return '<li><time>' + esc(p.tid) + '</time><div class="what"><strong>' + esc(p.tittel) + chip(p.chip) + '</strong>' + (p.tekst ? '<p>' + esc(p.tekst) + '</p>' : '') + (p.sted ? '<a class="tl-map" href="' + dir(finn(p.sted)) + '" target="_blank" rel="noopener">' + navIkon + 'Veibeskrivelse</a>' : '') + '</div></li>';
-        }).join('') + '</ol></article>';
+        }).join('') + '</ol></details>';
     }).join('');
 
     var kort = function (s) {
