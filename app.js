@@ -77,7 +77,7 @@
     if (d.vidar) {
       $('vidar-ingress').textContent = d.vidar.ingress || '';
       $('vidar-steder').innerHTML = (d.vidar.steder || []).map(kort).join('');
-    } else { $('vidar').hidden = true; }
+    } else if ($('vidar')) { $('vidar').hidden = true; }
     if (d.ipa) {
       $('ipa-ingress').textContent = d.ipa.ingress || '';
       $('ipa-liste').innerHTML = (d.ipa.steder || []).map(kort).join('');
@@ -439,9 +439,27 @@
     for (var n = 0; n < 4; n++) neste();
   }
 
+  // Gjestevisning (?gjest): fjern Vidars corner og setninger som viser til den.
+  function gjest(d) {
+    if (!document.documentElement.classList.contains('gjest')) return d;
+    delete d.vidar;
+    document.querySelectorAll('.vidar-pill, .meny-vidar, #hurtig a[href="#vidar"], #vidar').forEach(function (el) { el.remove(); });
+    var ut = /Vidars corner|Bus Paradise|Vertige|eget hjørne/i;
+    var vask = function (v) {
+      if (typeof v === 'string') {
+        if (!ut.test(v)) return v;
+        return (v.match(/[^.!?]+[.!?]*\s*/g) || []).filter(function (setning) { return !ut.test(setning); }).join('').trim();
+      }
+      if (Array.isArray(v)) return v.map(vask);
+      if (v && typeof v === 'object') { Object.keys(v).forEach(function (k) { v[k] = vask(v[k]); }); }
+      return v;
+    };
+    return vask(d);
+  }
+
   fetch('innhold.yml?v=' + Date.now(), { cache: 'no-store' })
     .then(function (r) { if (!r.ok) throw new Error('Fant ikke innhold.yml'); return r.text(); })
-    .then(function (txt) { render(jsyaml.load(txt)); })
+    .then(function (txt) { render(gjest(jsyaml.load(txt))); })
     .catch(function (e) {
       document.querySelector('main').insertAdjacentHTML('afterbegin',
         '<div class="wrap" style="padding-block:24px"><div class="note"><span>⚠︎</span><p><b>Klarte ikke å lese innhold.yml:</b> ' + esc(e.message) +

@@ -20,7 +20,11 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,500;0,700;0,800;1,500&family=Work+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
-<link rel="stylesheet" href="style.css?v=1796200000">
+<script>
+// Gjestevisning: legg ?gjest bak adressen for en versjon uten Vidars corner (til å dele utenfor gjengen).
+if (/[?&]gjest\b/.test(location.search)) document.documentElement.classList.add('gjest');
+</script>
+<link rel="stylesheet" href="style.css?v=1796210000">
 </head>
 <body>
 <nav class="nav" aria-label="Hovedmeny">
@@ -313,7 +317,7 @@
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/js-yaml/4.1.0/js-yaml.min.js"></script>
-<script src="app.js?v=1796200000"></script>
+<script src="app.js?v=1796210000"></script>
 <script>
 (function () {
   var btn = document.getElementById('menu-btn'), m = document.getElementById('meny');

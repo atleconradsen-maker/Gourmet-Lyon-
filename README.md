@@ -37,3 +37,10 @@ Kartet (OpenStreetMap) viser automatisk alle steder i `innhold.yml` som har en a
 ## Publisering med GitHub Pages
 
 Settings → Pages → «Deploy from a branch» → `main` / `(root)` → Save. Adressen blir `https://<brukernavn>.github.io/<repo-navn>/`.
+
+## Gjesteversjon uten Vidars corner
+
+Legg `?gjest` bak adressen for å dele siden med folk utenfor gjengen:
+https://atleconradsen-maker.github.io/Gourmet-Lyon-/?gjest
+
+Da forsvinner Vidars corner (seksjonen, knappene, kartnålene og setninger som nevner den). Vanlig adresse uten `?gjest` er uendret.
