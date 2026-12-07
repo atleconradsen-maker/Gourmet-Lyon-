@@ -333,3 +333,7 @@ footer{margin-top:40px}
   .kart-utsnitt button{flex:none}
   .gruppe{padding-block:22px 6px}
 }
+
+/* Gjestevisning (?gjest): skjul Vidars corner */
+.gjest .vidar-pill,.gjest .meny-vidar,.gjest #hurtig a[href="#vidar"],.gjest #vidar{display:none!important}
+.gjest .menu-btn{margin-left:auto}
