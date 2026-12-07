@@ -1,0 +1,805 @@
+<!doctype html>
+<html lang="no">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta property="og:title" content="Conrads matreiser">
+<meta property="og:description" content="Tre matreiser: San Sebastián, Barolo og Lyon.">
+<meta property="og:image" content="https://atleconradsen-maker.github.io/Gourmet-Lyon-/matreiser/thumb.jpg">
+<title>Conrads matreiser</title>
+<meta name="description" content="Tre matreiser: San Sebastián, Barolo og Lyon.">
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,500;0,700;0,800;1,500&family=Work+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap">
+<style>
+:root { --bg: #fbfaf8; --ink: #1d1a19; --muted: #6b6360; --line: #e2ddd8; --gamay: #7a1f3d; --gamay-dark: #5a1229; --saone: #2d5b4f; color-scheme: light; }
+html, body { background: var(--bg); color: var(--ink); margin: 0; }
+body { font-family: 'Work Sans', system-ui, sans-serif; font-size: 16px; line-height: 1.6; }
+a { color: var(--gamay); } a:hover { color: var(--gamay-dark); }
+a:focus-visible, button:focus-visible { outline: 2px solid var(--saone); outline-offset: 2px; }
+img { max-width: 100%; }
+h1, h2, h3 { text-wrap: balance; }
+[hidden] { display: none !important; }
+.page > div > nav > div { row-gap: 8px; }
+.page table { display: block; overflow-x: auto; }
+.w { max-width: 1040px; margin: 0 auto; padding: 0 16px; }
+.eyebrow { font-size: 12px; letter-spacing: .14em; text-transform: uppercase; font-weight: 600; color: var(--gamay); }
+.kicker { font-size: 12px; letter-spacing: .1em; text-transform: uppercase; font-weight: 600; color: var(--muted); }
+.serif { font-family: Alegreya, Georgia, serif; }
+.btn { display: inline-flex; padding: 12px 20px; border-radius: 999px; background: var(--gamay); color: var(--bg); font-weight: 600; text-decoration: none; }
+.btn:hover { color: var(--bg); background: var(--gamay-dark); }
+.btn.alt { background: #fff; border: 1px solid var(--line); color: var(--ink); }
+.trips { display: grid; gap: 18px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); }
+.trip { background: #fff; border: 1px solid var(--line); border-radius: 16px; overflow: hidden; display: grid; grid-template-rows: auto 1fr; text-decoration: none; color: var(--ink); transition: transform .15s, box-shadow .15s; }
+.trip:hover { color: var(--ink); transform: translateY(-2px); box-shadow: 0 10px 28px rgba(29,26,25,.08); }
+.trip .band { min-height: 150px; padding: 22px; display: flex; flex-direction: column; justify-content: flex-end; color: var(--bg); background-size: cover; background-position: center; }
+.trip .band b { font-family: Alegreya, Georgia, serif; font-weight: 800; font-size: 32px; line-height: 1.05; }
+.trip .body { padding: 20px 22px 24px; display: grid; gap: 8px; align-content: start; }
+.trip .go { font-weight: 600; color: var(--gamay); margin-top: 6px; }
+.facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+.facts > div { background: #fff; padding: 16px 18px; display: grid; gap: 2px; }
+.facts b { font-family: Alegreya, Georgia, serif; font-size: 22px; }
+.facts span { font-size: 13px; color: var(--muted); }
+.day { background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 22px 24px; display: grid; gap: 8px; }
+.day h3 { margin: 0; font-family: Alegreya, Georgia, serif; font-weight: 800; font-size: 26px; }
+.day ul { list-style: none; margin: 0; padding: 0; }
+.day li { display: grid; grid-template-columns: 72px minmax(0,1fr); gap: 16px; padding: 12px 0; border-bottom: 1px dashed var(--line); }
+.day li:last-child { border-bottom: 0; }
+.day time { font-family: 'IBM Plex Mono', monospace; font-size: 14px; color: var(--gamay); padding-top: 2px; }
+.day li span { display: block; color: var(--muted); font-size: 15px; }
+.tag { font-size: 12px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; padding: 4px 10px; border-radius: 999px; background: #e3eeea; color: var(--saone); justify-self: start; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr)); gap: 12px; }
+.place { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; display: grid; gap: 4px; align-content: start; }
+.place b { font-family: Alegreya, Georgia, serif; font-size: 21px; }
+.place p { margin: 0; font-size: 14px; color: var(--muted); }
+.place a { font-size: 14px; font-weight: 600; }
+</style>
+</head>
+<body>
+<div class="page" id="turer" data-page="turer">
+  <header style="background: #16201d; color: #fbfaf8;">
+    <div class="w" style="padding-top: 64px; padding-bottom: 56px; display: grid; gap: 14px;">
+      <span class="eyebrow" style="color: #e8c27a;">Conrads matreiser</span>
+      <h1 class="serif" style="margin: 0; font-weight: 800; font-size: clamp(2.4rem, 7vw, 4.4rem); line-height: 1.05;">Vin, mat og <em style="font-weight: 500; color: #e8c27a;">lange lunsjer</em></h1>
+      <p style="margin: 0; max-width: 60ch; font-size: 18px; opacity: .88;">Tre matreiser: to vi har gjort, og én vi planlegger nå. Hver tur er skrevet som en guide: hvor vi spiste, hva som var verdt det, og hva vi ville gjort annerledes.</p>
+    </div>
+  </header>
+  <main class="w" style="padding-top: 40px; padding-bottom: 64px; display: grid; gap: 28px;">
+    <div class="trips">
+      <a class="trip" href="#san-sebastian">
+        <div class="band" style="background: linear-gradient(180deg, rgba(45,91,79,.1), rgba(29,60,52,.92)), url(img/mugaritz-8.jpg) center 40%/cover;"><span class="kicker" style="color: #fbfaf8; opacity: .85;">September 2023</span><b>San Sebastián og Bilbao</b></div>
+        <div class="body"><p style="margin: 0;">Baskerland på fire dager: 21 retter på Mugaritz, biff i en kjeller i Tolosa, pintxos fra bar til bar og Guggenheim i Bilbao.</p><span class="go">Les turen →</span></div>
+      </a>
+      <a class="trip" href="#barolo">
+        <div class="band" style="background: linear-gradient(180deg, rgba(122,31,61,.15), rgba(90,18,41,.92)), url(img/anselma.jpg) center 35%/cover;"><span class="kicker" style="color: #fbfaf8; opacity: .9;">September 2025</span><b>Barolo og Piemonte</b></div>
+        <div class="body"><p style="margin: 0;">Vinjakt på elsykkel mellom åsene: smaking hos Giacomo Anselma, lange lunsjer i Serralunga og på hotellterrassen, og pizza blant lokalfolk.</p><span class="go">Les turen →</span></div>
+      </a>
+      <a class="trip" href="#lyon">
+        <div class="band" style="background: #a66a12;"><span class="kicker" style="color: #fbfaf8; opacity: .9;">Kommer · september 2027</span><b>Lyon og Beaujolais</b></div>
+        <div class="body"><p style="margin: 0;">Neste tur: en natt på vingård i Beaujolais, så bouchons, mâchon klokka ni om morgenen og stor middag på Fourvière-høyden.</p><span class="go">Se planen →</span></div>
+      </a>
+    </div>
+  </main>
+  <footer style="padding: 32px 0 56px; border-top: 1px solid #e2ddd8; color: #6b6360; font-size: 14px;"><div class="w">Conrads matreiser · Sist oppdatert desember 2026</div></footer>
+</div>
+<div class="page" id="san-sebastian" data-page="san-sebastian" hidden>
+<div style="background: #fbfaf8; color: #1d1a19; font-family: 'Work Sans', system-ui, sans-serif; font-size: 16px; line-height: 1.6;">
+
+  <nav aria-label="Hovedmeny" style="border-bottom: 1px solid #e2ddd8; background: #fbfaf8;">
+    <div style="max-width: 1040px; margin: 0 auto; padding: 0 16px; min-height: 60px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 24px;">
+      <a href="#turer" style="font-family: Alegreya, Georgia, serif; font-weight: 800; font-size: 22px; color: #1d1a19; text-decoration: none;">Conrads matreiser</a>
+      <div style="display: flex; flex-wrap: wrap; gap: 4px 20px; margin-left: auto; align-items: center; font-size: 15px; font-weight: 500;">
+        <a href="#program" style="color: #1d1a19; text-decoration: none;">Dag for dag</a>
+        <a href="#mat" style="color: #1d1a19; text-decoration: none;">Mat og drikke</a>
+        <a href="#bo" style="color: #1d1a19; text-decoration: none;">Bo, reise og pris</a>
+        <a href="#laerdom" style="color: #1d1a19; text-decoration: none;">Hva vi lærte</a>
+        <a href="#turer" style="display: inline-flex; padding: 6px 14px; border-radius: 999px; border: 1px solid #e2ddd8; background: #fff; color: #1d1a19; text-decoration: none; font-weight: 600; font-size: 14px;">Alle tre turene</a>
+      </div>
+    </div>
+  </nav>
+
+  <header style="padding: 0 0 48px;">
+    <div style="background: linear-gradient(180deg, rgba(29,60,52,.15), rgba(29,60,52,.85)), url(img/ss-hav.jpg) center 45%/cover #2d5b4f; color: #fbfaf8;">
+      <div style="max-width: 1040px; margin: 0 auto; padding: 40px 16px 28px; min-height: 140px; display: flex; flex-direction: column; justify-content: flex-end; gap: 8px;">
+        <span style="font-size: 13px; opacity: .85;"><a href="#turer" style="color: #fbfaf8;">Turene</a> / San Sebastián og Bilbao</span>
+      </div>
+    </div>
+    <div style="max-width: 1040px; margin: 0 auto; padding: 40px 16px 0; display: grid; gap: 28px;">
+      <div style="display: grid; gap: 14px;">
+        <span style="font-size: 12px; letter-spacing: .14em; text-transform: uppercase; font-weight: 600; color: #7a1f3d;">Tidligere reise · september 2023 · Gourmetgutta</span>
+        <h1 style="margin: 0; font-family: Alegreya, Georgia, serif; font-weight: 800; font-size: clamp(2.4rem, 7vw, 4.4rem); line-height: 1.05;">Slik gjorde vi <em style="font-style: italic; font-weight: 500; color: #7a1f3d;">San Sebastián</em></h1>
+        <p style="margin: 0; color: #6b6360; max-width: 62ch; font-size: 18px;">Fire dager i Baskerland med Gourmetgutta, fem matglade karer. Én natt i Bilbao med Guggenheim og ibérico-skinke på en takterrasse. Så San Sebastián: 21 retter som et teaterstykke på Mugaritz, verdens beste biff i en kjeller i Tolosa, pintxos fra bar til bar i gamlebyen og et morgenbad som satte alt på plass igjen.</p>
+      </div>
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1px; background: #e2ddd8; border: 1px solid #e2ddd8; border-radius: 12px; overflow: hidden;">
+        <div style="background: #fff; padding: 16px 18px; display: grid; gap: 2px;"><b style="font-family: Alegreya, Georgia, serif; font-size: 22px;">14.–17.09.2023</b><span style="font-size: 13px; color: #6b6360;">Fire dager</span></div>
+        <div style="background: #fff; padding: 16px 18px; display: grid; gap: 2px;"><b style="font-family: Alegreya, Georgia, serif; font-size: 22px;">5 karer</b><span style="font-size: 13px; color: #6b6360;">Gourmetgutta</span></div>
+        <div style="background: #fff; padding: 16px 18px; display: grid; gap: 2px;"><b style="font-family: Alegreya, Georgia, serif; font-size: 22px;">Bilbao · Donostia · Tolosa</b><span style="font-size: 13px; color: #6b6360;">Pluss Mugaritz i Errenteria</span></div>
+        <div style="background: #fff; padding: 16px 18px; display: grid; gap: 2px;"><b style="font-family: Alegreya, Georgia, serif; font-size: 22px;">2 store middager</b><span style="font-size: 13px; color: #6b6360;">Mugaritz og Casa Julian</span></div>
+      </div>
+      <div style="display: flex; flex-wrap: wrap; gap: 10px;">
+        <a href="#program" style="display: inline-flex; padding: 12px 20px; border-radius: 999px; background: #7a1f3d; color: #fbfaf8; font-weight: 600; text-decoration: none;">Dag for dag</a>
+        <a href="#mat" style="display: inline-flex; padding: 12px 20px; border-radius: 999px; border: 1px solid #e2ddd8; background: #fff; color: #1d1a19; font-weight: 600; text-decoration: none;">Hvor vi spiste</a>
+        <button type="button" data-dc-onclick style="font: inherit; display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 10px 20px; border-radius: 999px; border: 1px solid #e2ddd8; background: #fff; color: #1d1a19; font-weight: 600; cursor: pointer;">
+          <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"></path><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"></path></svg>
+          Del denne turen
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <section style="padding: 48px 0; border-top: 1px solid #e2ddd8;">
+    <div style="max-width: 1040px; margin: 0 auto; padding: 0 16px; display: grid; gap: 20px;">
+      <div style="display: grid; gap: 8px;">
+        <span style="font-size: 12px; letter-spacing: .14em; text-transform: uppercase; font-weight: 600; color: #7a1f3d;">Kortversjonen</span>
+        <h2 style="margin: 0; font-family: Alegreya, Georgia, serif; font-weight: 800; font-size: clamp(1.9rem, 4vw, 2.6rem); line-height: 1.15;">Har du bare to minutter</h2>
+      </div>
+      <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 16px;">
+        <div style="background: #fff; border: 1px solid #e2ddd8; border-radius: 14px; padding: 20px; display: grid; gap: 6px; align-content: start;"><span style="font-family: 'IBM Plex Mono', monospace; font-size: 14px; color: #7a1f3d;">01</span><b style="font-family: Alegreya, Georgia, serif; font-size: 20px;">Book Mugaritz et halvt år før</b><p style="margin: 0; font-size: 15px; color: #6b6360;">Dyrt, men fett. Mer teaterforestilling enn middag.</p></div>
+        <div style="background: #fff; border: 1px solid #e2ddd8; border-radius: 14px; padding: 20px; display: grid; gap: 6px; align-content: start;"><span style="font-family: 'IBM Plex Mono', monospace; font-size: 14px; color: #7a1f3d;">02</span><b style="font-family: Alegreya, Georgia, serif; font-size: 20px;">Ta toget til Tolosa for biffen</b><p style="margin: 0; font-size: 15px; color: #6b6360;">En halvtime ut av byen til Casa Julian. Si ja når de spør om du vil ha mer.</p></div>
+        <div style="background: #fff; border: 1px solid #e2ddd8; border-radius: 14px; padding: 20px; display: grid; gap: 6px; align-content: start;"><span style="font-family: 'IBM Plex Mono', monospace; font-size: 14px; color: #7a1f3d;">03</span><b style="font-family: Alegreya, Georgia, serif; font-size: 20px;">Guggenheim, også for ikke-kunstfolk</b><p style="margin: 0; font-size: 15px; color: #6b6360;">Bare å være der var utrolig kult. Avslutt med skinke på takterrassen over gata.</p></div>
+        <div style="background: #fff; border: 1px solid #e2ddd8; border-radius: 14px; padding: 20px; display: grid; gap: 6px; align-content: start;"><span style="font-family: 'IBM Plex Mono', monospace; font-size: 14px; color: #7a1f3d;">04</span><b style="font-family: Alegreya, Georgia, serif; font-size: 20px;">Pintxos, så bad</b><p style="margin: 0; font-size: 15px; color: #6b6360;">Bar til bar i gamlebyen om kvelden. Ut i havet på Zurriola hver morgen.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="program" style="padding: 56px 0; border-top: 1px solid #e2ddd8;">
+    <div style="max-width: 1040px; margin: 0 auto; padding: 0 16px; display: grid; gap: 22px;">
+      <div style="display: grid; gap: 8px;">
+        <span style="font-size: 12px; letter-spacing: .14em; text-transform: uppercase; font-weight: 600; color: #7a1f3d;">Dag for dag</span>
+        <h2 style="margin: 0; font-family: Alegreya, Georgia, serif; font-weight: 800; font-size: clamp(1.9rem, 4vw, 2.6rem); line-height: 1.15;">Slik ble dagene</h2>
+      </div>
+
+      <div style="background: #fff; border: 1px solid #e2ddd8; border-radius: 14px; overflow: hidden;">
+        <div style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 14px; padding: 18px 22px; background: #f1eeea; border-bottom: 1px solid #e2ddd8;">
+          <h3 style="margin: 0; font-family: Alegreya, Georgia, serif; font-weight: 700; font-size: 26px;">Torsdag 14. september</h3>
+          <span style="color: #6b6360; font-size: 15px;">Bilbao</span>
+          <span style="margin-left: auto; font-size: 12px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; padding: 4px 10px; border-radius: 999px; background: #e3eeea; color: #2d5b4f;">Kunst og skinke</span>
+        </div>
+        <ul style="list-style: none; margin: 0; padding: 8px 22px 18px;">
+          <li style="display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: 16px; padding: 12px 0; border-bottom: 1px dashed #e2ddd8;"><span style="font-family: 'IBM Plex Mono', monospace; font-size: 14px; color: #7a1f3d; padding-top: 2px;">12–13</span><div style="display: grid; gap: 3px;"><strong style="font-weight: 600;">Landet i Bilbao</strong><span style="color: #6b6360; font-size: 15px;">Buss fra flyplassen inn til sentrum, og rett inn i leiligheten.</span></div></li>
+          <li style="display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: 16px; padding: 12px 0; border-bottom: 1px dashed #e2ddd8;"><span style="font-family: 'IBM Plex Mono', monospace; font-size: 14px; color: #7a1f3d; padding-top: 2px;">Etterm.</span><div style="display: grid; gap: 3px;"><strong style="font-weight: 600;">Guggenheim-museet</strong><span style="color: #6b6360; font-size: 15px;">Helt fantastisk. Vi er ikke kunstfolk i det hele tatt, men bare å være der var utrolig kult. Kan anbefales for alle aldre og interesser.</span></div></li>
+          <li style="display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: 16px; padding: 12px 0;"><span style="font-family: 'IBM Plex Mono', monospace; font-size: 14px; color: #7a1f3d; padding-top: 2px;">Kveld</span><div style="display: grid; gap: 3px;"><strong style="font-weight: 600;">Ibérico-skinke på takterrassen</strong><span style="color: #6b6360; font-size: 15px;">Hotellet rett ved museet: gå inn, ta heisen til øverste etasje og sett deg ute med magisk utsikt over Guggenheim. Ingen stor middag i Bilbao, og det trengtes ikke.</span></div></li>
+        </ul>
+      </div>
+
+      <div style="background: #fff; border: 1px solid #e2ddd8; border-radius: 14px; overflow: hidden;">
+        <div style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 14px; padding: 18px 22px; background: #f1eeea; border-bottom: 1px solid #e2ddd8;">
+          <h3 style="margin: 0; font-family: Alegreya, Georgia, serif; font-weight: 700; font-size: 26px;">Fredag 15. til søndag 17. september</h3>
+          <span style="color: #6b6360; font-size: 15px;">San Sebastián, Errenteria og Tolosa</span>
+          <span style="margin-left: auto; font-size: 12px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; padding: 4px 10px; border-radius: 999px; background: #e3eeea; color: #2d5b4f;">Mat på skyhøyt nivå</span>
+        </div>
+        <ul style="list-style: none; margin: 0; padding: 8px 22px 18px;">
+          <li style="display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: 16px; padding: 12px 0; border-bottom: 1px dashed #e2ddd8;"><span style="font-family: 'IBM Plex Mono', monospace; font-size: 14px; color: #7a1f3d; padding-top: 2px;">Morgen</span><div style="display: grid; gap: 3px;"><strong style="font-weight: 600;">Buss til San Sebastián</strong><span style="color: #6b6360; font-size: 15px;">Cirka en time fra Bilbao, og inn i en Airbnb midt i byen.</span></div></li>
+          <li style="display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: 16px; padding: 12px 0; border-bottom: 1px dashed #e2ddd8;"><span style="font-family: 'IBM Plex Mono', monospace; font-size: 14px; color: #7a1f3d; padding-top: 2px;">Hver dag</span><div style="display: grid; gap: 3px;"><strong style="font-weight: 600;">Enkel frokost ute</strong><span style="color: #6b6360; font-size: 15px;">Bare sitte og nyte. Uansett hvor du er i San Sebastián, er nivået på maten skyhøyt.</span></div></li>
+          <li style="display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: 16px; padding: 12px 0; border-bottom: 1px dashed #e2ddd8;"><span style="font-family: 'IBM Plex Mono', monospace; font-size: 14px; color: #7a1f3d; padding-top: 2px;">Dag</span><div style="display: grid; gap: 3px;"><strong style="font-weight: 600;">Tur opp til festningen bak gamlebyen</strong><span style="color: #6b6360; font-size: 15px;">Monte Urgull, med den gamle festningen og utsikt over byen og bukta. En rolig runde der oppe.</span></div></li>
+          <li style="display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: 16px; padding: 12px 0; border-bottom: 1px dashed #e2ddd8;"><span style="font-family: 'IBM Plex Mono', monospace; font-size: 14px; color: #7a1f3d; padding-top: 2px;">Kveld</span><div style="display: grid; gap: 3px;"><strong style="font-weight: 600;">Mugaritz</strong><span style="color: #6b6360; font-size: 15px;">Taxi opp fra sentrum. 21 retter med drikkepakke, og vi satt lenge.</span></div></li>
+          <li style="display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: 16px; padding: 12px 0; border-bottom: 1px dashed #e2ddd8;"><span style="font-family: 'IBM Plex Mono', monospace; font-size: 14px; color: #7a1f3d; padding-top: 2px;">Morgen</span><div style="display: grid; gap: 3px;"><strong style="font-weight: 600;">Morgenbad på Zurriola</strong><span style="color: #6b6360; font-size: 15px;">Hver morgen, og aller best dagen etter den lange middagen. Frisk og godt.</span></div></li>
+          <li style="display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: 16px; padding: 12px 0;"><span style="font-family: 'IBM Plex Mono', monospace; font-size: 14px; color: #7a1f3d; padding-top: 2px;">Dag</span><div style="display: grid; gap: 3px;"><strong style="font-weight: 600;">Tog til Tolosa og Casa Julian</strong><span style="color: #6b6360; font-size: 15px;">Cirka en halvtime med tog. Vi surret litt rundt i den lille byen før biffen.</span></div></li>
+          <li style="display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: 16px; padding: 12px 0; border-top: 1px dashed #e2ddd8;"><span style="font-family: 'IBM Plex Mono', monospace; font-size: 14px; color: #7a1f3d; padding-top: 2px;">Siste kveld</span><div style="display: grid; gap: 3px;"><strong style="font-weight: 600;">Pintxos fra bar til bar i gamlebyen</strong><span style="color: #6b6360; font-size: 15px;">Vi skulle egentlig ut og spise middag, men gikk pub til pub i stedet. Vanvittig bra.</span></div></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding: 0; border-top: 1px solid #e2ddd8; background: #2d5b4f; color: #fbfaf8;">
+    <div style="max-width: 1040px; margin: 0 auto; padding: 56px 16px; display: grid; gap: 14px;">
+      <span style="font-size: 12px; letter-spacing: .14em; text-transform: uppercase; font-weight: 600; opacity: .85;">Høydepunktet ingen planla</span>
+      <p style="margin: 0; font-family: Alegreya, Georgia, serif; font-style: italic; font-weight: 500; font-size: clamp(1.6rem, 3.6vw, 2.4rem); line-height: 1.3; max-width: 30ch;">«Helt magisk å bade på stranden etter en lang middag dagen før. Frisk og godt.»</p>
+      <p style="margin: 0; opacity: .85; max-width: 60ch;">Vi badet på Zurriola-stranden i Gros hver morgen. Det er surfestranden i byen, og bølgene ser perfekte ut for surfing, så ta med brettet eller lei et neste gang.</p>
+    </div>
+  </section>
+
+  <section id="mat" style="padding: 56px 0; border-top: 1px solid #e2ddd8;">
+    <div style="max-width: 1040px; margin: 0 auto; padding: 0 16px; display: grid; gap: 22px;">
+      <div style="display: grid; gap: 8px;">
+        <span style="font-size: 12px; letter-spacing: .14em; text-transform: uppercase; font-weight: 600; color: #7a1f3d;">Mat og drikke</span>
+        <h2 style="margin: 0; font-family: Alegreya, Georgia, serif; font-weight: 800; font-size: clamp(1.9rem, 4vw, 2.6rem); line-height: 1.15;">To middager, to helt ulike verdener</h2>
+        <p style="margin: 0; color: #6b6360; max-width: 62ch;">Casa Julian er rustikk, enkel og rolig. Mugaritz er en teaterforestilling. Ta begge hvis du kan.</p>
+      </div>
+
+      <article style="background: #fff; border: 1px solid #e2ddd8; border-radius: 14px; overflow: hidden; display: flex; flex-wrap: wrap;">
+        <img src="img/mugaritz-8.jpg" alt="Mugaritz: rett formet som en ansiktsmaske" style="flex: 1 1 280px; min-height: 320px; max-height: 560px; width: 100%; object-fit: cover;">
+        <div style="flex: 999 1 440px; padding: 24px; display: grid; gap: 12px; align-content: start;">
+          <span style="font-size: 12px; letter-spacing: .1em; text-transform: uppercase; font-weight: 600; color: #6b6360;">Restaurant · Errenteria · taxi fra sentrum</span>
+          <h3 style="margin: 0; font-family: Alegreya, Georgia, serif; font-weight: 800; font-size: 34px;">Mugaritz</h3>
+          <p style="margin: 0; font-family: Alegreya, Georgia, serif; font-style: italic; font-size: 20px; color: #7a1f3d;">«Dyrt, men fett. Helt rått.»</p>
+          <p style="margin: 0; font-size: 16px;">Vi tok smaksmenyen med standard drikkepakke: 21 retter. Det er mer en teaterforestilling enn en middag. De villeste rettene og de villeste vinene kommer på rad og rekke, og sommelierene er utrolig flinke. Særlig for en som ikke er noen vinmann ble vinen en sinnssyk opplevelse. Én av rettene drikker du som suppe fra en pupp. Ja, du leste riktig.</p>
+          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 10px;">
+            <div style="background: #f1eeea; border-radius: 8px; padding: 10px 12px; font-size: 14px;"><b style="color: #7a1f3d; font-weight: 600; display: block;">Book</b>Et halvt år i forveien</div>
+            <div style="background: #f1eeea; border-radius: 8px; padding: 10px 12px; font-size: 14px;"><b style="color: #7a1f3d; font-weight: 600; display: block;">Bestill</b>Smaksmeny med drikkepakke</div>
+            <div style="background: #f1eeea; border-radius: 8px; padding: 10px 12px; font-size: 14px;"><b style="color: #7a1f3d; font-weight: 600; display: block;">Pris</b>Ca. 25 000 kr for fem</div>
+          </div>
+          <span style="font-size: 14px;"><a href="https://www.mugaritz.com">mugaritz.com</a></span>
+        </div>
+      </article>
+      <div style="display: grid; gap: 10px;"><span style="font-size: 12px; letter-spacing: .1em; text-transform: uppercase; font-weight: 600; color: #6b6360;">Et utvalg av de 21 rettene</span><div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 200px), 1fr)); gap: 10px;"><img src="img/mugaritz-1.jpg" alt="Mugaritz: Nøkkelkortet som starter kvelden" style="width: 100%; aspect-ratio: 3/4; object-fit: cover; border-radius: 10px;"><img src="img/mugaritz-2.jpg" alt="Mugaritz: To små snacks på steinfat" style="width: 100%; aspect-ratio: 3/4; object-fit: cover; border-radius: 10px;"><img src="img/mugaritz-3.jpg" alt="Mugaritz: En bunt timian servert som rett" style="width: 100%; aspect-ratio: 3/4; object-fit: cover; border-radius: 10px;"><img src="img/mugaritz-4.jpg" alt="Mugaritz: Suppen du drikker fra en pupp" style="width: 100%; aspect-ratio: 3/4; object-fit: cover; border-radius: 10px;"><img src="img/mugaritz-5.jpg" alt="Mugaritz: Rett servert på en svart stein" style="width: 100%; aspect-ratio: 3/4; object-fit: cover; border-radius: 10px;"><img src="img/mugaritz-6.jpg" alt="Mugaritz: To retter med kjøtt og sopp" style="width: 100%; aspect-ratio: 3/4; object-fit: cover; border-radius: 10px;"><img src="img/mugaritz-7.jpg" alt="Mugaritz: Sprø lag med karamell" style="width: 100%; aspect-ratio: 3/4; object-fit: cover; border-radius: 10px;"><img src="img/mugaritz-9.jpg" alt="Mugaritz: Desserten formet som en gris" style="width: 100%; aspect-ratio: 3/4; object-fit: cover; border-radius: 10px;"></div></div>
+
+      <article style="background: #fff; border: 1px solid #e2ddd8; border-radius: 14px; overflow: hidden; display: flex; flex-wrap: wrap;">
+        <img src="img/casa-julian-2.jpg" alt="Casa Julian: hele biffen med beinet" style="flex: 1 1 280px; min-height: 320px; max-height: 560px; width: 100%; object-fit: cover;">
+        <div style="flex: 999 1 440px; padding: 24px; display: grid; gap: 12px; align-content: start;">
+          <span style="font-size: 12px; letter-spacing: .1em; text-transform: uppercase; font-weight: 600; color: #6b6360;">Steakhouse · Tolosa · en halvtime med tog</span>
+          <h3 style="margin: 0; font-family: Alegreya, Georgia, serif; font-weight: 800; font-size: 34px;">Casa Julian</h3>
+          <p style="margin: 0; font-family: Alegreya, Georgia, serif; font-style: italic; font-size: 20px; color: #7a1f3d;">«Verdens beste biff»</p>
+          <p style="margin: 0; font-size: 16px;">En kjeller ved elva i en liten by. Biffene henger i skap på vei inn, og stemningen er magisk. Dyrene er håndplukket fra gårdene rett ovenfor, og de følger dem nesten fra de er kalver.</p>
+          <ol style="margin: 0; padding-left: 20px; display: grid; gap: 4px; font-size: 15px;">
+            <li>De spør hvor mye kjøtt du vil ha. Du bestemmer ikke stekegrad: den grilles inne i restauranten.</li>
+            <li>Vil du ha grønnsaker? Det er alt. Ingen saus, ingen poteter.</li>
+            <li>Vin tas rett fra hyllene bak der du sitter.</li>
+            <li>Kjøttet kommer på en fjøl midt på bordet. Vil du ha en halv kilo til, fortsetter de til du er i mål.</li>
+          </ol>
+          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 10px;">
+            <div style="background: #f1eeea; border-radius: 8px; padding: 10px 12px; font-size: 14px;"><b style="color: #7a1f3d; font-weight: 600; display: block;">Kom deg dit</b>Tog fra San Sebastián</div>
+            <div style="background: #f1eeea; border-radius: 8px; padding: 10px 12px; font-size: 14px;"><b style="color: #7a1f3d; font-weight: 600; display: block;">Pris</b>Ca. 6 000 kr for fem</div>
+          </div>
+        </div>
+      </article>
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 10px;"><img src="img/casa-julian-1.jpg" alt="Casa Julian: pimientos og tomatsalat før biffen" style="width: 100%; aspect-ratio: 4/3; object-fit: cover; border-radius: 10px;"></div>
+
+      <article style="background: #fff; border: 1px solid #e2ddd8; border-radius: 14px; overflow: hidden; display: flex; flex-wrap: wrap;">
+        <div style="flex: 999 1 440px; padding: 24px; display: grid; gap: 10px; align-content: start;">
+          <span style="font-size: 12px; letter-spacing: .1em; text-transform: uppercase; font-weight: 600; color: #6b6360;">Takterrasse · The Artist · Bilbao</span>
+          <h3 style="margin: 0; font-family: Alegreya, Georgia, serif; font-weight: 800; font-size: 30px;">Ibérico med utsikt</h3>
+          <p style="margin: 0; font-size: 16px;">Etter museet: gå inn på hotellet ved siden av, ta heisen til øverste etasje og sett deg ute. Fantastisk ibérico-skinke og magisk utsikt rett over Guggenheim.</p>
+          <span style="font-size: 14px; color: #6b6360;">The Artist Grand Hotel of Art (tidligere Gran Hotel Domine), rett over gata for museet.</span>
+        </div>
+      </article>
+
+      <article style="background: #fff; border: 1px solid #e2ddd8; border-radius: 14px; overflow: hidden; display: flex; flex-wrap: wrap;">
+        <img src="img/ss-bixigarri.jpg" alt="Bixigarri Taberna i gamlebyen i San Sebastián" style="flex: 1 1 280px; min-height: 300px; max-height: 520px; width: 100%; object-fit: cover;">
+        <div style="flex: 999 1 440px; padding: 24px; display: grid; gap: 10px; align-content: start;">
+          <span style="font-size: 12px; letter-spacing: .1em; text-transform: uppercase; font-weight: 600; color: #6b6360;">Pintxos-runde · gamlebyen i San Sebastián</span>
+          <h3 style="margin: 0; font-family: Alegreya, Georgia, serif; font-weight: 800; font-size: 30px;">Pub til pub i gamlebyen</h3>
+          <p style="margin: 0; font-family: Alegreya, Georgia, serif; font-style: italic; font-size: 20px; color: #7a1f3d;">«Vanvittig bra»</p>
+          <p style="margin: 0; font-size: 16px;">Hver eneste bar har pintxos stående på bardisken. Du bestiller fem øl eller fem glass vin, tar med deg litt mat, og går videre til neste. Så drikker og spiser du hele kvelden.</p>
+          <div style="background: #f1eeea; border-radius: 8px; padding: 10px 12px; font-size: 14px;"><b style="color: #7a1f3d; font-weight: 600;">Drikk txakoli:</b> den ferske, lett perlende lokale vinen, skjenket fra høyt over glasset. Frisk og lett, og perfekt til pintxos.</div>
+          <div style="background: #fff; border: 1px solid #e2ddd8; border-radius: 8px; padding: 10px 12px; font-size: 14px;"><b style="color: #7a1f3d; font-weight: 600;">En vi husker:</b> Bixigarri Taberna i gamlebyen, med vin og skinke på disken.</div>
+        </div>
+      </article>
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: 10px;"><img src="img/ss-jamon.jpg" alt="Jamón ibérico på bardisken" style="width: 100%; aspect-ratio: 4/3; object-fit: cover; border-radius: 10px;"><img src="img/ss-gate-2.jpg" alt="Kveld i gamlebyen i San Sebastián" style="width: 100%; aspect-ratio: 4/3; object-fit: cover; border-radius: 10px;"><img src="img/ss-gate-1.jpg" alt="Smal gate i gamlebyen" style="width: 100%; aspect-ratio: 4/3; object-fit: cover; border-radius: 10px;"><img src="img/ss-salat.jpg" alt="Ensalada mixta og en øl til lunsj" style="width: 100%; aspect-ratio: 4/3; object-fit: cover; border-radius: 10px;"><img src="img/ss-mat-1.jpg" alt="Stort skalldyrfat med hummer, sjøkreps, kamskjell og reker" style="width: 100%; aspect-ratio: 4/3; object-fit: cover; border-radius: 10px;"><img src="img/ss-mat-2.jpg" alt="Friterte calamares med aioli" style="width: 100%; aspect-ratio: 4/3; object-fit: cover; border-radius: 10px;"></div>
+
+      <article style="background: #fff; border: 1px solid #e2ddd8; border-radius: 14px; overflow: hidden; display: flex; flex-wrap: wrap;">
+        <div role="img" aria-label="SOMA IPA i glass og boks på bordet utenfor Monpas" style="flex: 1 1 280px; min-height: 240px; background: #f1eeea url(img/soma-ipa.jpg) center/cover;"></div>
+        <div style="flex: 999 1 440px; padding: 24px; display: grid; gap: 10px; align-content: start;">
+          <span style="font-size: 12px; letter-spacing: .1em; text-transform: uppercase; font-weight: 600; color: #6b6360;">Ølbar · Zurriola-stranden · 10–20 €</span>
+          <h3 style="margin: 0; font-family: Alegreya, Georgia, serif; font-weight: 800; font-size: 30px;">Monpas</h3>
+          <p style="margin: 0; font-family: Alegreya, Georgia, serif; font-style: italic; font-size: 20px; color: #7a1f3d;">«Fantastisk sted»</p>
+          <p style="margin: 0; font-size: 16px;">Et lite hull i veggen rett på stranda der vi badet hver morgen. Ølfolk som driver det, og utrolig mye god øl. Vi tok en del IPA her, og det ble favorittstedet vårt for øl i San Sebastián.</p>
+          <div style="background: #f1eeea; border-radius: 8px; padding: 10px 12px; font-size: 14px;"><b style="color: #7a1f3d; font-weight: 600;">Prøv SOMA-IPAen:</b> sinnssykt god.</div>
+        </div>
+      </article>
+
+      <div style="display: grid; gap: 12px; padding-top: 12px;">
+        <h3 style="margin: 0; font-family: Alegreya, Georgia, serif; font-weight: 700; font-size: 22px;">Også på lista vår</h3>
+        <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 12px;">
+          <div style="background: #fff; border: 1px solid #e2ddd8; border-radius: 12px; padding: 16px 18px; display: grid; gap: 4px;"><span style="font-size: 12px; letter-spacing: .1em; text-transform: uppercase; font-weight: 600; color: #6b6360;">Bilbao</span><b style="font-family: Alegreya, Georgia, serif; font-size: 20px;">El Puertito Oyster Bar</b><span style="font-size: 14px; color: #6b6360;">Østers i Bilbao</span></div>
+          <div style="background: #fff; border: 1px solid #e2ddd8; border-radius: 12px; padding: 16px 18px; display: grid; gap: 4px;"><span style="font-size: 12px; letter-spacing: .1em; text-transform: uppercase; font-weight: 600; color: #6b6360;">San Sebastián</span><b style="font-family: Alegreya, Georgia, serif; font-size: 20px;">Atari</b><span style="font-size: 14px; color: #6b6360;">Pintxos og vin</span></div>
+          <div style="background: #fff; border: 1px solid #e2ddd8; border-radius: 12px; padding: 16px 18px; display: grid; gap: 4px;"><span style="font-size: 12px; letter-spacing: .1em; text-transform: uppercase; font-weight: 600; color: #6b6360;">San Sebastián · Gros</span><b style="font-family: Alegreya, Georgia, serif; font-size: 20px;">Mala Gissona Beer House</b><span style="font-size: 14px; color: #6b6360;">Lokalt håndverksøl</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="bo" style="padding: 56px 0; border-top: 1px solid #e2ddd8;">
+    <div style="max-width: 1040px; margin: 0 auto; padding: 0 16px; display: grid; gap: 22px;">
+      <div style="display: grid; gap: 8px;">
+        <span style="font-size: 12px; letter-spacing: .14em; text-transform: uppercase; font-weight: 600; color: #7a1f3d;">Bo, reise og pris</span>
+        <h2 style="margin: 0; font-family: Alegreya, Georgia, serif; font-weight: 800; font-size: clamp(1.9rem, 4vw, 2.6rem); line-height: 1.15;">Praktisk</h2>
+      </div>
+      <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 16px;">
+        <div style="background: #fff; border: 1px solid #e2ddd8; border-radius: 14px; padding: 20px; display: grid; gap: 8px; align-content: start;"><b style="font-family: Alegreya, Georgia, serif; font-size: 20px;">Bilbao: Airbnb midt i byen</b><p style="margin: 0; font-size: 15px; color: #6b6360;">Tre soverom, én natt, ca. 2 000 kr til sammen. Helt perfekt.</p></div>
+        <div style="background: #fff; border: 1px solid #e2ddd8; border-radius: 14px; padding: 20px; display: grid; gap: 8px; align-content: start;"><b style="font-family: Alegreya, Georgia, serif; font-size: 20px;">San Sebastián: Airbnb midt i byen</b><p style="margin: 0; font-size: 15px; color: #6b6360;">Gåavstand til gamlebyen og stranden.</p></div>
+        <div style="background: #fff; border: 1px solid #e2ddd8; border-radius: 14px; padding: 20px; display: grid; gap: 8px; align-content: start;"><b style="font-family: Alegreya, Georgia, serif; font-size: 20px;">Å komme seg rundt</b><p style="margin: 0; font-size: 15px; color: #6b6360;">Buss fra flyplassen til Bilbao sentrum, og buss videre til San Sebastián (ca. 1 time). I San Sebastián brukte vi taxi og tog. Kollektivtransporten fungerte veldig bra.</p></div>
+      </div>
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1px; background: #e2ddd8; border: 1px solid #e2ddd8; border-radius: 12px; overflow: hidden;">
+        <div style="background: #fff; padding: 16px 18px; display: grid; gap: 2px;"><b style="font-family: Alegreya, Georgia, serif; font-size: 22px;">ca. 5 000 kr</b><span style="font-size: 13px; color: #6b6360;">Per person på Mugaritz</span></div>
+        <div style="background: #fff; padding: 16px 18px; display: grid; gap: 2px;"><b style="font-family: Alegreya, Georgia, serif; font-size: 22px;">ca. 1 200 kr</b><span style="font-size: 13px; color: #6b6360;">Per person på Casa Julian</span></div>
+        <div style="background: #fff; padding: 16px 18px; display: grid; gap: 2px;"><b style="font-family: Alegreya, Georgia, serif; font-size: 22px;">ca. 400 kr</b><span style="font-size: 13px; color: #6b6360;">Per person for natta i Bilbao</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="laerdom" style="padding: 56px 0; border-top: 1px solid #e2ddd8; background: #f8eedc;">
+    <div style="max-width: 1040px; margin: 0 auto; padding: 0 16px; display: grid; gap: 18px;">
+      <span style="font-size: 12px; letter-spacing: .14em; text-transform: uppercase; font-weight: 600; color: #8a560c;">Hva vi lærte</span>
+      <h2 style="margin: 0; font-family: Alegreya, Georgia, serif; font-weight: 800; font-size: clamp(1.9rem, 4vw, 2.6rem); line-height: 1.15;">Hvis vi skulle dratt igjen</h2>
+      <ul style="margin: 0; padding-left: 20px; display: grid; gap: 8px; font-size: 17px; max-width: 70ch;">
+        <li>Book Mugaritz et halvt år før. Det er verdt hver krone, men det må planlegges.</li>
+        <li>Ta både Mugaritz og Casa Julian. De er hverandres motsetninger.</li>
+        <li>Bruk en ettermiddag i Bilbao på Guggenheim, selv om du ikke bryr deg om kunst.</li>
+        <li>Drikk txakoli til pintxosene, og ikke bestem deg for én bar. Gå videre.</li>
+      </ul>
+      <div style="display: flex; flex-wrap: wrap; gap: 10px; padding-top: 8px;">
+        <a href="#turer" style="display: inline-flex; padding: 11px 18px; border-radius: 999px; border: 1px solid #e2ddd8; background: #fff; color: #1d1a19; font-weight: 600; text-decoration: none;">Alle tre turene</a>
+      </div>
+    </div>
+  </section>
+
+  <footer style="padding: 40px 0 64px; border-top: 1px solid #e2ddd8; color: #6b6360; font-size: 14px;">
+    <div style="max-width: 1040px; margin: 0 auto; padding: 0 16px; display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: center;">
+      <span style="font-family: Alegreya, Georgia, serif; font-weight: 800; font-size: 18px; color: #1d1a19;">Conrads matreiser</span>
+      <span>Sist oppdatert desember 2026</span>
+    </div>
+  </footer>
+</div>
+</div>
+
+<div class="page" id="barolo" data-page="barolo" hidden>
+<div style="background: #fbfaf8; color: #1d1a19; font-family: 'Work Sans', system-ui, sans-serif; font-size: 16px; line-height: 1.6;">
+
+  <nav aria-label="Hovedmeny" style="border-bottom: 1px solid #e2ddd8; background: #fbfaf8;">
+    <div style="max-width: 1040px; margin: 0 auto; padding: 0 16px; min-height: 60px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 24px;">
+      <a href="#turer" style="font-family: Alegreya, Georgia, serif; font-weight: 800; font-size: 22px; color: #1d1a19; text-decoration: none;">Conrads matreiser</a>
+      <div style="display: flex; flex-wrap: wrap; gap: 4px 20px; margin-left: auto; align-items: center; font-size: 15px; font-weight: 500;">
+        <a href="#program" style="color: #1d1a19; text-decoration: none;">Dag for dag</a>
+        <a href="#mat" style="color: #1d1a19; text-decoration: none;">Vin og mat</a>
+        <a href="#bo" style="color: #1d1a19; text-decoration: none;">Bo og reise</a>
+        <a href="#laerdom" style="color: #1d1a19; text-decoration: none;">Hva vi lærte</a>
+        <a href="#turer" style="display: inline-flex; padding: 6px 14px; border-radius: 999px; border: 1px solid #e2ddd8; background: #fff; color: #1d1a19; text-decoration: none; font-weight: 600; font-size: 14px;">Alle tre turene</a>
+      </div>
+    </div>
+  </nav>
+
+  <header style="padding: 0 0 48px;">
+    <div style="background: linear-gradient(180deg, rgba(90,18,41,0), rgba(90,18,41,.7)), url(img/la-morra-hero.jpg) center 40%/cover #7a1f3d; color: #fbfaf8;">
+      <div style="max-width: 1040px; margin: 0 auto; padding: 40px 16px 28px; min-height: 140px; display: flex; flex-direction: column; justify-content: flex-end; gap: 8px;">
+        <span style="font-size: 13px; opacity: .85;"><a href="#turer" style="color: #fbfaf8;">Turene</a> / Piemonte</span>
+      </div>
+    </div>
+    <div style="max-width: 1040px; margin: 0 auto; padding: 40px 16px 0; display: grid; gap: 28px;">
+      <div style="display: grid; gap: 14px;">
+        <span style="font-size: 12px; letter-spacing: .14em; text-transform: uppercase; font-weight: 600; color: #7a1f3d;">Tidligere reise · september 2025 · vinjakt</span>
+        <h1 style="margin: 0; font-family: Alegreya, Georgia, serif; font-weight: 800; font-size: clamp(2.4rem, 7vw, 4.4rem); line-height: 1.05;">Slik gjorde vi <em style="font-style: italic; font-weight: 500; color: #7a1f3d;">Barolo</em></h1>
+        <p style="margin: 0; color: #6b6360; max-width: 62ch; font-size: 18px;">En helg på vinjakt i Piemonte med ett mål: god vin og god mat. Vi bodde på Hotel Barolo midt i vinrankene, parkerte bilen og leide elsykler for hele helgen. Så syklet vi fra ås til ås, smakte vin, spiste pizza blant lokalfolk og havnet midt i en landsbyfest.</p>
+      </div>
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1px; background: #e2ddd8; border: 1px solid #e2ddd8; border-radius: 12px; overflow: hidden;">
+        <div style="background: #fff; padding: 16px 18px; display: grid; gap: 2px;"><b style="font-family: Alegreya, Georgia, serif; font-size: 22px;">11.–13.09.2025</b><span style="font-size: 13px; color: #6b6360;">Torsdag til lørdag</span></div>
+        <div style="background: #fff; padding: 16px 18px; display: grid; gap: 2px;"><b style="font-family: Alegreya, Georgia, serif; font-size: 22px;">Hotel Barolo</b><span style="font-size: 13px; color: #6b6360;">Gammel vingård midt i Barolo</span></div>
+        <div style="background: #fff; padding: 16px 18px; display: grid; gap: 2px;"><b style="font-family: Alegreya, Georgia, serif; font-size: 22px;">Elsykkel</b><span style="font-size: 13px; color: #6b6360;">Hele helgen, bilen sto</span></div>
+        <div style="background: #fff; padding: 16px 18px; display: grid; gap: 2px;"><b style="font-family: Alegreya, Georgia, serif; font-size: 22px;">ca. 35 km</b><span style="font-size: 13px; color: #6b6360;">Den lengste sykkeldagen</span></div>
+      </div>
+      <div style="display: flex; flex-wrap: wrap; gap: 10px;">
+        <a href="#program" style="display: inline-flex; padding: 12px 20px; border-radius: 999px; background: #7a1f3d; color: #fbfaf8; font-weight: 600; text-decoration: none;">Dag for dag</a>
+        <a href="#mat" style="display: inline-flex; padding: 12px 20px; border-radius: 999px; border: 1px solid #e2ddd8; background: #fff; color: #1d1a19; font-weight: 600; text-decoration: none;">Vin og mat</a>
+      </div>
+    </div>
+  </header>
+
+  <section style="padding: 48px 0; border-top: 1px solid #e2ddd8;">
+    <div style="max-width: 1040px; margin: 0 auto; padding: 0 16px; display: grid; gap: 20px;">
+      <div style="display: grid; gap: 8px;">
+        <span style="font-size: 12px; letter-spacing: .14em; text-transform: uppercase; font-weight: 600; color: #7a1f3d;">Kortversjonen</span>
+        <h2 style="margin: 0; font-family: Alegreya, Georgia, serif; font-weight: 800; font-size: clamp(1.9rem, 4vw, 2.6rem); line-height: 1.15;">Har du bare to minutter</h2>
+      </div>
+      <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 16px;">
+        <div style="background: #fff; border: 1px solid #e2ddd8; border-radius: 14px; padding: 20px; display: grid; gap: 6px; align-content: start;"><span style="font-family: 'IBM Plex Mono', monospace; font-size: 14px; color: #7a1f3d;">01</span><b style="font-family: Alegreya, Georgia, serif; font-size: 20px;">Lei elsykkel</b><p style="margin: 0; font-size: 15px; color: #6b6360;">Det er nesten ingen taxi, og du skal jo smake vin. Elsykkelen løser begge deler.</p></div>
+        <div style="background: #fff; border: 1px solid #e2ddd8; border-radius: 14px; padding: 20px; display: grid; gap: 6px; align-content: start;"><span style="font-family: 'IBM Plex Mono', monospace; font-size: 14px; color: #7a1f3d;">02</span><b style="font-family: Alegreya, Georgia, serif; font-size: 20px;">Bo på Hotel Barolo</b><p style="margin: 0; font-size: 15px; color: #6b6360;">Store rom, egen vin og vinranker så langt du ser når du våkner.</p></div>
+        <div style="background: #fff; border: 1px solid #e2ddd8; border-radius: 14px; padding: 20px; display: grid; gap: 6px; align-content: start;"><span style="font-family: 'IBM Plex Mono', monospace; font-size: 14px; color: #7a1f3d;">03</span><b style="font-family: Alegreya, Georgia, serif; font-size: 20px;">Smak vin hos Anselma</b><p style="margin: 0; font-size: 15px; color: #6b6360;">En utrolig morsom og kul smaking, med en vertinne som er Norges venn.</p></div>
+        <div style="background: #fff; border: 1px solid #e2ddd8; border-radius: 14px; padding: 20px; display: grid; gap: 6px; align-content: start;"><span style="font-family: 'IBM Plex Mono', monospace; font-size: 14px; color: #7a1f3d;">04</span><b style="font-family: Alegreya, Georgia, serif; font-size: 20px;">Spis der lokalfolka spiser</b><p style="margin: 0; font-size: 15px; color: #6b6360;">Den beste pizzaen fant vi på Bargiglio Rosso i nabobyen, der ingen snakket engelsk.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="program" style="padding: 56px 0; border-top: 1px solid #e2ddd8;">
+    <div style="max-width: 1040px; margin: 0 auto; padding: 0 16px; display: grid; gap: 22px;">
+      <div style="display: grid; gap: 8px;">
+        <span style="font-size: 12px; letter-spacing: .14em; text-transform: uppercase; font-weight: 600; color: #7a1f3d;">Dag for dag</span>
+        <h2 style="margin: 0; font-family: Alegreya, Georgia, serif; font-weight: 800; font-size: clamp(1.9rem, 4vw, 2.6rem); line-height: 1.15;">Slik ble helgen</h2>
+      </div>
+
+      <div style="background: #fff; border: 1px solid #e2ddd8; border-radius: 14px; overflow: hidden;">
+        <div style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 14px; padding: 18px 22px; background: #f1eeea; border-bottom: 1px solid #e2ddd8;">
+          <h3 style="margin: 0; font-family: Alegreya, Georgia, serif; font-weight: 700; font-size: 26px;">Torsdag 11. september</h3>
+          <span style="color: #6b6360; font-size: 15px;">Milano til Barolo</span>
+          <span style="margin-left: auto; font-size: 12px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; padding: 4px 10px; border-radius: 999px; background: #e3eeea; color: #2d5b4f;">Ankomst</span>
+        </div>
+        <ul style="list-style: none; margin: 0; padding: 8px 22px 18px;">
+          <li style="display: grid; grid-template-columns: 72px minmax(0, 1fr); gap: 16px; padding: 12px 0; border-bottom: 1px dashed #e2ddd8;"><span style="font-family: 'IBM Plex Mono', monospace; font-size: 14px; color: #7a1f3d; padding-top: 2px;">07:50</span><div style="display: grid; gap: 3px;"><strong style="font-weight: 600;">Fly fra Oslo</strong><span style="color: #6b6360; font-size: 15px;">Landet i Milano 10:30 og hentet leiebil.</span></div></li>
+          <li style="display: grid; grid-template-columns: 72px minmax(0, 1fr); gap: 16px; padding: 12px 0; border-bottom: 1px dashed #e2ddd8;"><span style="font-family: 'IBM Plex Mono', monospace; font-size: 14px; color: #7a1f3d; padding-top: 2px;">13:00</span><div style="display: grid; gap: 3px;"><strong style="font-weight: 600;">Inn på Hotel Barolo</strong><span style="color: #6b6360; font-size: 15px;">Cirka to timer å kjøre. Så sto bilen resten av turen.</span></div></li>
+          <li style="display: grid; grid-template-columns: 72px minmax(0, 1fr); gap: 16px; padding: 12px 0; border-bottom: 1px dashed #e2ddd8;"><span style="font-family: 'IBM Plex Mono', monospace; font-size: 14px; color: #7a1f3d; padding-top: 2px;">13:30</span><div style="display: grid; gap: 3px;"><strong style="font-weight: 600;">Lunsj på hotellterrassen</strong><span style="color: #6b6360; font-size: 15px;">Smaksmeny med vin til 35 euro per person. Magisk å sitte og se utover Barolo by.</span></div></li>
+          <li style="display: grid; grid-template-columns: 72px minmax(0, 1fr); gap: 16px; padding: 12px 0; border-bottom: 1px dashed #e2ddd8;"><span style="font-family: 'IBM Plex Mono', monospace; font-size: 14px; color: #7a1f3d; padding-top: 2px;">14:30</span><div style="display: grid; gap: 3px;"><strong style="font-weight: 600;">Vinsmaking på hotellet</strong><span style="color: #6b6360; font-size: 15px;">Hotellet er en gammel vingård med egen vin. Funket veldig bra. Etterpå: fritid og elsykler.</span></div></li>
+          <li style="display: grid; grid-template-columns: 72px minmax(0, 1fr); gap: 16px; padding: 12px 0;"><span style="font-family: 'IBM Plex Mono', monospace; font-size: 14px; color: #7a1f3d; padding-top: 2px;">19:00</span><div style="display: grid; gap: 3px;"><strong style="font-weight: 600;">Pizza på Bargiglio Rosso i Gallo d'Alba</strong><span style="color: #6b6360; font-size: 15px;">20 minutter på sykkel. En lokal sjappe der bare lokalfolk går, og ingen snakker engelsk.</span></div></li>
+          <li style="display: grid; grid-template-columns: 72px minmax(0, 1fr); gap: 16px; padding: 12px 0; border-top: 1px dashed #e2ddd8;"><span style="font-family: 'IBM Plex Mono', monospace; font-size: 14px; color: #7a1f3d; padding-top: 2px;">Kveld</span><div style="display: grid; gap: 3px;"><strong style="font-weight: 600;">Lokalfest på Piazza Falletti</strong><span style="color: #6b6360; font-size: 15px;">Tilbake i Barolo hørte vi lyd og så lys oppe ved Castello Falletti, og gikk opp for å sjekke. Det var en hyllest til en gammel artist fra Barolo, med band som spilte sangene hans. Vi blandet oss med de lokale og ble sittende.</span></div></li>
+        </ul>
+      </div>
+      <div style="background: #fff; border: 1px solid #e2ddd8; border-radius: 14px; overflow: hidden;">
+        <div style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 14px; padding: 18px 22px; background: #f1eeea; border-bottom: 1px solid #e2ddd8;">
+          <h3 style="margin: 0; font-family: Alegreya, Georgia, serif; font-weight: 700; font-size: 26px;">Fredag 12. september</h3>
+          <span style="color: #6b6360; font-size: 15px;">Serralunga og Monforte på sykkel</span>
+          <span style="margin-left: auto; font-size: 12px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; padding: 4px 10px; border-radius: 999px; background: #e3eeea; color: #2d5b4f;">ca. 35 km</span>
+        </div>
+        <ul style="list-style: none; margin: 0; padding: 8px 22px 18px;">
+          <li style="display: grid; grid-template-columns: 72px minmax(0, 1fr); gap: 16px; padding: 12px 0; border-bottom: 1px dashed #e2ddd8;"><span style="font-family: 'IBM Plex Mono', monospace; font-size: 14px; color: #7a1f3d; padding-top: 2px;">08:45</span><div style="display: grid; gap: 3px;"><strong style="font-weight: 600;">Avreise fra hotellet</strong><span style="color: #6b6360; font-size: 15px;">Cirka 45 minutter på sykkel til Serralunga. Veiene går opp på åsryggene med sinnssyk utsikt, og på sykkel får du tid til å ta inn stedene.</span></div></li>
+          <li style="display: grid; grid-template-columns: 72px minmax(0, 1fr); gap: 16px; padding: 12px 0; border-bottom: 1px dashed #e2ddd8;"><span style="font-family: 'IBM Plex Mono', monospace; font-size: 14px; color: #7a1f3d; padding-top: 2px;">10:00</span><div style="display: grid; gap: 3px;"><strong style="font-weight: 600;">Vinsmaking hos Giacomo Anselma i Serralunga</strong><span style="color: #6b6360; font-size: 15px;">Tips fra en god venn, og en av de morsomste smakingene vi har vært på.</span></div></li>
+          <li style="display: grid; grid-template-columns: 72px minmax(0, 1fr); gap: 16px; padding: 12px 0; border-bottom: 1px dashed #e2ddd8;"><span style="font-family: 'IBM Plex Mono', monospace; font-size: 14px; color: #7a1f3d; padding-top: 2px;">13:00</span><div style="display: grid; gap: 3px;"><strong style="font-weight: 600;">Lunsj på Vinoteca Centro Storico i Serralunga</strong><span style="color: #6b6360; font-size: 15px;">Vi ba om å få mange retter servert, og maten var utsøkt.</span></div></li>
+          <li style="display: grid; grid-template-columns: 72px minmax(0, 1fr); gap: 16px; padding: 12px 0; border-bottom: 1px dashed #e2ddd8;"><span style="font-family: 'IBM Plex Mono', monospace; font-size: 14px; color: #7a1f3d; padding-top: 2px;">17:00</span><div style="display: grid; gap: 3px;"><strong style="font-weight: 600;">Monforte d'Alba</strong><span style="color: #6b6360; font-size: 15px;">Cirka 45 minutter videre på sykkel. Så rundt via Monchiero og hjem til Barolo.</span></div></li>
+          <li style="display: grid; grid-template-columns: 72px minmax(0, 1fr); gap: 16px; padding: 12px 0;"><span style="font-family: 'IBM Plex Mono', monospace; font-size: 14px; color: #7a1f3d; padding-top: 2px;">Kveld</span><div style="display: grid; gap: 3px;"><strong style="font-weight: 600;">Middag på La Cantinetta i Barolo</strong><span style="color: #6b6360; font-size: 15px;">Planen var Baladin, men vi turte ikke å sykle langs hovedveien, og det hadde vært tungt å sykle hjem etterpå. Så vi spiste i Barolo i stedet, og det var meget god mat.</span></div></li>
+        </ul>
+      </div>
+      <div style="background: #fff; border: 1px solid #e2ddd8; border-radius: 14px; overflow: hidden;">
+        <div style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 14px; padding: 18px 22px; background: #f1eeea; border-bottom: 1px solid #e2ddd8;">
+          <h3 style="margin: 0; font-family: Alegreya, Georgia, serif; font-weight: 700; font-size: 26px;">Lørdag 13. september</h3>
+          <span style="color: #6b6360; font-size: 15px;">Alba, La Morra og en middag blant vinrankene</span>
+          <span style="margin-left: auto; font-size: 12px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; padding: 4px 10px; border-radius: 999px; background: #e3eeea; color: #2d5b4f;">Trøffel og vin</span>
+        </div>
+        <ul style="list-style: none; margin: 0; padding: 8px 22px 18px;">
+          <li style="display: grid; grid-template-columns: 72px minmax(0, 1fr); gap: 16px; padding: 12px 0; border-bottom: 1px dashed #e2ddd8;"><span style="font-family: 'IBM Plex Mono', monospace; font-size: 14px; color: #7a1f3d; padding-top: 2px;">09:30</span><div style="display: grid; gap: 3px;"><strong style="font-weight: 600;">Trøffeljakt utenfor Alba</strong><span style="color: #6b6360; font-size: 15px;">Med MyLanghe, 10 minutter med bil fra hotellet. Oppmøte på en herregård, så en guide, en trøffeljeger og trøffelhunden. Vi gikk et lite stykke inn i en dal og så hunden finne og markere trøfler, med litt historie om trøffeljegerne underveis. Mer turistgreie enn ekte jakt, og kanskje var trøflene lagt ut på forhånd, men det var en fascinerende seanse.</span></div></li>
+          <li style="display: grid; grid-template-columns: 72px minmax(0, 1fr); gap: 16px; padding: 12px 0; border-bottom: 1px dashed #e2ddd8;"><span style="font-family: 'IBM Plex Mono', monospace; font-size: 14px; color: #7a1f3d; padding-top: 2px;">13:00</span><div style="display: grid; gap: 3px;"><strong style="font-weight: 600;">Lang lunsj på Osteria Veglio i Annunziata</strong><span style="color: #6b6360; font-size: 15px;">Terrasse med utsikt over vingårdene. 15 minutter på sykkel.</span></div></li>
+          <li style="display: grid; grid-template-columns: 72px minmax(0, 1fr); gap: 16px; padding: 12px 0; border-bottom: 1px dashed #e2ddd8;"><span style="font-family: 'IBM Plex Mono', monospace; font-size: 14px; color: #7a1f3d; padding-top: 2px;">Ettermiddag</span><div style="display: grid; gap: 3px;"><strong style="font-weight: 600;">Opp til La Morra</strong><span style="color: #6b6360; font-size: 15px;">Vi syklet videre opp til La Morra og nøt utsikten over hele Barolo-distriktet. Så satt vi på en fortausrestaurant og fikk med oss et bryllup i kirken ved siden av. Så syklet vi ned den andre veien til Barolo, forbi rasteplassen: en magisk sykkeltur i ettermiddagssolen. Ca. 13 km til sammen. La Morra er et must.</span></div></li>
+          <li style="display: grid; grid-template-columns: 72px minmax(0, 1fr); gap: 16px; padding: 12px 0; border-bottom: 1px dashed #e2ddd8;"><span style="font-family: 'IBM Plex Mono', monospace; font-size: 14px; color: #7a1f3d; padding-top: 2px;">15:00</span><div style="display: grid; gap: 3px;"><strong style="font-weight: 600;">Fritid</strong><span style="color: #6b6360; font-size: 15px;">Barolo by er helt stunning, og verdt et besøk i seg selv.</span></div></li>
+          <li style="display: grid; grid-template-columns: 72px minmax(0, 1fr); gap: 16px; padding: 12px 0;"><span style="font-family: 'IBM Plex Mono', monospace; font-size: 14px; color: #7a1f3d; padding-top: 2px;">18:45</span><div style="display: grid; gap: 3px;"><strong style="font-weight: 600;">Middag hos Luigi Drocco</strong><span style="color: #6b6360; font-size: 15px;">Middag blant vinrankene, 20 minutter med taxi. Dessverre en nedtur: en skikkelig turistfelle.</span></div></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="kart" style="padding: 56px 0; border-top: 1px solid #e2ddd8;">
+    <div style="max-width: 1040px; margin: 0 auto; padding: 0 16px; display: grid; gap: 22px;">
+      <div style="display: grid; gap: 8px;">
+        <span style="font-size: 12px; letter-spacing: .14em; text-transform: uppercase; font-weight: 600; color: #7a1f3d;">Kart</span>
+        <h2 style="margin: 0; font-family: Alegreya, Georgia, serif; font-weight: 800; font-size: clamp(1.9rem, 4vw, 2.6rem); line-height: 1.15;">Hvor vi syklet</h2>
+        <p style="margin: 0; color: #6b6360; max-width: 62ch;">Alt ligger innenfor en liten firkant av åser og vinranker. To dager på sykkel: den lange fredagsrunden via Serralunga og Monforte, og en kortere lørdagstur til lunsj og La Morra.</p>
+      </div>
+      <div style="display: flex; flex-wrap: wrap; gap: 24px; align-items: start;">
+        <figure style="flex: 1 1 420px; margin: 0; background: #f3f1ec; border: 1px solid #e2ddd8; border-radius: 14px; padding: 8px;">
+          <svg viewBox="0 0 560 480" role="img" aria-label="Kart over to sykkelruter fra Hotel Barolo. Fredag: Serralunga d'Alba, Monforte d'Alba og Monchiero, ca. 34,5 km. Lørdag: Osteria Veglio og La Morra, ca. 13 km" style="width: 100%; height: auto; display: block;">
+            <text x="330" y="160" text-anchor="middle" font-family="Work Sans, sans-serif" font-size="12" fill="#6b6360">Castiglione Falletto</text>
+            <text x="240" y="330" text-anchor="middle" font-family="Work Sans, sans-serif" font-size="12" fill="#6b6360">Panerole</text>
+            <text x="440" y="300" text-anchor="middle" font-family="Work Sans, sans-serif" font-size="12" fill="#6b6360">Ornato</text>
+            <polyline points="168,214 190,170 230,140 290,90 340,31 380,80 417,102 425,136 440,180 457,231 459,282 480,320 510,370 525,401 470,425 425,442 370,410 298,381 240,368 200,390 150,420 100,430 47,445 110,420 170,395 204,345 190,300 157,258 168,214" fill="none" stroke="#7a1f3d" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"></polyline>
+            <polyline points="168,214 162,204 202,163 261,110 263,98 249,92 233,79 214,87 193,79 174,69 152,72 142,79 126,52 115,79 128,124 106,144 100,178 101,188 115,193 140,196 146,211 168,214" fill="none" stroke="#2d5b4f" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" opacity=".9"></polyline>
+            <line x1="168" y1="214" x2="352" y2="20" stroke="#a66a12" stroke-width="3" stroke-dasharray="6 8" stroke-linecap="round"></line>
+            <circle cx="168" cy="214" r="13" fill="#2d5b4f" stroke="#fbfaf8" stroke-width="2"></circle>
+            <text x="168" y="219" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="13" fill="#fbfaf8">H</text>
+            <text x="120" y="220" text-anchor="end" font-family="Alegreya, Georgia, serif" font-weight="700" font-size="17" fill="#1d1a19">Barolo</text>
+            <circle cx="457" cy="231" r="13" fill="#7a1f3d" stroke="#fbfaf8" stroke-width="2"></circle>
+            <text x="457" y="236" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="13" fill="#fbfaf8">1</text>
+            <text x="475" y="236" text-anchor="start" font-family="Alegreya, Georgia, serif" font-weight="700" font-size="17" fill="#1d1a19">Serralunga d'Alba</text>
+            <circle cx="298" cy="381" r="13" fill="#7a1f3d" stroke="#fbfaf8" stroke-width="2"></circle>
+            <text x="298" y="386" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="13" fill="#fbfaf8">2</text>
+            <text x="298" y="412" text-anchor="middle" font-family="Alegreya, Georgia, serif" font-weight="700" font-size="17" fill="#1d1a19">Monforte d'Alba</text>
+            <circle cx="47" cy="445" r="13" fill="#7a1f3d" stroke="#fbfaf8" stroke-width="2"></circle>
+            <text x="47" y="450" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="13" fill="#fbfaf8">3</text>
+            <text x="70" y="470" text-anchor="start" font-family="Alegreya, Georgia, serif" font-weight="700" font-size="17" fill="#1d1a19">Monchiero</text>
+            <circle cx="352" cy="20" r="13" fill="#a66a12" stroke="#fbfaf8" stroke-width="2"></circle>
+            <text x="352" y="25" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="13" fill="#fbfaf8">P</text>
+            <text x="372" y="26" text-anchor="start" font-family="Alegreya, Georgia, serif" font-weight="700" font-size="17" fill="#1d1a19">Gallo d'Alba</text>
+            <circle cx="126" cy="52" r="11" fill="#2d5b4f" stroke="#fbfaf8" stroke-width="2"></circle>
+            <text x="126" y="56" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" fill="#fbfaf8">L</text>
+            <text x="108" y="44" text-anchor="end" font-family="Alegreya, Georgia, serif" font-weight="700" font-size="17" fill="#1d1a19">La Morra</text>
+            <circle cx="233" cy="79" r="11" fill="#2d5b4f" stroke="#fbfaf8" stroke-width="2"></circle>
+            <text x="233" y="83" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" fill="#fbfaf8">V</text>
+            <text x="232" y="62" text-anchor="middle" font-family="Alegreya, Georgia, serif" font-weight="700" font-size="15" fill="#1d1a19">Osteria Veglio</text>
+            <text x="548" y="472" text-anchor="end" font-family="Work Sans, sans-serif" font-size="12" fill="#6b6360">Rødt: fredag, ca. 34,5 km · Grønt: lørdag, ca. 13 km</text>
+          </svg>
+        </figure>
+        <ul style="flex: 1 1 300px; list-style: none; margin: 0; padding: 0; display: grid; gap: 12px;">
+          <li style="display: grid; grid-template-columns: 28px minmax(0, 1fr); gap: 10px; align-items: start;"><span style="width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center; font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: #fbfaf8; background: #2d5b4f;">H</span><span><b>Hotel Barolo</b><br><span style="color: #6b6360; font-size: 15px;">Start og mål. Ruten går nordover forbi Castiglione Falletto.</span></span></li>
+          <li style="display: grid; grid-template-columns: 28px minmax(0, 1fr); gap: 10px; align-items: start;"><span style="width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center; font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: #fbfaf8; background: #7a1f3d;">1</span><span><b>Serralunga d'Alba</b><br><span style="color: #6b6360; font-size: 15px;">Smaking hos Giacomo Anselma og lunsj på Vinoteca Centro Storico. En dag her er perfekt.</span></span></li>
+          <li style="display: grid; grid-template-columns: 28px minmax(0, 1fr); gap: 10px; align-items: start;"><span style="width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center; font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: #fbfaf8; background: #7a1f3d;">2</span><span><b>Monforte d'Alba</b><br><span style="color: #6b6360; font-size: 15px;">Videre sørover og vestover langs åsryggene.</span></span></li>
+          <li style="display: grid; grid-template-columns: 28px minmax(0, 1fr); gap: 10px; align-items: start;"><span style="width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center; font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: #fbfaf8; background: #7a1f3d;">3</span><span><b>Monchiero</b><br><span style="color: #6b6360; font-size: 15px;">Sørligste punkt på runden før vi syklet hjem.</span></span></li>
+          <li style="display: grid; grid-template-columns: 28px minmax(0, 1fr); gap: 10px; align-items: start;"><span style="width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center; font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: #fbfaf8; background: #a66a12;">P</span><span><b>Bargiglio Rosso, Gallo d'Alba</b><br><span style="color: #6b6360; font-size: 15px;">Pizza torsdag kveld, egen tur.</span></span></li>
+          <li style="display: grid; grid-template-columns: 28px minmax(0, 1fr); gap: 10px; align-items: start;"><span style="width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center; font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: #fbfaf8; background: #2d5b4f;">V</span><span><b>Osteria Veglio, Annunziata</b><br><span style="color: #6b6360; font-size: 15px;">Lørdagens lange lunsj.</span></span></li>
+          <li style="display: grid; grid-template-columns: 28px minmax(0, 1fr); gap: 10px; align-items: start;"><span style="width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center; font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: #fbfaf8; background: #2d5b4f;">L</span><span><b>La Morra</b><br><span style="color: #6b6360; font-size: 15px;">Et must. Utsikt over hele Barolo-distriktet.</span></span></li>
+          <li style="font-size: 14px; color: #6b6360;">Rød linje er fredagsrunden (ca. 34,5 km). Grønn linje er lørdagens tur til lunsj og La Morra (ca. 13 km).</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding: 0; border-top: 1px solid #e2ddd8; background: #2d5b4f; color: #fbfaf8;">
+    <div style="max-width: 1040px; margin: 0 auto; padding: 56px 16px; display: grid; gap: 14px;">
+      <span style="font-size: 12px; letter-spacing: .14em; text-transform: uppercase; font-weight: 600; opacity: .85;">Morgenen på Hotel Barolo</span>
+      <p style="margin: 0; font-family: Alegreya, Georgia, serif; font-style: italic; font-weight: 500; font-size: clamp(1.6rem, 3.6vw, 2.4rem); line-height: 1.3; max-width: 32ch;">«Å våkne opp om morgenen og se utover vinranke etter vinranke er helt magisk.»</p>
+      <p style="margin: 0; opacity: .85; max-width: 60ch;">Ta det med god tid der nede.</p>
+    </div>
+  </section>
+
+  <section id="mat" style="padding: 56px 0; border-top: 1px solid #e2ddd8;">
+    <div style="max-width: 1040px; margin: 0 auto; padding: 0 16px; display: grid; gap: 22px;">
+      <div style="display: grid; gap: 8px;">
+        <span style="font-size: 12px; letter-spacing: .14em; text-transform: uppercase; font-weight: 600; color: #7a1f3d;">Vin og mat</span>
+        <h2 style="margin: 0; font-family: Alegreya, Georgia, serif; font-weight: 800; font-size: clamp(1.9rem, 4vw, 2.6rem); line-height: 1.15;">Der vi smakte og spiste</h2>
+      </div>
+
+      <article style="background: #fff; border: 1px solid #e2ddd8; border-radius: 14px; overflow: hidden; display: flex; flex-wrap: wrap;">
+        <img src="img/anselma.jpg" alt="Vertinnen hos Giacomo Anselma med flasker av Barolo Riserva og Langhe Nebbiolo foran vingårdens våpenskjold" style="flex: 1 1 280px; min-height: 360px; max-height: 560px; width: 100%; object-fit: cover; object-position: center 30%;">
+        <div style="flex: 999 1 440px; padding: 24px; display: grid; gap: 12px; align-content: start;">
+          <span style="font-size: 12px; letter-spacing: .1em; text-transform: uppercase; font-weight: 600; color: #6b6360;">Vingård · Serralunga d'Alba · på sykkel</span>
+          <h3 style="margin: 0; font-family: Alegreya, Georgia, serif; font-weight: 800; font-size: 34px;">Giacomo Anselma</h3>
+          <p style="margin: 0; font-family: Alegreya, Georgia, serif; font-style: italic; font-size: 20px; color: #7a1f3d;">«En fantastisk dame som er Norges venn»</p>
+          <p style="margin: 0; font-size: 16px;">En god venn tipset oss om at vi måtte dit. Vi ble tatt imot av vertinnen selv, og det ble en utrolig morsom og kul smaking av vinene hennes.</p>
+          <div style="background: #f1eeea; border-radius: 8px; padding: 10px 12px; font-size: 14px;"><b style="color: #7a1f3d; font-weight: 600;">Book:</b> Smaking og omvisning må avtales på forhånd.</div>
+        </div>
+      </article>
+
+      <article style="background: #fff; border: 1px solid #e2ddd8; border-radius: 14px; overflow: hidden; display: flex; flex-wrap: wrap;">
+        <img src="img/vinoteca.jpg" alt="Osteplate med syltetøy og spekeskinke på Vinoteca Centro Storico" style="flex: 1 1 280px; min-height: 240px; width: 100%; object-fit: cover;">
+        <div style="flex: 999 1 440px; padding: 24px; display: grid; gap: 10px; align-content: start;">
+          <span style="font-size: 12px; letter-spacing: .1em; text-transform: uppercase; font-weight: 600; color: #6b6360;">Vinbar · Serralunga d'Alba · 30–80 €</span>
+          <h3 style="margin: 0; font-family: Alegreya, Georgia, serif; font-weight: 800; font-size: 30px;">Vinoteca Centro Storico</h3>
+          <p style="margin: 0; font-family: Alegreya, Georgia, serif; font-style: italic; font-size: 20px; color: #7a1f3d;">«Maten var utsøkt»</p>
+          <p style="margin: 0; font-size: 16px;">Lunsj midt på sykkelturen. Et veldig hyggelig sted, og vi ba om å få mange retter servert. Nydelig.</p>
+          <div style="background: #f8eedc; border-radius: 8px; padding: 10px 12px; font-size: 14px;"><b style="color: #8a560c; font-weight: 600;">Vær forberedt:</b> Eieren var noe frekk. Ta det med deg når du drar dit, og la maten tale.</div>
+          <span style="font-size: 14px; color: #6b6360;">Via Roma 6, Serralunga d'Alba</span>
+        </div>
+      </article>
+
+      <article style="background: #fff; border: 1px solid #e2ddd8; border-radius: 14px; overflow: hidden; display: flex; flex-wrap: wrap;">
+        <div style="flex: 999 1 440px; padding: 24px; display: grid; gap: 10px; align-content: start;">
+          <span style="font-size: 12px; letter-spacing: .1em; text-transform: uppercase; font-weight: 600; color: #6b6360;">Piemontesisk · Barolo · 30–40 €</span>
+          <h3 style="margin: 0; font-family: Alegreya, Georgia, serif; font-weight: 800; font-size: 30px;">La Cantinetta</h3>
+          <p style="margin: 0; font-family: Alegreya, Georgia, serif; font-style: italic; font-size: 20px; color: #7a1f3d;">«Meget god mat»</p>
+          <p style="margin: 0; font-size: 16px;">Fredagsmiddagen, i gangavstand fra hotellet. Et trygt valg når du ikke vil sykle eller ta dyr taxi om kvelden.</p>
+          <span style="font-size: 14px; color: #6b6360;">Via Roma 33, Barolo</span>
+        </div>
+      </article>
+
+      <article style="background: #fff; border: 1px solid #e2ddd8; border-radius: 14px; overflow: hidden; display: flex; flex-wrap: wrap;">
+        <img src="img/hb-balkong.jpg" alt="Utsikt fra balkongen på Hotel Barolo over bassenget, landsbyen og vinmarkene" style="flex: 1 1 280px; min-height: 340px; max-height: 600px; width: 100%; object-fit: cover;">
+        <div style="flex: 999 1 440px; padding: 24px; display: grid; gap: 12px; align-content: start;">
+          <span style="font-size: 12px; letter-spacing: .1em; text-transform: uppercase; font-weight: 600; color: #6b6360;">3-stjerners hotell og vingård · Barolo</span>
+          <h3 style="margin: 0; font-family: Alegreya, Georgia, serif; font-weight: 800; font-size: 34px;">Hotel Barolo</h3>
+          <p style="margin: 0; font-family: Alegreya, Georgia, serif; font-style: italic; font-size: 20px; color: #7a1f3d;">«Utrolig kult hotell. Anbefales.»</p>
+          <p style="margin: 0; font-size: 16px;">En gammel vingård med egen vin. Rommene er store, og stedet er gammelt, men har sin egen sjarm. Lunsj på terrassen (smaksmeny med vin, 35 euro per person) med utsikt over Barolo by var magisk, vinsmakingen på hotellet funket veldig bra, og folka som jobber der er utrolig hyggelige.</p>
+          <div style="background: #f1eeea; border-radius: 8px; padding: 10px 12px; font-size: 14px;"><b style="color: #7a1f3d; font-weight: 600;">Vinkjelleren:</b> Husets vin er Brezza, og under hotellet ligger kjelleren med store fat av Barolo og Nebbiolo og tusenvis av flasker.</div>
+          <div style="background: #f8eedc; border-radius: 8px; padding: 10px 12px; font-size: 14px;"><b style="color: #8a560c; font-weight: 600;">Fun fact:</b> Har du hår på hodet, må du bruke badehette i bassenget ute.</div>
+        </div>
+      </article>
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); gap: 10px;"><video src="img/barolo-balkong.mp4" poster="img/barolo-balkong.jpg" controls playsinline preload="none" aria-label="Video fra balkongen: utsikt over Barolo og vinmarkene" style="width: 100%; aspect-ratio: 3/4; object-fit: cover; border-radius: 10px; background: #1d1a19;"></video><img src="img/hb-fat.jpg" alt="Store fat med Barolo Sarmassa i hotellets vinkjeller" style="width: 100%; aspect-ratio: 3/4; object-fit: cover; border-radius: 10px;"><img src="img/hb-kjeller.jpg" alt="Flaskelageret i kjelleren under Hotel Barolo" style="width: 100%; aspect-ratio: 3/4; object-fit: cover; border-radius: 10px;"><img src="img/hb-flasker.jpg" alt="Brezza Barolo Castellero 2018" style="width: 100%; aspect-ratio: 3/4; object-fit: cover; border-radius: 10px;"><img src="img/hb-gate.jpg" alt="Brosteinsgate i Barolo" style="width: 100%; aspect-ratio: 3/4; object-fit: cover; border-radius: 10px;"></div>
+
+      <article style="background: #fff; border: 1px solid #e2ddd8; border-radius: 14px; overflow: hidden; display: flex; flex-wrap: wrap;">
+        <video src="img/la-morra.mp4" poster="img/la-morra.jpg" controls playsinline preload="none" aria-label="Video fra utsiktspunktet i La Morra over vinmarkene i Langhe" style="flex: 1 1 260px; width: 100%; max-height: 560px; aspect-ratio: 9/16; object-fit: cover; background: #1d1a19;"></video>
+        <div style="flex: 999 1 400px; padding: 24px; display: grid; gap: 10px; align-content: start;">
+          <span style="font-size: 12px; letter-spacing: .1em; text-transform: uppercase; font-weight: 600; color: #6b6360;">Utsiktspunkt · La Morra</span>
+          <h3 style="margin: 0; font-family: Alegreya, Georgia, serif; font-weight: 800; font-size: 30px;">Hele Langhe under deg</h3>
+          <p style="margin: 0; font-size: 16px;">Fra terrassen i La Morra ser du vinrankene bølge seg i alle retninger, med Barolo nede i dalen. Lørdagens korte sykkeltur gikk hit etter lunsjen på Osteria Veglio.</p>
+        </div>
+      </article>
+
+      <div style="background: #fff; border: 1px solid #e2ddd8; border-radius: 14px; padding: 24px; display: grid; gap: 14px;">
+        <div style="display: grid; gap: 6px;">
+          <span style="font-size: 12px; letter-spacing: .1em; text-transform: uppercase; font-weight: 600; color: #6b6360;">Lange lunsjer</span>
+          <h3 style="margin: 0; font-family: Alegreya, Georgia, serif; font-weight: 800; font-size: 30px;">Heller lange lunsjer enn lange middager</h3>
+          <p style="margin: 0; font-size: 16px;">Noen av de beste måltidene på turen var sinnssyke, lange lunsjer. Helt magisk.</p>
+        </div>
+        <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 12px;">
+          <div style="background: #f1eeea; border-radius: 12px; padding: 16px 18px; display: grid; gap: 6px; align-content: start;"><span style="font-size: 12px; letter-spacing: .1em; text-transform: uppercase; font-weight: 600; color: #6b6360;">Piemontesisk · 40–70 €</span><b style="font-family: Alegreya, Georgia, serif; font-size: 22px;">Osteria Veglio</b><span style="font-size: 14px;">Lørdag kl. 13, i Annunziata ved La Morra: lang lunsj på terrassen med utsikt over vingårdene. Bestill bord på forhånd.</span></div>
+          <div style="background: #f1eeea; border-radius: 12px; padding: 16px 18px; display: grid; gap: 6px; align-content: start;"><img src="img/vinoteca.jpg" alt="Osteplate og spekeskinke til lunsj på Vinoteca" style="width: 100%; aspect-ratio: 4/3; object-fit: cover; border-radius: 8px;"><span style="font-size: 12px; letter-spacing: .1em; text-transform: uppercase; font-weight: 600; color: #6b6360;">Vinbar · Serralunga d'Alba · 30–80 €</span><b style="font-family: Alegreya, Georgia, serif; font-size: 22px;">Vinoteca Centro Storico</b><span style="font-size: 14px;">Fredag kl. 13, midt på sykkelturen etter smakingen hos Anselma. Vi ba om å få mange retter servert, og maten var utsøkt.</span></div>
+          <div style="background: #f1eeea; border-radius: 12px; padding: 16px 18px; display: grid; gap: 6px; align-content: start;"><span style="font-size: 12px; letter-spacing: .1em; text-transform: uppercase; font-weight: 600; color: #6b6360;">Hotellterrassen · Barolo · 35 €</span><b style="font-family: Alegreya, Georgia, serif; font-size: 22px;">Lunsj på Hotel Barolo</b><span style="font-size: 14px;">Smaksmeny med vin til 35 euro per person på terrassen, med utsikt over Barolo by. Magisk.</span></div>
+        </div>
+      </div>
+
+      <article style="background: #fff; border: 1px solid #e2ddd8; border-radius: 14px; overflow: hidden; display: flex; flex-wrap: wrap;">
+        <div style="flex: 999 1 440px; padding: 24px; display: grid; gap: 10px; align-content: start;">
+          <span style="font-size: 12px; letter-spacing: .1em; text-transform: uppercase; font-weight: 600; color: #6b6360;">Pizzeria · Gallo d'Alba (Grinzane Cavour) · 20–30 € · 20–40 min på sykkel</span>
+          <h3 style="margin: 0; font-family: Alegreya, Georgia, serif; font-weight: 800; font-size: 30px;">Bargiglio Rosso</h3>
+          <p style="margin: 0; font-size: 16px;">En liten lokal sjappe der ingen snakker engelsk, men der de bare lager nydelig mat. Bare lokale folk. En helt nydelig opplevelse.</p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section id="tips" style="padding: 56px 0; border-top: 1px solid #e2ddd8; background: #f1eeea;">
+    <div style="max-width: 1040px; margin: 0 auto; padding: 0 16px; display: grid; gap: 14px;">
+      <div style="display: grid; gap: 8px;">
+        <span style="font-size: 12px; letter-spacing: .14em; text-transform: uppercase; font-weight: 600; color: #7a1f3d;">Fra researchen</span>
+        <h2 style="margin: 0; font-family: Alegreya, Georgia, serif; font-weight: 800; font-size: clamp(1.9rem, 4vw, 2.6rem); line-height: 1.15;">Flere steder venner anbefalte</h2>
+        <p style="margin: 0; color: #6b6360; max-width: 62ch;">Lista vi planla etter. Alle er anbefalt av venner som kjenner området. Vi rakk ikke alt, men dette er et godt sted å starte.</p>
+      </div>
+      <h3 style="margin: 8px 0 0; font-family: Alegreya, Georgia, serif; font-weight: 700; font-size: 22px;">Vingårder og smaking</h3>
+        <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 12px;">
+          <div style="background: #fff; border: 1px solid #e2ddd8; border-radius: 12px; padding: 16px 18px; display: grid; gap: 4px; align-content: start;"><span style="font-size: 12px; letter-spacing: .1em; text-transform: uppercase; font-weight: 600; color: #6b6360;">Vingård · Castiglione Falletto</span><b style="font-family: Alegreya, Georgia, serif; font-size: 20px;">Vietti</b><span style="font-size: 14px; color: #6b6360;">Vinsmaking må bestilles på forhånd.</span></div>
+          <div style="background: #fff; border: 1px solid #e2ddd8; border-radius: 12px; padding: 16px 18px; display: grid; gap: 4px; align-content: start;"><span style="font-size: 12px; letter-spacing: .1em; text-transform: uppercase; font-weight: 600; color: #6b6360;">Vingård</span><b style="font-family: Alegreya, Georgia, serif; font-size: 20px;">Palladino</b><span style="font-size: 14px; color: #6b6360;">Vinsmaking etter avtale.</span></div>
+          <div style="background: #fff; border: 1px solid #e2ddd8; border-radius: 12px; padding: 16px 18px; display: grid; gap: 4px; align-content: start;"><span style="font-size: 12px; letter-spacing: .1em; text-transform: uppercase; font-weight: 600; color: #6b6360;">Vingård</span><b style="font-family: Alegreya, Georgia, serif; font-size: 20px;">Luca Marenco Viticoltore</b><span style="font-size: 14px; color: #6b6360;">Kan være en kul vingård.</span></div>
+          <div style="background: #fff; border: 1px solid #e2ddd8; border-radius: 12px; padding: 16px 18px; display: grid; gap: 4px; align-content: start;"><span style="font-size: 12px; letter-spacing: .1em; text-transform: uppercase; font-weight: 600; color: #6b6360;">Vingård</span><b style="font-family: Alegreya, Georgia, serif; font-size: 20px;">Luigi Drocco</b><span style="font-size: 14px; color: #6b6360;">Vingård. Vi spiste middag her lørdag. En nedtur og en skikkelig turistfelle, så den anbefaler vi ikke.</span></div>
+          <div style="background: #fff; border: 1px solid #e2ddd8; border-radius: 12px; padding: 16px 18px; display: grid; gap: 4px; align-content: start;"><span style="font-size: 12px; letter-spacing: .1em; text-transform: uppercase; font-weight: 600; color: #6b6360;">Vingård · Barolo</span><b style="font-family: Alegreya, Georgia, serif; font-size: 20px;">E. Pira &amp; Figli</b><span style="font-size: 14px; color: #6b6360;">Meget god vingård i selve Barolo.</span></div>
+        </div>
+      <h3 style="margin: 8px 0 0; font-family: Alegreya, Georgia, serif; font-weight: 700; font-size: 22px;">Lunsj og middag</h3>
+        <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 12px;">
+          <div style="background: #fff; border: 1px solid #e2ddd8; border-radius: 12px; padding: 16px 18px; display: grid; gap: 4px; align-content: start;"><span style="font-size: 12px; letter-spacing: .1em; text-transform: uppercase; font-weight: 600; color: #6b6360;">Restaurant · 30–50 €</span><b style="font-family: Alegreya, Georgia, serif; font-size: 20px;">Osteria dell'Arco</b><span style="font-size: 14px; color: #6b6360;">Tipset som en av de beste i verden, men ikke dyrt: ca. 30 euro per hode.</span></div>
+          <div style="background: #fff; border: 1px solid #e2ddd8; border-radius: 12px; padding: 16px 18px; display: grid; gap: 4px; align-content: start;"><span style="font-size: 12px; letter-spacing: .1em; text-transform: uppercase; font-weight: 600; color: #6b6360;">Restaurant · 40–50 €</span><b style="font-family: Alegreya, Georgia, serif; font-size: 20px;">L'Osteria del Vignaiolo</b><span style="font-size: 14px; color: #6b6360;">Alt om vin. Lunsj og middag.</span></div>
+          <div style="background: #fff; border: 1px solid #e2ddd8; border-radius: 12px; padding: 16px 18px; display: grid; gap: 4px; align-content: start;"><span style="font-size: 12px; letter-spacing: .1em; text-transform: uppercase; font-weight: 600; color: #6b6360;">Osteria og hotell</span><b style="font-family: Alegreya, Georgia, serif; font-size: 20px;">L'Eremo della Gasprina</b><span style="font-size: 14px; color: #6b6360;">Alt om vin, perfekt til lunsj og middag. Må bestilles på forhånd.</span></div>
+          <div style="background: #fff; border: 1px solid #e2ddd8; border-radius: 12px; padding: 16px 18px; display: grid; gap: 4px; align-content: start;"><span style="font-size: 12px; letter-spacing: .1em; text-transform: uppercase; font-weight: 600; color: #6b6360;">Piemontesisk · Castiglione Falletto · 40–80 €</span><b style="font-family: Alegreya, Georgia, serif; font-size: 20px;">Le Torri</b><span style="font-size: 14px; color: #6b6360;">Perfekt sted for en rosé i sola med utsikt over dalen.</span></div>
+        </div>
+      <h3 style="margin: 8px 0 0; font-family: Alegreya, Georgia, serif; font-weight: 700; font-size: 22px;">Kaffe, drinker, bo og opplevelser</h3>
+        <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 12px;">
+          <div style="background: #fff; border: 1px solid #e2ddd8; border-radius: 12px; padding: 16px 18px; display: grid; gap: 4px; align-content: start;"><span style="font-size: 12px; letter-spacing: .1em; text-transform: uppercase; font-weight: 600; color: #6b6360;">Cocktailbar</span><b style="font-family: Alegreya, Georgia, serif; font-size: 20px;">Panorama Bar</b><span style="font-size: 14px; color: #6b6360;">På vei til Baladin. Nydelig utsikt.</span></div>
+          <div style="background: #fff; border: 1px solid #e2ddd8; border-radius: 12px; padding: 16px 18px; display: grid; gap: 4px; align-content: start;"><span style="font-size: 12px; letter-spacing: .1em; text-transform: uppercase; font-weight: 600; color: #6b6360;">Espressobar</span><b style="font-family: Alegreya, Georgia, serif; font-size: 20px;">Bar San Carlo</b><span style="font-size: 14px; color: #6b6360;">Kaffestopp på vei til Alba.</span></div>
+          <div style="background: #fff; border: 1px solid #e2ddd8; border-radius: 12px; padding: 16px 18px; display: grid; gap: 4px; align-content: start;"><span style="font-size: 12px; letter-spacing: .1em; text-transform: uppercase; font-weight: 600; color: #6b6360;">5-stjerners hotell</span><b style="font-family: Alegreya, Georgia, serif; font-size: 20px;">Il Boscareto Resort &amp; Spa</b><span style="font-size: 14px; color: #6b6360;">Hotell med fet utsikt.</span></div>
+          <div style="background: #fff; border: 1px solid #e2ddd8; border-radius: 12px; padding: 16px 18px; display: grid; gap: 4px; align-content: start;"><span style="font-size: 12px; letter-spacing: .1em; text-transform: uppercase; font-weight: 600; color: #6b6360;">Opplevelse · Alba</span><b style="font-family: Alegreya, Georgia, serif; font-size: 20px;">Trøffeljakt</b><span style="font-size: 14px; color: #6b6360;">Vi var med, via MyLanghe. Se dag for dag.</span></div>
+        </div>
+    </div>
+  </section>
+
+  <section style="padding: 48px 0; border-top: 1px solid #e2ddd8;">
+    <div style="max-width: 1040px; margin: 0 auto; padding: 0 16px; display: grid; gap: 16px;">
+      <div style="display: grid; gap: 8px;">
+        <span style="font-size: 12px; letter-spacing: .14em; text-transform: uppercase; font-weight: 600; color: #7a1f3d;">Det vi ikke rakk</span>
+        <h2 style="margin: 0; font-family: Alegreya, Georgia, serif; font-weight: 800; font-size: clamp(1.6rem, 3.4vw, 2.2rem); line-height: 1.15;">Tips til neste gang</h2>
+      </div>
+      <article style="background: #fff; border: 1px dashed #c9c1bb; border-radius: 14px; padding: 22px 24px; display: grid; gap: 10px;">
+        <span style="font-size: 12px; letter-spacing: .1em; text-transform: uppercase; font-weight: 600; color: #6b6360;">Ølhall · 20–30 €</span>
+        <h3 style="margin: 0; font-family: Alegreya, Georgia, serif; font-weight: 800; font-size: 28px;">Baladin Open Garden</h3>
+        <p style="margin: 0; font-size: 16px;">Et sykt bra sted for deg som vil ha et ølstopp i verdensklasse midt i vinland. Vi kom oss aldri dit, fordi det føltes litt farlig å sykle på den store veien.</p>
+        <div style="background: #f8eedc; border-radius: 8px; padding: 10px 12px; font-size: 14px;"><b style="color: #8a560c; font-weight: 600;">Tips:</b> Ta taxi hit i stedet for elsykkel. Hovedveien er ingen sykkelvei, og det er tungt å sykle hjem etter middag. Men taxi er dyrt i Barolo, så regn med det: ca. 80–100 euro fra Barolo by til Baladin. Reserver bord.</div>
+        <div style="background: #f1eeea; border-radius: 8px; padding: 10px 12px; font-size: 14px;"><b style="font-weight: 600;">Omvisning:</b> Det går an å få omvisning på bryggeriet hvis du booker det på forhånd.</div>
+      </article>
+    </div>
+  </section>
+
+  <section id="bo" style="padding: 56px 0; border-top: 1px solid #e2ddd8;">
+    <div style="max-width: 1040px; margin: 0 auto; padding: 0 16px; display: grid; gap: 22px;">
+      <div style="display: grid; gap: 8px;">
+        <span style="font-size: 12px; letter-spacing: .14em; text-transform: uppercase; font-weight: 600; color: #7a1f3d;">Bo og reise</span>
+        <h2 style="margin: 0; font-family: Alegreya, Georgia, serif; font-weight: 800; font-size: clamp(1.9rem, 4vw, 2.6rem); line-height: 1.15;">Praktisk</h2>
+      </div>
+      <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 16px;">
+        <div style="background: #fff; border: 1px solid #e2ddd8; border-radius: 14px; padding: 20px; display: grid; gap: 8px; align-content: start;"><b style="font-family: Alegreya, Georgia, serif; font-size: 20px;">Leiebil er et must</b><p style="margin: 0; font-size: 15px; color: #6b6360;">Fly til Milano og kjør cirka to timer til Barolo. Det er veldig lite taxi i området.</p></div>
+        <div style="background: #fff; border: 1px solid #e2ddd8; border-radius: 14px; padding: 20px; display: grid; gap: 8px; align-content: start;"><b style="font-family: Alegreya, Georgia, serif; font-size: 20px;">Elsykkel for helgen</b><p style="margin: 0; font-size: 15px; color: #6b6360;">Perfekt når du skal smake vin. Bilen kan stå.</p></div>
+        <div style="background: #fff; border: 1px solid #e2ddd8; border-radius: 14px; padding: 20px; display: grid; gap: 8px; align-content: start;"><b style="font-family: Alegreya, Georgia, serif; font-size: 20px;">Hotel Barolo</b><p style="margin: 0; font-size: 15px; color: #6b6360;">3 stjerner, midt i Barolo, med terrasse, egen vin og basseng med utsikt over vinrankene og landsbyen.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="laerdom" style="padding: 56px 0; border-top: 1px solid #e2ddd8; background: #f8eedc;">
+    <div style="max-width: 1040px; margin: 0 auto; padding: 0 16px; display: grid; gap: 18px;">
+      <span style="font-size: 12px; letter-spacing: .14em; text-transform: uppercase; font-weight: 600; color: #8a560c;">Hva vi lærte</span>
+      <h2 style="margin: 0; font-family: Alegreya, Georgia, serif; font-weight: 800; font-size: clamp(1.9rem, 4vw, 2.6rem); line-height: 1.15;">Hvis du skal dit</h2>
+      <ul style="margin: 0; padding-left: 20px; display: grid; gap: 8px; font-size: 17px; max-width: 70ch;">
+        <li>Ta det med god tid. Det er hele poenget.</li>
+        <li>Sykle opp til La Morra. Derfra ser du ut over hele Barolo-distriktet.</li>
+        <li>Lei bil for å komme dit, men parker den og ta elsykkel resten av tiden.</li>
+        <li>Si ja når du hører musikk fra Piazza Falletti. Det kan bli kveldens beste.</li>
+        <li>Pakk badehette hvis du vil i bassenget på Hotel Barolo.</li>
+        <li>Hopp over middagen hos Luigi Drocco. Den var en turistfelle. Spis heller i Barolo, for eksempel på La Cantinetta.</li>
+      </ul>
+      <div style="background: #fff; border: 1px solid #e2ddd8; border-radius: 14px; padding: 18px 20px; display: grid; gap: 6px; max-width: 70ch;">
+        <span style="font-size: 12px; letter-spacing: .1em; text-transform: uppercase; font-weight: 600; color: #7a1f3d;">Se før du drar</span>
+        <b style="font-family: Alegreya, Georgia, serif; font-size: 22px;">The Truffle Hunters (2020)</b>
+        <p style="margin: 0; font-size: 15px; color: #6b6360;">Dokumentar om de gamle trøffeljegerne og hundene deres i skogene i Piemonte. En helt magisk film, og den beste oppvarmingen til en trøffeljakt.</p>
+      </div>
+      <div style="display: flex; flex-wrap: wrap; gap: 10px; padding-top: 8px;">
+        <a href="#turer" style="display: inline-flex; padding: 11px 18px; border-radius: 999px; border: 1px solid #e2ddd8; background: #fff; color: #1d1a19; font-weight: 600; text-decoration: none;">Alle tre turene</a>
+      </div>
+    </div>
+  </section>
+
+  <footer style="padding: 40px 0 64px; border-top: 1px solid #e2ddd8; color: #6b6360; font-size: 14px;">
+    <div style="max-width: 1040px; margin: 0 auto; padding: 0 16px; display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: center;">
+      <span style="font-family: Alegreya, Georgia, serif; font-weight: 800; font-size: 18px; color: #1d1a19;">Conrads matreiser</span>
+      <span>Sist oppdatert desember 2026</span>
+    </div>
+  </footer>
+</div>
+</div>
+<div class="page" id="lyon" data-page="lyon" hidden>
+  <nav aria-label="Hovedmeny" style="border-bottom: 1px solid #e2ddd8; background: #fbfaf8;">
+    <div class="w" style="min-height: 60px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 24px;">
+      <a href="#turer" class="serif" style="font-weight: 800; font-size: 22px; color: #1d1a19; text-decoration: none;">Conrads matreiser</a>
+      <div style="display: flex; flex-wrap: wrap; gap: 4px 20px; margin-left: auto; align-items: center; font-size: 15px; font-weight: 500;">
+        <a href="#ly-program" style="color: #1d1a19; text-decoration: none;">Planen</a>
+        <a href="#ly-mat" style="color: #1d1a19; text-decoration: none;">Bordene</a>
+        <a href="#ly-ol" style="color: #1d1a19; text-decoration: none;">Øl</a>
+        <a href="#turer" style="display: inline-flex; padding: 6px 14px; border-radius: 999px; border: 1px solid #e2ddd8; background: #fff; color: #1d1a19; text-decoration: none; font-weight: 600; font-size: 14px;">Alle tre turene</a>
+      </div>
+    </div>
+  </nav>
+  <header style="padding: 0 0 48px;">
+    <div style="background: #a66a12; color: #fbfaf8;">
+      <div class="w" style="padding-top: 40px; padding-bottom: 28px; min-height: 140px; display: flex; flex-direction: column; justify-content: flex-end;">
+        <span style="font-size: 13px; opacity: .85;"><a href="#turer" style="color: #fbfaf8;">Turene</a> / Lyon og Beaujolais</span>
+      </div>
+    </div>
+    <div class="w" style="padding-top: 40px; display: grid; gap: 28px;">
+      <div style="display: grid; gap: 14px;">
+        <span class="eyebrow">Kommende tur · september 2027 · Gourmetklubben</span>
+        <h1 class="serif" style="margin: 0; font-weight: 800; font-size: clamp(2.4rem, 7vw, 4.4rem); line-height: 1.05;">Slik planlegger vi <em style="font-weight: 500; color: #7a1f3d;">Lyon</em></h1>
+        <p style="margin: 0; color: #6b6360; max-width: 62ch; font-size: 18px;">Fire dager med bouchon, Beaujolais-cru og skikkelig IPA. Første natt på en vingård i Beaujolais, deretter to netter midt i gamlebyen i Lyon. Turen er ikke gjennomført ennå, så dette er planen. Omtaler og bilder kommer når vi er hjemme igjen.</p>
+      </div>
+      <div class="facts">
+        <div><b>23.–26.09.2027</b><span>Fire dager</span></div>
+        <div><b>5 karer</b><span>Gourmetklubben</span></div>
+        <div><b>Beaujolais · Lyon</b><span>Vingård, så gamlebyen</span></div>
+        <div><b>5 bord å booke</b><span>Bouchons, mâchon og Têtedoie</span></div>
+      </div>
+    </div>
+  </header>
+
+  <section id="ly-program" style="padding: 16px 0 56px;">
+    <div class="w" style="display: grid; gap: 18px;">
+      <div style="display: grid; gap: 8px;"><span class="eyebrow">Planen</span><h2 class="serif" style="margin: 0; font-weight: 800; font-size: clamp(1.6rem, 3.4vw, 2.2rem);">Dag for dag</h2></div>
+      <article class="day"><span class="tag">Leiebil</span><h3>Torsdag: Beaujolais</h3><ul>
+        <li><time>09:35</time><div><b>Landing i Lyon, leiebil mot Beaujeu</b><span>Ca. én time nordover. Én sjåfør holder seg til smaksprøver.</span></div></li>
+        <li><time>12:30</time><div><b>Lunsj i Beaujeu</b><span>Beaujolais' gamle hovedstad, ti minutter fra vingården.</span></div></li>
+        <li><time>14:30</time><div><b>Le Comptoir Beaujolais</b><span>Hvelvet vinkjeller fra 1956 med over 40 viner fra 15 domener. Morgon og Moulin-à-Vent side om side, med lokal ost.</span></div></li>
+        <li><time>16:00</time><div><b>Innsjekk på vingården i Quincié</b><span>Smaking på domenet før middag.</span></div></li>
+        <li><time>19:30</time><div><b>Middag på Le Mont Brouilly</b><span>Sesongbasert mat og Côte de Brouilly fra åssiden rett utenfor.</span></div></li>
+      </ul></article>
+      <article class="day"><span class="tag">Gamlebyen</span><h3>Fredag: inn til Lyon</h3><ul>
+        <li><time>12:30</time><div><b>Lang lunsj på Daniel et Denise Saint-Jean</b><span>Ekte bouchon i Vieux Lyon. Pâté en croûte og quenelle de brochet.</span></div></li>
+        <li><time>15:45</time><div><b>Musée des Confluences</b><span>Vitenskap og antropologi i en bygning som er verdt turen alene.</span></div></li>
+        <li><time>17:45</time><div><b>Bateau Bellona</b><span>Lekter med terrasse over Rhône, rett ved museet.</span></div></li>
+        <li><time>19:30</time><div><b>Ninkasi Guillotière</b><span>Lyons eget bryggeri, med stor terrasse og utsikt til Fourvière.</span></div></li>
+        <li><time>22:00</time><div><b>La Baignoire</b><span>Speakeasy i 30-tallsstil, og siste runde i gamlebyen.</span></div></li>
+      </ul></article>
+      <article class="day"><span class="tag">Turens store dag</span><h3>Lørdag: mâchon til Têtedoie</h3><ul>
+        <li><time>09:00</time><div><b>Mâchon på Bouchon Palais Grillet</b><span>Silkevevernes gamle frokost: saucisson, terrine, ost og en pot Beaujolais klokka ni om morgenen.</span></div></li>
+        <li><time>11:00</time><div><b>Les Halles Paul Bocuse</b><span>Matmarkedet. Et glass hvitvin og et par østers for dem som orker.</span></div></li>
+        <li><time>12:30</time><div><b>Lang lunsj på Café Comptoir Abel</b><span>Bouchon fra 1928. Quenelle de brochet og kylling med morkler.</span></div></li>
+        <li><time>16:15</time><div><b>Dr Yeast og Carousel Beer</b><span>To ølbarer på Croix-Rousse med god IPA-liste og terrasse på torget.</span></div></li>
+        <li><time>20:00</time><div><b>Middag på Têtedoie</b><span>Kveldens store middag på Fourvière-høyden, med glassvegger mot byen. Aperitiff på Le Phosphore først.</span></div></li>
+      </ul></article>
+      <article class="day"><span class="tag">Hjemreise</span><h3>Søndag: croissant og hjem</h3><ul>
+        <li><time>09:00</time><div><b>Boulangerie Saint-Vincent</b><span>Pain au chocolat og café crème, rett over Saône.</span></div></li>
+        <li><time>11:00</time><div><b>Pakk vinen godt</b><span>Flaskene i klær eller vinbeskyttere, i innsjekket bagasje.</span></div></li>
+      </ul></article>
+    </div>
+  </section>
+
+  <section id="ly-mat" style="padding: 56px 0; border-top: 1px solid #e2ddd8;">
+    <div class="w" style="display: grid; gap: 18px;">
+      <div style="display: grid; gap: 8px;"><span class="eyebrow">Mat og vin</span><h2 class="serif" style="margin: 0; font-weight: 800; font-size: clamp(1.6rem, 3.4vw, 2.2rem);">Bordene på planen</h2><p style="margin: 0; color: #6b6360; max-width: 62ch;">Samme filosofi som i Piemonte: hovedmåltidet midt på dagen, og én stor middag.</p></div>
+      <div class="grid">
+        <div class="place"><span class="kicker">Bouchon · Vieux Lyon</span><b>Daniel et Denise Saint-Jean</b><p>Klassisk lyonnais mat, gjort skikkelig.</p><a href="https://danieletdenise.fr/daniel-denise-saint-jean/" target="_blank" rel="noopener">Nettside ↗</a></div>
+        <div class="place"><span class="kicker">Mâchon · Presqu'île</span><b>Bouchon Palais Grillet</b><p>Lyonsk frokost med charcuterie og Beaujolais, bare i helgene.</p></div>
+        <div class="place"><span class="kicker">Bouchon · Ainay · siden 1928</span><b>Café Comptoir Abel</b><p>Trepanel, rutete duker og store porsjoner.</p><a href="https://www.maisonabel.fr/maison-abel/le-cafe-comptoir-chez-abel/" target="_blank" rel="noopener">Nettside ↗</a></div>
+        <div class="place"><span class="kicker">Gastronomi · Fourvière</span><b>Têtedoie</b><p>Smaksmeny med vinpakke og utsikt over hele byen.</p><a href="https://tetedoie.fr/" target="_blank" rel="noopener">Nettside ↗</a></div>
+        <div class="place"><span class="kicker">Hotellrestaurant · Quincié</span><b>Le Mont Brouilly</b><p>Middag i Beaujolais, kort vei hjem til vingården.</p></div>
+        <div class="place"><span class="kicker">Vinkjeller · Beaujeu</span><b>Le Comptoir Beaujolais</b><p>Smaking fra 15 domener i en hvelvet kjeller.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="ly-ol" style="padding: 56px 0; border-top: 1px solid #e2ddd8;">
+    <div class="w" style="display: grid; gap: 18px;">
+      <div style="display: grid; gap: 8px;"><span class="eyebrow" style="color: #55701a;">IPA midt i vinland</span><h2 class="serif" style="margin: 0; font-weight: 800; font-size: clamp(1.6rem, 3.4vw, 2.2rem);">Øl mellom vinglassene</h2></div>
+      <div class="grid">
+        <div class="place"><span class="kicker">Bryggeri · Guillotière</span><b>Ninkasi Guillotière</b><p>Lyons egen brewpub ved Rhône. Smaksplanke med husets IPA-er.</p><a href="https://www.ninkasi.fr/lieux/ninkasi-guillotiere/" target="_blank" rel="noopener">Nettside ↗</a></div>
+        <div class="place"><span class="kicker">Taproom · Croix-Rousse</span><b>Carousel Beer</b><p>Ca. 12 roterende fat og en kjøl full av boks fra små bryggerier.</p></div>
+        <div class="place"><span class="kicker">Ølbar · Croix-Rousse</span><b>Dr Yeast</b><p>God IPA-liste, fem minutter fra Carousel.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <footer style="padding: 40px 0 64px; border-top: 1px solid #e2ddd8; color: #6b6360; font-size: 14px;">
+    <div class="w" style="display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: center;">
+      <span class="serif" style="font-weight: 800; font-size: 18px; color: #1d1a19;">Conrads matreiser</span>
+      <span>Sist oppdatert desember 2026</span>
+      <a href="#turer" style="margin-left: auto; font-weight: 600;">Alle tre turene</a>
+    </div>
+  </footer>
+</div>
+<script>
+(function(){
+  var pages=[].slice.call(document.querySelectorAll('.page'));
+  var ids=pages.map(function(p){return p.id});
+  var current=null;
+  function show(){
+    var h=decodeURIComponent((location.hash||'').slice(1));
+    if(ids.indexOf(h)>=0||!h){
+      var id=h||'turer';
+      pages.forEach(function(p){p.hidden=p.id!==id});
+      current=id; window.scrollTo(0,0);
+    } else {
+      var sel='[id="'+h.replace(/"/g,'')+'"]';
+      var page=document.getElementById(current||'turer');
+      var el=page&&!page.hidden&&page.querySelector(sel);
+      if(!el){var host=pages.filter(function(p){return p.querySelector(sel)})[0];
+        if(host){pages.forEach(function(p){p.hidden=p!==host});current=host.id;el=host.querySelector(sel)}
+        else if(!current){pages.forEach(function(p){p.hidden=p.id!=='turer'});current='turer'}}
+      if(el) el.scrollIntoView({behavior: matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
+    }
+  }
+  window.addEventListener('hashchange',show); show();
+  document.querySelectorAll('[data-dc-onclick]').forEach(function(btn){
+    if(/Del denne turen/.test(btn.textContent)){
+      btn.addEventListener('click',function(){
+        var done=function(){btn.lastChild.textContent=' Lenke kopiert'};
+        try{navigator.clipboard.writeText(location.href).then(done,done)}catch(e){done()}
+      });
+    }
+  });
+})();
+</script>
+
+</body>
+</html>
