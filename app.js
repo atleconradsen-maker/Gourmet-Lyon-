@@ -77,7 +77,7 @@
     if (d.vidar) {
       $('vidar-ingress').textContent = d.vidar.ingress || '';
       $('vidar-steder').innerHTML = (d.vidar.steder || []).map(kort).join('');
-    } else { $('vidar').hidden = true; }
+    } else if ($('vidar')) { $('vidar').hidden = true; }
     if (d.ipa) {
       $('ipa-ingress').textContent = d.ipa.ingress || '';
       $('ipa-liste').innerHTML = (d.ipa.steder || []).map(kort).join('');
@@ -439,9 +439,31 @@
     for (var n = 0; n < 4; n++) neste();
   }
 
-  fetch('innhold.yml?v=' + Date.now(), { cache: 'no-store' })
+  // Visningsversjon (lyon-visning/): samme innhold, men uten Vidars corner,
+  // venners navn og vertenes navn. Styres av window.GK_VISNING i den sidens HTML.
+  function visning(d) {
+    delete d.vidar;
+    var bort = /Vidar|^Vert er /;
+    var vert = /Valérie Stéphane|Valérie|Yvan/g;
+    var personer = (d.gutta || []).map(function (g) { return g.person; }).filter(Boolean);
+    var vask = function (t, ekstra) {
+      return String(t).split(/(?<=[.!?])\s+/).filter(function (setn) {
+        return !bort.test(setn) && !(ekstra && ekstra.test(setn));
+      }).join(' ').replace(vert, 'verten');
+    };
+    var gå = function (o, ekstra) {
+      if (Array.isArray(o)) return o.map(function (x) { return gå(x, ekstra); });
+      if (o && typeof o === 'object') { Object.keys(o).forEach(function (k) { o[k] = gå(o[k], ekstra); }); return o; }
+      return typeof o === 'string' ? vask(o, ekstra) : o;
+    };
+    var navnRe = personer.length ? new RegExp('\\b(' + personer.map(function (n) { return n.split(' ')[0]; }).join('|') + ')\\b|Follo') : null;
+    (d.gutta || []).forEach(function (g) { g.person = ''; g.ingress = g.ingress ? vask(g.ingress, navnRe) : g.ingress; });
+    return gå(d);
+  }
+
+  fetch((window.GK_KILDE || 'innhold.yml') + '?v=' + Date.now(), { cache: 'no-store' })
     .then(function (r) { if (!r.ok) throw new Error('Fant ikke innhold.yml'); return r.text(); })
-    .then(function (txt) { render(jsyaml.load(txt)); })
+    .then(function (txt) { var d = jsyaml.load(txt); render(window.GK_VISNING ? visning(d) : d); })
     .catch(function (e) {
       document.querySelector('main').insertAdjacentHTML('afterbegin',
         '<div class="wrap" style="padding-block:24px"><div class="note"><span>⚠︎</span><p><b>Klarte ikke å lese innhold.yml:</b> ' + esc(e.message) +

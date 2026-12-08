@@ -1,0 +1,319 @@
+<!doctype html>
+<html lang="no">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Cache-Control" content="no-cache">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Gourmetklubben i Lyon · visning</title>
+<meta name="robots" content="noindex, nofollow">
+<meta property="og:image" content="https://atleconradsen-maker.github.io/Gourmet-Lyon-/plakat-800.jpg">
+<meta property="og:title" content="Gourmetklubben i Lyon">
+<meta name="description" content="Gourmetklubbens tur til Lyon og Beaujolais: program, mat, overnatting, kart og praktisk info.">
+<link rel="icon" type="image/png" sizes="32x32" href="../ikoner/favicon-32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="../ikoner/apple-touch-icon.png">
+<link rel="manifest" href="../manifest.webmanifest">
+<meta name="apple-mobile-web-app-title" content="Gourmet Lyon">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#fbfaf8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#141112" media="(prefers-color-scheme: dark)">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,500;0,700;0,800;1,500&family=Work+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<link rel="stylesheet" href="../style.css?v=1796200000">
+</head>
+<body>
+<nav class="nav" aria-label="Hovedmeny">
+  <div class="wrap">
+    <a href="#top" aria-label="Til toppen"><img src="../logo.png" alt="Gourmetklubben"></a>
+    
+    <button class="menu-btn" id="menu-btn" aria-expanded="false" aria-controls="meny"><span class="burger" aria-hidden="true"><i></i><i></i><i></i></span>Meny</button>
+  </div>
+  <div class="hurtig" id="hurtig"><div class="wrap"><a href="#kart">Kart</a><a href="#program">Program</a><a href="#bo">Bo</a><a href="#transport">Transport</a><a href="#taxi">Taxi</a><a href="#mat">Restauranter</a><a href="#ma">Må spise</a><a href="#ipa">IPA</a><a href="#leksikon">Leksikon</a><a href="#barer">Barer</a><a href="#speakeasy">Skjulte barer</a><a href="#takbarer">Takbarer</a><a href="#livemusikk">Musikk</a><a href="#gems">Gems</a><a href="#hemmelig">Hemmelig</a><a href="#sport">Sport</a><a href="#moro">Moro</a><a href="#gutta">Gutta</a><a href="#praktisk">Praktisk</a><a href="#sjekkliste">Sjekkliste</a></div></div>
+  <div class="meny" id="meny" hidden>
+    <div class="wrap">
+      
+      <div class="meny-grid">
+        <div><h4>Turen</h4><a href="#kart">Kart</a><a href="#program">Program</a><a href="#bo">Overnatting</a><a href="#transport">Transport</a><a href="#taxi">Ring taxi</a></div>
+        <div><h4>Mat og drikke</h4><a href="#mat">Restauranter</a><a href="#ma">Må spise og drikke</a><a href="#lokal">Drikk som en lokal</a><a href="#ipa">IPA-guiden</a><a href="#leksikon">Leksikon</a><h4 class="meny-h4-2">Ut på byen</h4><a href="#barer">Barer og utesteder</a><a href="#speakeasy">Skjulte barer</a><a href="#takbarer">Takbarer</a><a href="#livemusikk">Live musikk</a></div>
+        <div><h4>Utforsk</h4><a href="#gems">Hidden gems</a><a href="#hemmelig">Hemmelige Lyon</a><a href="#sport">Sport</a><a href="#moro">Forslag til moro</a><a href="#gutta">Noe for gutta</a><h4 class="meny-h4-2">Før vi drar</h4><a href="#praktisk">Praktisk info</a><a href="#sjekkliste">Sjekkliste</a></div>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<div style="background:#16201d;color:#fbfaf8;font-size:15px;line-height:1.5"><div class="wrap" style="padding-block:14px;display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center"><span><b>Turnettsiden jeg lagde for Lyon-turen.</b> Program, bookinger, transport, taxi, kart over alle stedene og sjekkliste, alt på ett sted for gjengen. Noen private detaljer er tatt ut.</span><a href="../matreiser/#lyon" style="color:#e8c27a;font-weight:600;margin-left:auto;white-space:nowrap">← Conrads matreiser</a></div></div>
+<header class="hero" id="top">
+  <div class="poster-band">
+    <div class="wrap">
+      <img class="poster" src="../plakat.jpg" srcset="../plakat-800.jpg 800w, ../plakat.jpg 1402w" sizes="(max-width: 1040px) 100vw, 1040px" width="1402" height="1122" alt="Gourmetklubben: fem menn i svarte kokkejakker rundt et festbord med vin, østers og biff. God smak. Gode venner. Livsnyteri på høyt nivå.">
+    </div>
+  </div>
+  <div class="wrap">
+    <div style="display:grid;gap:14px">
+      <span class="eyebrow" data-f="tur.undertittel"></span>
+      <h1 id="tittel"></h1>
+      <p class="lead" data-f="tur.ingress"></p>
+    </div>
+    <div class="facts" id="fakta"></div>
+  </div>
+</header>
+
+<main>
+<section id="kart"><div class="wrap">
+  <div class="sec-head"><span class="eyebrow">Kart</span><h2>Alle stedene på ett kart</h2><p class="lead">Trykk på en nål for adresse og veibeskrivelse. Slå kategorier av og på med knappene.</p></div>
+  <a class="btn primary hjem-btn" data-hjem href="#" target="_blank" rel="noopener">Ta meg hjem til leiligheten</a>
+  <div class="kart-utsnitt" id="kart-utsnitt" role="group" aria-label="Kartutsnitt">
+    <button type="button" data-utsnitt="lyon" class="på">Lyon sentrum</button>
+    <button type="button" data-utsnitt="beaujolais">Beaujolais</button>
+    <button type="button" data-utsnitt="alt">Hele turen</button>
+    <button type="button" data-utsnitt="meg">Hvor er jeg?</button>
+  </div>
+  <div class="lkart-boks">
+    <div class="lkart" id="lkart" aria-label="Interaktivt kart over Lyon og Beaujolais"></div>
+    <div class="lkart-hint" id="lkart-hint" hidden>Trykk for å bruke kartet</div>
+  </div>
+  <div class="kart-filter" id="kart-filter" role="group" aria-label="Vis på kartet"></div>
+  <p class="kart-status" id="kart-status"></p>
+</div></section>
+<div class="gruppe"><div class="wrap"><span>Turen</span></div></div>
+<section class="sek-sec" id="program"><div class="wrap">
+  <details class="sek" open>
+  <summary class="sec-head"><span class="sek-tittel"><span class="eyebrow">Program</span><h2>Fire dager, dag for dag</h2></span><span class="sek-toggle"><span class="sek-antall"></span><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></summary>
+  <div class="sek-body">
+  <p class="lead">Et forslag til opplegg. Ingenting er spikret ennå, og lange lunsjer er planlagt med vilje. Trykk på en dag for å se programmet.</p>
+  <div id="merknad"></div>
+  <div class="days" id="dager"></div>
+  <button type="button" class="sek-lukk">Lukk program</button>
+  </div>
+  </details>
+</div></section>
+<section class="sek-sec" id="bo"><div class="wrap">
+  <details class="sek">
+  <summary class="sec-head"><span class="sek-tittel"><span class="eyebrow">Overnatting</span><h2>Vi bor på</h2></span><span class="sek-toggle"><span class="sek-antall"></span><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></summary>
+  <div class="sek-body">
+  <div class="stay" id="overnatting"></div>
+  <button type="button" class="sek-lukk">Lukk overnatting</button>
+  </div>
+  </details>
+</div></section>
+<section class="sek-sec" id="transport"><div class="wrap">
+  <details class="sek">
+  <summary class="sec-head"><span class="sek-tittel"><span class="eyebrow">Transport</span><h2>Slik kommer vi oss rundt</h2></span><span class="sek-toggle"><span class="sek-antall"></span><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></summary>
+  <div class="sek-body">
+  <p class="lead" data-f="transport.ingress"></p>
+  <div class="legs" id="strekninger"></div>
+  <button type="button" class="sek-lukk">Lukk transport</button>
+  </div>
+  </details>
+</div></section>
+<section id="taxi" class="sek-sec taxi"><div class="wrap">
+  <details class="sek">
+  <summary class="sec-head"><span class="sek-tittel"><span class="eyebrow">Taxi</span><h2>Ring en taxi</h2></span><span class="sek-toggle"><span class="sek-antall"></span><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></summary>
+  <div class="sek-body">
+  <p class="lead" id="taxi-ingress"></p>
+  <div class="grid" id="taxi-grupper"></div>
+  <button type="button" class="sek-lukk">Lukk taxi</button>
+  </div>
+  </details>
+</div></section>
+<div class="gruppe"><div class="wrap"><span>Mat og drikke</span></div></div>
+<section class="sek-sec" id="mat"><div class="wrap">
+  <details class="sek">
+  <summary class="sec-head"><span class="sek-tittel"><span class="eyebrow">Mat og drikke</span><h2>Hvor vi spiser og drikker</h2></span><span class="sek-toggle"><span class="sek-antall"></span><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></summary>
+  <div class="sek-body">
+  <p class="lead">Bouchons er Lyons tradisjonelle bistroer. De beste fylles opp, så book bordene i god tid.</p>
+  <div class="grid" id="steder"></div>
+  <button type="button" class="sek-lukk">Lukk mat og drikke</button>
+  </div>
+  </details>
+</div></section>
+<section class="sek-sec" id="ma"><div class="wrap">
+  <details class="sek">
+  <summary class="sec-head"><span class="sek-tittel"><span class="eyebrow">Må spise, må drikke</span><h2>Lyon-sjekklista for ganen</h2></span><span class="sek-toggle"><span class="sek-antall"></span><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></summary>
+  <div class="sek-body">
+  <p class="lead">Rettene og dråpene vi ikke drar hjem uten å ha smakt. Og ja, det finnes mer enn rødvin.</p>
+  <h3 class="ma-tittel">Må spise</h3>
+  <div class="grid" id="ma-spise"></div>
+  <h3 class="ma-tittel">Må drikke</h3>
+  <div class="grid" id="ma-drikke"></div>
+  <div id="lokal" class="lokal"></div>
+  <button type="button" class="sek-lukk">Lukk må spise, må drikke</button>
+  </div>
+  </details>
+</div></section>
+<section class="sek-sec" id="ipa"><div class="wrap">
+  <details class="sek">
+  <summary class="sec-head"><span class="sek-tittel"><span class="eyebrow">IPA-guiden</span><h2>Der humla bor</h2></span><span class="sek-toggle"><span class="sek-antall"></span><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></summary>
+  <div class="sek-body">
+  <p class="lead" id="ipa-ingress"></p>
+  <div class="grid" id="ipa-liste"></div>
+  <button type="button" class="sek-lukk">Lukk ipa-guiden</button>
+  </div>
+  </details>
+</div></section>
+<section class="sek-sec" id="leksikon"><div class="wrap">
+  <details class="sek">
+  <summary class="sec-head"><span class="sek-tittel"><span class="eyebrow">Leksikon</span><h2>Hva er det vi spiser og drikker?</h2></span><span class="sek-toggle"><span class="sek-antall"></span><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></summary>
+  <div class="sek-body">
+  <p class="lead">Lynkurs i bouchon-menyen og Beaujolais-kartet, så dere vet hva dere bestiller.</p>
+  <div class="lex">
+    <div class="card"><h3>På bouchon-menyen</h3><dl id="retter"></dl></div>
+    <div class="card">
+      <h3>De ti Beaujolais-cruene</h3>
+      <p>Beaujolais er gamay-drue. De beste vinene kommer fra ti landsbyer i nord, cruene. Fra nord mot sør:</p>
+      <div class="crus"><span>Saint-Amour</span><span>Juliénas</span><span>Chénas</span><span>Moulin-à-Vent</span><span>Fleurie</span><span>Chiroubles</span><span>Morgon</span><span>Régnié</span><span class="near">Côte de Brouilly</span><span class="near">Brouilly</span></div>
+      <p style="color:var(--muted);font-size:.88rem">Uthevet: rett utenfor vingården i Quincié. Moulin-à-Vent og Morgon er de kraftigste og tåler lagring. Fleurie og Chiroubles er lettere og mer blomstrete.</p>
+      <dl style="margin-top:8px">
+        <dt>Beaujolais Nouveau</dt><dd>Ung vin som slippes tredje torsdag i november. Gøy, men ikke det vi kom for.</dd>
+        <dt>Crémant de Bourgogne</dt><dd>Musserende fra nabolaget. Fin start på en lang lunsj.</dd>
+      </dl>
+    </div>
+  </div>
+  <button type="button" class="sek-lukk">Lukk leksikon</button>
+  </div>
+  </details>
+</div></section>
+<div class="gruppe"><div class="wrap"><span>Ut på byen</span></div></div>
+<section class="sek-sec" id="barer"><div class="wrap">
+  <details class="sek">
+  <summary class="sec-head"><span class="sek-tittel"><span class="eyebrow">Barer og utesteder</span><h2>Når kvelden er ung</h2></span><span class="sek-toggle"><span class="sek-antall"></span><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></summary>
+  <div class="sek-body">
+  <p class="lead">Steder å ta en til, fra nabobaren på hjørnet til klubb på taket. Ingenting her er booket, så velg etter dagsform.</p>
+  <div class="grid" id="barer-liste"></div>
+  <button type="button" class="sek-lukk">Lukk barer og utesteder</button>
+  </div>
+  </details>
+</div></section>
+<section class="sek-sec" id="speakeasy"><div class="wrap">
+  <details class="sek">
+  <summary class="sec-head"><span class="sek-tittel"><span class="eyebrow">Skjulte barer</span><h2>Bak den hemmelige døra</h2></span><span class="sek-toggle"><span class="sek-antall"></span><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></summary>
+  <div class="sek-body">
+  <p class="lead" id="speakeasy-ingress"></p>
+  <div class="grid" id="speakeasy-liste"></div>
+  <button type="button" class="sek-lukk">Lukk skjulte barer</button>
+  </div>
+  </details>
+</div></section>
+<section class="sek-sec" id="takbarer"><div class="wrap">
+  <details class="sek">
+  <summary class="sec-head"><span class="sek-tittel"><span class="eyebrow">Takbarer</span><h2>Et glass over takene</h2></span><span class="sek-toggle"><span class="sek-antall"></span><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></summary>
+  <div class="sek-body">
+  <p class="lead" id="takbarer-ingress"></p>
+  <div class="grid" id="takbarer-liste"></div>
+  <button type="button" class="sek-lukk">Lukk takbarer</button>
+  </div>
+  </details>
+</div></section>
+<section class="sek-sec" id="livemusikk"><div class="wrap">
+  <details class="sek">
+  <summary class="sec-head"><span class="sek-tittel"><span class="eyebrow">Live musikk</span><h2>Trubadurer og jazzkjellere</h2></span><span class="sek-toggle"><span class="sek-antall"></span><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></summary>
+  <div class="sek-body">
+  <p class="lead" id="livemusikk-ingress"></p>
+  <div id="livemusikk-liste"></div>
+  <button type="button" class="sek-lukk">Lukk live musikk</button>
+  </div>
+  </details>
+</div></section>
+<div class="gruppe"><div class="wrap"><span>Utforsk</span></div></div>
+<section class="sek-sec" id="gems"><div class="wrap">
+  <details class="sek">
+  <summary class="sec-head"><span class="sek-tittel"><span class="eyebrow">Hidden gems</span><h2>Lyon for de innvidde</h2></span><span class="sek-toggle"><span class="sek-antall"></span><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></summary>
+  <div class="sek-body">
+  <p class="lead" id="gems-ingress"></p>
+  <div class="grid" id="gems-liste"></div>
+  <button type="button" class="sek-lukk">Lukk hidden gems</button>
+  </div>
+  </details>
+</div></section>
+<section class="sek-sec" id="hemmelig"><div class="wrap">
+  <details class="sek">
+  <summary class="sec-head"><span class="sek-tittel"><span class="eyebrow">Hemmelige Lyon</span><h2>Det lyonnaisene ikke forteller deg</h2></span><span class="sek-toggle"><span class="sek-antall"></span><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></summary>
+  <div class="sek-body">
+  <p class="lead" id="hemmelig-ingress"></p>
+  <div id="hemmelig-liste"></div>
+  <button type="button" class="sek-lukk">Lukk hemmelige lyon</button>
+  </div>
+  </details>
+</div></section>
+<section class="sek-sec" id="sport"><div class="wrap">
+  <details class="sek">
+  <summary class="sec-head"><span class="sek-tittel"><span class="eyebrow">Sport</span><h2>Rugby, fotball og hesteløp</h2></span><span class="sek-toggle"><span class="sek-antall"></span><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></summary>
+  <div class="sek-body">
+  <p class="lead" id="sport-ingress"></p>
+  <div class="grid" id="sport-liste"></div>
+  <button type="button" class="sek-lukk">Lukk sport</button>
+  </div>
+  </details>
+</div></section>
+<section class="sek-sec" id="moro"><div class="wrap">
+  <details class="sek">
+  <summary class="sec-head"><span class="sek-tittel"><span class="eyebrow">Forslag til moro</span><h2>Litt ekstra hygge</h2></span><span class="sek-toggle"><span class="sek-antall"></span><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></summary>
+  <div class="sek-body">
+  <p class="lead">Idéer vi kan putte inn der det passer. Ingen av dem er booket.</p>
+  <div class="grid" id="moro-liste"></div>
+  <button type="button" class="sek-lukk">Lukk forslag til moro</button>
+  </div>
+  </details>
+</div></section>
+<section class="sek-sec" id="gutta"><div class="wrap">
+  <details class="sek">
+  <summary class="sec-head"><span class="sek-tittel"><span class="eyebrow">Noe for gutta</span><h2>Skreddersydd for hver enkelt</h2></span><span class="sek-toggle"><span class="sek-antall"></span><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></summary>
+  <div class="sek-body">
+  <p class="lead">Litt faglig påfyll mellom måltidene, plukket ut etter hva hver av oss driver med.</p>
+  <div class="gutta" id="gutta-liste"></div>
+  <button type="button" class="sek-lukk">Lukk noe for gutta</button>
+  </div>
+  </details>
+</div></section>
+<div class="gruppe"><div class="wrap"><span>Før vi drar</span></div></div>
+<section class="sek-sec" id="praktisk"><div class="wrap">
+  <details class="sek">
+  <summary class="sec-head"><span class="sek-tittel"><span class="eyebrow">Praktisk</span><h2>Godt å vite</h2></span><span class="sek-toggle"><span class="sek-antall"></span><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></summary>
+  <div class="sek-body">
+  <div class="prac" id="praktiskgrid"></div>
+  <button type="button" class="sek-lukk">Lukk praktisk</button>
+  </div>
+  </details>
+</div></section>
+<section class="sek-sec" id="sjekkliste"><div class="wrap">
+  <details class="sek">
+  <summary class="sec-head"><span class="sek-tittel"><span class="eyebrow">Sjekkliste</span><h2>Før vi drar</h2></span><span class="sek-toggle"><span class="sek-antall"></span><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></summary>
+  <div class="sek-body">
+  <p class="lead">Huk av etter hvert. Avkrysningene lagres bare på din egen telefon.</p>
+  <ul class="todo" id="todo"></ul>
+  <button type="button" class="sek-lukk">Lukk sjekkliste</button>
+  </div>
+  </details>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+  <img src="../logo.png" alt="Gourmetklubben">
+  <p>Lyon og Beaujolais, torsdag til søndag. Fem karer, ti viner og minst like mange IPA-er.</p>
+  <p>Åpningstider kan endre seg. Sjekk stedene før dere går, og book alle bord på forhånd.</p>
+</div></footer>
+
+<nav class="bnav" aria-label="Snarveier">
+  <a href="#kart"><svg viewBox="0 0 24 24"><path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2zM9 4v14M15 6v14"/></svg>Kart</a>
+  <a href="#program"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg>Program</a>
+  <a href="#mat"><svg viewBox="0 0 24 24"><path d="M7 3v8a2 2 0 0 0 4 0V3M9 11v10M17 3c-2 2-2 6 0 8v10"/></svg>Mat</a>
+  <a href="#taxi"><svg viewBox="0 0 24 24"><path d="M5 17h14v-5l-2-5H7l-2 5zM5 12h14M8 17v2M16 17v2"/></svg>Taxi</a>
+  <a data-hjem href="#" target="_blank" rel="noopener" class="bnav-hjem"><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg>Ta meg hjem</a>
+</nav>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/js-yaml/4.1.0/js-yaml.min.js"></script>
+<script>window.GK_VISNING = true; window.GK_KILDE = "../innhold.yml";</script>
+<script src="../app.js?v=1796720000"></script>
+<script>
+(function () {
+  var btn = document.getElementById('menu-btn'), m = document.getElementById('meny');
+  function set(open) { m.hidden = !open; btn.setAttribute('aria-expanded', open); btn.classList.toggle('open', open); }
+  btn.addEventListener('click', function () { set(m.hidden); });
+  m.addEventListener('click', function (e) { if (e.target.closest('a')) set(false); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') set(false); });
+})();
+</script>
+</body>
+</html>
