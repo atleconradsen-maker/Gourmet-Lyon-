@@ -37,3 +37,7 @@ Kartet (OpenStreetMap) viser automatisk alle steder i `innhold.yml` som har en a
 ## Publisering med GitHub Pages
 
 Settings → Pages → «Deploy from a branch» → `main` / `(root)` → Save. Adressen blir `https://<brukernavn>.github.io/<repo-navn>/`.
+
+## Visningsversjon (`lyon-visning/`)
+
+`lyon-visning/index.html` viser hele siden fra samme `innhold.yml`, men uten Vidars corner, uten navnene i «Noe for gutta» og uten vertenes navn. Den brukes som lenke fra matreise-siden. Endringer i `innhold.yml` kommer automatisk med. Endrer du oppsettet i `index.html`, lag visningsversjonen på nytt med samme endringer (fjern Vidar-lenkene og -seksjonen, og sett `../` foran stiene).
