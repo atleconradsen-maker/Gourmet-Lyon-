@@ -263,6 +263,8 @@
     { k: 'bo', navn: 'Overnatting', farge: '#2d5b4f', på: true },
     { k: 'reise', navn: 'Flyplass', farge: '#3b4a6b', på: true },
     { k: 'parkering', navn: 'Parkering', farge: '#1d5fa8', på: true },
+    { k: 'frokost', navn: 'Frokost', farge: '#d0891c', på: true },
+    { k: 'bensin', navn: 'Bensin', farge: '#5b5b5b', på: true },
     { k: 'mat', navn: 'Restauranter', farge: '#7a1f3d', på: true },
     { k: 'ipa', navn: 'IPA', farge: '#a66a12', på: true },
     { k: 'bar', navn: 'Barer', farge: '#b5452f', på: true },
@@ -273,6 +275,7 @@
     { k: 'hemmelig', navn: 'Hemmelige Lyon', farge: '#555049', på: false },
     { k: 'gutta', navn: 'Noe for gutta', farge: '#2a6b6b', på: false },
     { k: 'sport', navn: 'Sport', farge: '#1f5f9e', på: false },
+    { k: 'moro', navn: 'Moro', farge: '#8e3fa0', på: false },
     { k: 'vidar', navn: 'Vidars corner', farge: '#c2185b', på: false }
   ];
   var UTSNITT = {
@@ -285,11 +288,13 @@
     var el = document.getElementById('lkart');
     if (!el || typeof L === 'undefined') { if (el) el.closest('section').querySelector('.kart-status').textContent = 'Kartet kunne ikke lastes. Sjekk nettforbindelsen.'; return; }
 
+    var katInfo = {}; KATEGORIER.forEach(function (k) { katInfo[k.k] = k; });
     // Samle alle steder, slå sammen duplikater på navn.
     var steder = [], perNavn = {};
-    var legg = function (liste, kat) {
+    var legg = function (liste, kat0) {
       (liste || []).forEach(function (s) {
         if (!s || !s.navn) return;
+        var kat = s.kartlag && katInfo[s.kartlag] ? s.kartlag : kat0;
         var x = perNavn[s.navn];
         if (x) { if (x.kat.indexOf(kat) < 0) x.kat.push(kat); if (!x.pos && s.pos) x.pos = s.pos; return; }
         x = { s: s, kat: [kat], pos: s.pos };
@@ -311,8 +316,10 @@
     legg([].concat.apply([], (d.gutta || []).map(function (g) { return g.steder || []; })), 'gutta');
     legg(d.sport && d.sport.steder, 'sport');
     legg(d.vidar && d.vidar.steder, 'vidar');
+    legg((d.moro || []).filter(function (m) { return m.sted; }).map(function (m) {
+      return { navn: m.tittel, type: 'Moro', pos: m.pos, sok: m.sted, nettside: m.nettside };
+    }), 'moro');
 
-    var katInfo = {}; KATEGORIER.forEach(function (k) { katInfo[k.k] = k; });
     var aktiv = {}; KATEGORIER.forEach(function (k) { aktiv[k.k] = k.på; });
 
     var map = L.map(el, { scrollWheelZoom: false, tap: true, zoomSnap: 0.5 });
@@ -337,10 +344,12 @@
       var hjem = x.kat[0] === 'bo';
       var fly = x.kat[0] === 'reise';
       var park = x.kat[0] === 'parkering';
+      var frokost = x.kat[0] === 'frokost';
       var inn = hjem ? '<svg viewBox="0 0 24 24"><path d="M4 11l8-6 8 6v8h-5v-5H9v5H4z"/></svg>' :
         fly ? '<svg viewBox="0 0 24 24"><path d="M21 15v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V8l-8 5v2l8-2.5V18l-2 1.5V21l3.5-1 3.5 1v-1.5L13 18v-5.5z"/></svg>' :
-        park ? '<b class="nal-p">P</b>' : '';
-      var str = hjem || fly ? 34 : park ? 28 : 22;
+        park ? '<b class="nal-p">P</b>' :
+        frokost ? '<svg viewBox="0 0 24 24"><path d="M4 8h13v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5zM17 9h1.5a2.5 2.5 0 0 1 0 5H17v-2h1.5a.5.5 0 0 0 0-1H17zM3 20h15v1.5H3z"/></svg>' : '';
+      var str = hjem || fly ? 34 : park || frokost ? 28 : 22;
       return L.divIcon({
         className: 'nal' + (hjem || fly ? ' stor' : ''),
         html: '<span style="--c:' + k.farge + '">' + inn + '</span>',

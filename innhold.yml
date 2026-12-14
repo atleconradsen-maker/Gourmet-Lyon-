@@ -95,6 +95,7 @@ program:
 # (høyreklikk i Google Maps og kopier tallene), f.eks. pos: [45.7628, 4.8270]
 steder:
   - navn: Le Comptoir Beaujolais
+    pos: [46.15434, 4.58723]
     type: Vinkjeller · Beaujeu
     når: Torsdag ettermiddag
     tekst: Den gamle Beaujolais-Villages-kjelleren i Beaujolais' historiske hovedstad. Smaking fra 15 domener.
@@ -103,6 +104,7 @@ steder:
     sok: Le Comptoir Beaujolais Beaujeu
 
   - navn: Le Mont Brouilly
+    pos: [46.11814, 4.64132]
     type: Hotellrestaurant · Quincié
     når: Torsdag middag
     tekst: Sesongbasert mat fra lokale råvarer, kort vei fra vingården. Fin terrasse om været tillater.
@@ -111,6 +113,7 @@ steder:
     sok: Le Mont Brouilly Quincié-en-Beaujolais
 
   - navn: Daniel et Denise Saint-Jean
+    pos: [45.76031, 4.8255]
     type: Bouchon · Vieux Lyon
     når: Fredag lunsj
     tekst: Joseph Viola-bouchon i gamlebyen. Klassisk lyonnais mat, gjort skikkelig.
@@ -120,6 +123,7 @@ steder:
     nettside: https://danieletdenise.fr/daniel-denise-saint-jean/
 
   - navn: Musée des Confluences
+    pos: [45.73319, 4.81804]
     type: Museum · Confluence
     når: Fredag ettermiddag
     tekst: Vitenskap, antropologi og en arkitektur som er verdt besøket alene. Stengt mandager.
@@ -129,6 +133,7 @@ steder:
     nettside: https://www.museedesconfluences.fr/
 
   - navn: Bateau Bellona
+    pos: [45.73457, 4.81822]
     type: Péniche-bar · Confluence
     når: Fredag ettermiddag
     tekst: Båt ved kaia rett ved museet, med terrasse og utsikt over Rhône.
@@ -138,6 +143,7 @@ steder:
     nettside: https://www.bateaubellona.fr/
 
   - navn: Ninkasi Guillotière
+    pos: [45.75628, 4.8411]
     type: Bryggeri · Guillotière
     når: Fredag kveld
     tekst: "Lyons egen brewpub, ved Rhône med over 200 plasser på terrassen og utsikt til Fourvière. Burgere og husets øl. Åpent alle dager 08:00–01:00, mat 11:00–23:00. Ca. 25 min å gå hjem over Presqu'île, eller en kort Uber."
@@ -147,6 +153,7 @@ steder:
     nettside: https://www.ninkasi.fr/lieux/ninkasi-guillotiere/
 
   - navn: Les Halles Paul Bocuse
+    pos: [45.7634, 4.85042]
     type: Matmarked · Part-Dieu
     når: Lørdag formiddag
     tekst: Lyons innendørs matmarked, med ost, charcuterie, østers og konditorer. Stengt mandag.
@@ -156,6 +163,7 @@ steder:
     nettside: https://www.halles-de-lyon-paulbocuse.com/
 
   - navn: Bouchon Palais Grillet
+    kartlag: frokost
     type: Mâchon · Presqu'île
     når: Lørdag 09:00
     tekst: "Silkevevernes gamle frokost: saucisson, pølser, terrine, ost og en pot Beaujolais klokka ni om morgenen. Ca. 12 min å gå fra leiligheten over Saône."
@@ -167,6 +175,7 @@ steder:
     chip: book
 
   - navn: Café Comptoir Abel
+    pos: [45.75407, 4.82583]
     type: Bouchon · Ainay
     når: Lørdag lunsj
     tekst: "En lyonsk institusjon siden 1928, med trepanel og rutete duker. Store porsjoner. Book på nettsiden eller ring 04 78 37 46 18."
@@ -177,6 +186,7 @@ steder:
     nettside: https://www.maisonabel.fr/maison-abel/le-cafe-comptoir-chez-abel/
 
   - navn: Fourvière-basilikaen
+    pos: [45.76191, 4.82254]
     type: Utsikt · Fourvière
     når: Valgfritt, hvis det blir tid
     tekst: Basilikaen på høyden over gamlebyen. Utsikten fra terrassen er den beste i byen.
@@ -186,6 +196,7 @@ steder:
     nettside: https://www.fourviere.org/
 
   - navn: Carousel Beer
+    pos: [45.7778, 4.83427]
     type: Taproom · Croix-Rousse
     når: Lørdag apéro
     tekst: Ca. 12 roterende fat og en kjøl full av boks og flasker fra små bryggerier. Terrasse på torget.
@@ -194,6 +205,7 @@ steder:
     sok: Carousel Beer Lyon Croix-Rousse
 
   - navn: Têtedoie
+    pos: [45.75908, 4.82334]
     type: Gastronomi · Fourvière
     når: Lørdag middag
     tekst: Christian Têtedoies restaurant på høyden, med glassvegger mot byen. Turens store middag.
@@ -203,6 +215,8 @@ steder:
     nettside: https://tetedoie.fr/
 
   - navn: Boulangerie Saint-Vincent
+    kartlag: frokost
+    pos: [45.76804, 4.82803]
     type: Bakeri · Quai Saint-Vincent
     når: Lørdag og søndag frokost
     tekst: "Like over Saône fra leiligheten, 5 min å gå over gangbrua. Stengt mandag, ellers åpent fra 07:00–07:30."
@@ -222,9 +236,18 @@ kart:
       tekst: Norwegian DY 1454 og DY 1455. FLIZZR-leiebilen hentes og leveres her.
       pos: [45.7226, 5.0810]
       sok: Aéroport Lyon-Saint Exupéry
+    - navn: TotalEnergies Relais Lyon St-Exupéry
+      kartlag: bensin
+      type: Bensin før levering av leiebilen
+      når: Fredag morgen, eller søndag hvis vi beholder bilen
+      tekst: "Kortautomat døgnet rundt, butikk hverdager 06–21. Fyll full tank før bilen leveres."
+      adresse: 600 rue de France, 69124 Colombier-Saugnieu
+      pos: [45.72322, 5.07065]
+      sok: TotalEnergies Relais Lyon St-Exupéry 600 Rue de France Colombier-Saugnieu
 
 overnatting:
   - navn: Vingården i Quincié
+    pos: [46.12185, 4.62498]
     når: Tor 23.9 16:00 → fre 24.9 10:00 · 1 natt
     tekst: Hus på vingård i Quincié-en-Beaujolais, midt i cru-landskapet. Vert er Yvan.
     punkter:
@@ -235,6 +258,7 @@ overnatting:
     sok: 175 Route de Saint-Nizier Quincié-en-Beaujolais
 
   - navn: Leilighet i Rue de la Loge
+    pos: [45.76463, 4.82763]
     når: Fre 24.9 15:00 → søn 26.9 12:00 · 2 netter
     tekst: Hvelvet leilighet midt i Vieux Lyon, ved Saint-Paul. Vert er Valérie Stéphane.
     punkter:
@@ -287,6 +311,7 @@ parkering:
         - { tekst: LPA priser, url: "https://www.lpa.fr/se-garer-dans-un-parking/tarifs/" }
 
     - navn: Zenpark Funiculaire Saint-Just
+      pos: [45.75667, 4.81297]
       type: Forhåndsbestilling · Zenpark og Parclick
       tekst: "Bestiller vi på nett, blir det ofte billigere, gjerne 15–25 € per døgn. Billigst nær oss nå er Zenpark ved Funiculaire Saint-Just (rue des Anges), ca. 16 € per døgn, og derfra går kabelbanen ned til Vieux Lyon på et par minutter."
       pris: "Ca. 15–25 € per døgn. Prisene for september 2027 vises når bestillingen åpner."
@@ -341,6 +366,7 @@ sjekkliste:
 # ─────────────────────────────────────────────────────────────
 barer:
   - navn: La Mi Graine
+    pos: [45.76639, 4.82733]
     type: Bar · Saint-Paul
     tekst: Koselig nabolagsbar med terrasse på torget, 2 min fra leiligheten. Godt utvalg belgisk øl og ofte jazz manouche.
     apent: Alle dager 15:00–03:00
@@ -348,6 +374,7 @@ barer:
     sok: La Mi Graine Lyon
 
   - navn: La Cave des Voyageurs
+    pos: [45.76616, 4.82764]
     type: Vinbar · Saint-Paul
     tekst: En av Lyons eldste vinbarer, rett rundt hjørnet. Naturvin og småretter.
     apent: Tirsdag–lørdag 17:00–01:00
@@ -355,6 +382,7 @@ barer:
     sok: La Cave des Voyageurs Lyon
 
   - navn: Bar du 405
+    pos: [45.76706, 4.83199]
     type: Ølbar · Presqu'île
     tekst: Rundt 50 øl på fat fordelt på to barer i samme gate. Biljard, sportsstemning og høyt lydnivå.
     apent: Kveld, sjekk dagens tider
@@ -362,6 +390,7 @@ barer:
     sok: Bar du 405 Lyon
 
   - navn: Dikkenek
+    pos: [45.77605, 4.83345]
     type: Belgisk ølbar · Croix-Rousse
     tekst: Stor terrasse og belgisk øl i massevis. Passer fint før eller etter Carousel lørdag.
     apent: Kveld, sjekk dagens tider
@@ -369,6 +398,7 @@ barer:
     sok: Dikkenek Lyon
 
   - navn: L'Antiquaire
+    pos: [45.76787, 4.83068]
     type: Cocktailbar · Pentes de la Croix-Rousse
     tekst: Speakeasy med noen av byens beste cocktails. Ring på og vent på å bli sluppet inn.
     apent: "Alle dager fra 18:00, til 03:00 fredag og lørdag"
@@ -376,6 +406,7 @@ barer:
     sok: L'Antiquaire Lyon
 
   - navn: Le Café de la Cathédrale
+    pos: [45.76107, 4.82725]
     type: Bar med terrasse · Vieux Lyon
     tekst: "Kafébar i 50-tallsstil ved katedralen Saint-Jean, med IPA på fat, tapas og sport på TV. En av få barer i gamlebyen som er åpen på formiddagen. 4 min fra leiligheten."
     apent: "Alle dager fra 10:00 eller 11:00 til 00:00. Sjekk før dere går."
@@ -384,6 +415,7 @@ barer:
     chip: sjekk
 
   - navn: Le Sucre
+    pos: [45.73706, 4.81527]
     type: Klubb på taket · Confluence
     tekst: Takterrasse og klubb på den gamle sukkerfabrikken ved Saône. Elektronisk musikk til langt på natt.
     apent: "Fredag og lørdag 23:00–05:00"
@@ -398,6 +430,7 @@ vidar:
   ingress: "Gjengens egen gladgutt har gjort grundig feltarbeid og funnet noen steder der slitne gourmeter kan slappe av i hyggelig dameselskap etter en lang dag med quenelle og cru. Champagnen er dyr, musikken er høy og blikkene er gratis. Husk regelen: se, smil og tips, men ikke rør. Hva som skjer i Vidars corner, blir i Vidars corner."
   steder:
     - navn: Bus Paradise
+      pos: [45.78529, 4.85547]
       type: Gentlemen's club · Cité Internationale
       tekst: Byens mest kjente gentlemen's club, langs Rhône ved Parc de la Tête d'Or. Champagne-priser.
       apent: Tirsdag–lørdag 22:00–05:00
@@ -406,6 +439,7 @@ vidar:
       chip: sjekk
 
     - navn: Vertige Strip
+      pos: [45.76904, 4.83622]
       type: Gentlemen's club · Presqu'île
       tekst: Midt i sentrum, kort Uber fra gamlebyen.
       apent: Kveld og natt, sjekk tider
@@ -414,6 +448,7 @@ vidar:
       chip: sjekk
 
     - navn: Ô Boudoir
+      pos: [45.75204, 4.82703]
       type: Burlesk kabaret · Ainay
       tekst: "Den elegante varianten: burlesk show med cocktails. Showene går på lørdagskvelder, så book bord."
       apent: "Fra 19:00, show lørdag kveld"
@@ -432,25 +467,31 @@ moro:
   - tittel: Pétanque i parken
     tekst: "Kjøp et sett kuler og spill på grusen langs Saône. Taperlaget spanderer pastis."
     sted: Quai Saint-Antoine Lyon
+    pos: [45.76259, 4.83211]
   - tittel: Søndagsmarked på Quai Saint-Antoine
     tekst: "Lyons store matmarked langs Saône, 5 min fra leiligheten. Østers og hvitvin til frokost før flyet."
     sted: Marché Saint-Antoine Lyon
+    pos: [45.76021, 4.83062]
   - tittel: Båttur på Saône
     nettside: https://www.lesbateauxlyonnais.com/
     tekst: "Les Bateaux Lyonnais kjører sightseeing og lunsjcruise fra kaiene i sentrum. Rolig avslutning på en lang lunsj."
     sted: Les Bateaux Lyonnais
+    pos: [45.76091, 4.83149]
   - tittel: Fotballkamp med Olympique Lyonnais
     tekst: "Sjekk terminlista når den slippes. Spiller OL hjemme helga 24.–26. september, er det en stor opplevelse på Groupama Stadium."
     sted: Groupama Stadium Décines
+    pos: [45.7679, 4.98169]
   - tittel: Klubb-t-skjorter
     tekst: "Trykk Gourmetklubben-logoen på fem t-skjorter til lørdagens pubrunde. Gjør det også lettere å finne hverandre igjen."
   - tittel: Ølspa på The Holy Hop
     tekst: "Lyons første ølspa: privat trebadestamp med humle og malt, fatøl og spekeplanke. Opptil fire per rom, så vi trenger to. Sjekk adressen ved booking, de har midlertidig flyttet."
     sted: The Holy Hop Beer Spa Lyon
+    pos: [45.75907, 4.82624]
     nettside: https://www.theholyhop.com/
   - tittel: Pubrunde i Saint-Paul
     tekst: "La Mi Graine, La Cave des Voyageurs og flere barer ligger rundt samme torg, 2 min fra senga. Perfekt avslutning lørdag kveld."
     sted: Place Saint-Paul Lyon
+    pos: [45.76633, 4.8276]
 
 # ─────────────────────────────────────────────────────────────
 #  IPA-GUIDEN – barer med skikkelig humle
@@ -459,6 +500,7 @@ ipa:
   ingress: "For oss som ikke kan drikke bare vin. Stedene med flest fat og ferskest humle, sortert etter hvor lett de passer inn i programmet."
   steder:
     - navn: Carousel Beer
+      pos: [45.7778, 4.83427]
       type: Taproom · Croix-Rousse
       tekst: Rundt 12 roterende fat fra små bryggerier og en kjøl full av ferske bokser. Allerede i programmet lørdag.
       apent: Kveld alle dager, fra 17:00 fredag og lørdag
@@ -466,18 +508,21 @@ ipa:
       adresse: 3 place Marcel Bertone, 69004 Lyon
       sok: Carousel Beer Lyon Croix-Rousse
     - navn: Dr Yeast
+      pos: [45.77499, 4.831]
       type: Ølbar · Croix-Rousse
       tekst: "Rundt 30 fat i en gammel steinbygning, og raclette så mye du orker. 5 min å gå fra Carousel, så de to kan tas i samme slengen."
       apent: "Tir–fre 16:00–01:00, lør 11:00–01:00, søn–man 17:00–00:00. Happy hour 17–21."
       adresse: 6 rue de Cuire, 69004 Lyon
       sok: Dr Yeast Lyon
     - navn: Les Fleurs du Malt
+      pos: [45.76305, 4.82897]
       type: Ølbar og ølbutikk · Vieux Lyon
       tekst: "Ølkjeller langs Saône, 5 min fra leiligheten. Tønner som stoler, dartskive og ølbutikk der du kan kjøpe med hjem."
       apent: Alle dager 17:00–02:00
       adresse: 15 quai Romain Rolland, 69005 Lyon
       sok: Les Fleurs du Malt Lyon
     - navn: Malting Pot Part-Dieu
+      pos: [45.76086, 4.86246]
       type: Bryggeripub · Part-Dieu
       tekst: "Brygger på stedet, med rundt ti egne øl som roterer. Ligger rett bak Part-Dieu, nær Les Halles Paul Bocuse."
       apent: Sjekk dagens tider
@@ -485,6 +530,7 @@ ipa:
       sok: Malting Pot Lyon Part-Dieu
       chip: sjekk
     - navn: Ninkasi Guillotière
+      pos: [45.75628, 4.8411]
       type: Bryggeri · Guillotière
       tekst: "Lyons eget bryggeri. Husets IPA-er og sesongøl. Allerede i programmet fredag kveld. (Gerland er stengt for oppussing til 2028.)"
       apent: "Alle dager 08:00–01:00, mat 11:00–23:00"
@@ -492,12 +538,14 @@ ipa:
       sok: Ninkasi Guillotière Lyon
       nettside: https://www.ninkasi.fr/lieux/ninkasi-guillotiere/
     - navn: Bar du 405
+      pos: [45.76706, 4.83199]
       type: Ølbar · Presqu'île
       tekst: Rundt 50 øl på fat fordelt på to barer i samme gate. Mer bredde enn nisje, men alltid noen IPA-er på listen.
       apent: Kveld, sjekk dagens tider
       adresse: 9 rue Constantine, 69001 Lyon
       sok: Bar du 405 Lyon
     - navn: La Kave Maltée
+      pos: [45.76538, 4.8555]
       type: Craft beer-bar · Brotteaux
       tekst: Ti fat og rundt 50 bokser og flasker fra uavhengige bryggerier, pluss snacks.
       apent: Sjekk dagens tider
@@ -505,6 +553,7 @@ ipa:
       sok: La Kave Maltée Lyon
       chip: sjekk
     - navn: Orgao
+      pos: [45.74735, 4.83836]
       type: Craft beer-bar · Gerland
       tekst: Rundt 12 fat og ansatte som gjerne forteller om hver øl. Et alternativ hvis Ninkasi er fullt.
       apent: Sjekk dagens tider
@@ -512,6 +561,7 @@ ipa:
       sok: Orgao Lyon
       chip: sjekk
     - navn: Bieristan
+      pos: [45.76789, 4.88356]
       type: Craft beer-bar · Villeurbanne
       tekst: "Lokalkjent favoritt for IPA-nerder, med øl fra hele regionen og hage bak. Ligger et stykke ut, ca. 20 min med Uber."
       apent: Kveld, fullt i helgene
@@ -547,6 +597,7 @@ gutta:
     ingress: "Volvo, Zeekr og Polestar til daglig. Visste du at Renault Trucks også er en del av Volvo-konsernet, med hovedkontor rett utenfor Lyon? Her er stedene for en ekte bilmann."
     steder:
       - navn: Musée de l'Automobile Henri Malartre
+        pos: [45.84491, 4.83721]
         type: Bilmuseum · Rochetaillée-sur-Saône
         tekst: "Rundt hundre kjøretøy i et slott ved Saône: biler, motorsykler og trikker. Her står Hitlers paradebil fra Mercedes, Lumière-brødrenes Vivastella og biler fra glemte Lyon-merker som Rochet-Schneider og Luc Court. Verkstedet holder de fleste i kjørbar stand."
         apent: "Onsdag–søndag 10:30–18:00 (siste billett 17:00). 6 €."
@@ -560,6 +611,7 @@ gutta:
     ingress: "Lyon kaller seg lysets by. Byen har hatt en egen lysplan siden 1989, med over 300 monumenter, broer og fasader som er lyssatt hver kveld. Fête des Lumières er i desember, men i september har vi lyset helt for oss selv."
     steder:
       - navn: Kveldsvandring i lysbyen
+        pos: [45.76194, 4.82859]
         type: Lysvandring · Vieux Lyon og Presqu'île
         tekst: "Start ved Palais de Justice med de 24 søylene, som har tre ulike lysprogram hver kveld, rett ved leiligheten. Gå langs Saône (gult lys) over til Rhône (hvitt lys), videre til Opéra, som lyser rødt på forestillingskvelder, og Place des Jacobins. Avslutt med Fourvière lyst opp over byen."
         apent: Fra skumring, ca. 19:45 i slutten av september
@@ -567,6 +619,7 @@ gutta:
         adresse: Start ved Palais de Justice, 24 quai Romain Rolland, 69005 Lyon
         sok: Palais de Justice historique Lyon
       - navn: Musée Lumière
+        pos: [45.74498, 4.87047]
         type: Film- og lysmuseum · Monplaisir
         tekst: "I villaen til familien Lumière, der brødrene oppfant kinematografen i 1895. Museum om lys, bilde og film, med kino i hangaren der verdens første film ble spilt inn."
         apent: Tirsdag–søndag 10:00–18:30
@@ -574,6 +627,7 @@ gutta:
         sok: Musée Lumière Lyon
         nettside: https://www.institut-lumiere.org/
       - navn: Fourvière på innsiden
+        pos: [45.76191, 4.82254]
         type: Guidet tur · Fourvière
         tekst: "Omvisning over hvelvene, i stålkonstruksjonen og opp i observatorietårnet med utsikt over hele byen. Kveldsturene går bare om vinteren, men dagturene går også i september."
         apent: Sjekk datoer på booking.fourviere.org. Ca. 18 €.
@@ -587,18 +641,21 @@ gutta:
     ingress: "Etterforskningsleder i Follo. Lyon har mer politihistorie enn de fleste byer: Interpol har hovedkontoret sitt her, og Klaus Barbie, «slakteren fra Lyon», ble dømt i retten rett ved leiligheten vår."
     steder:
       - navn: Palais de Justice historique
+        pos: [45.76194, 4.82859]
         type: Rettsbygning · Vieux Lyon
         tekst: "Den gamle rettsbygningen med de 24 søylene. Her ble Gestapo-sjefen Klaus Barbie dømt til livstid i 1987. 3 min å gå fra leiligheten."
         apent: Se fasaden når som helst. Omvisninger inne ved spesielle anledninger.
         adresse: 24 quai Romain Rolland, 69005 Lyon
         sok: Palais de Justice historique Lyon
       - navn: Mémorial national de la prison de Montluc
+        pos: [45.75064, 4.86193]
         type: Fengsel og minnested · Lyon 3e
         tekst: "Militærfengsel der Gestapo holdt motstandsfolk, blant dem Jean Moulin. Cellene står som de var. Sterkt og stillferdig."
         apent: "Onsdag–fredag 14:00–18:00, lørdag 10:00–12:30 og 14:00–18:00. Gratis."
         adresse: 1 rue Jeanne Hachette, 69003 Lyon
         sok: Mémorial national de la prison de Montluc
       - navn: CHRD, i det gamle Gestapo-hovedkvarteret
+        pos: [45.74703, 4.8358]
         type: Museum · Lyon 7e
         tekst: "Senter for motstandskampen, i bygningen der Barbie hadde kontor og avhørsrom. Passer godt sammen med Montluc."
         apent: Sjekk tider på chrd.lyon.fr
@@ -607,6 +664,7 @@ gutta:
         nettside: https://www.chrd.lyon.fr/
         chip: sjekk
       - navn: Interpol, hovedkvarteret
+        pos: [45.78245, 4.84884]
         type: Bare utenfra · Cité Internationale
         tekst: "Interpols generalsekretariat ligger langs Rhône. Ingen omvisning, men et obligatorisk gruppebilde ved gjerdet. Ligger forresten et steinkast fra Bus Paradise i Vidars corner."
         apent: Kun utenfra
@@ -619,18 +677,21 @@ gutta:
     ingress: "Vieux Lyon er et av Europas største renessansekvarter, med bjelkelag og takkonstruksjoner fra 1400- og 1500-tallet. Her er godbitene for en fagmann. Vidar har dessuten sitt eget hjørne lenger opp på siden."
     steder:
       - navn: Tour Rose, 16 rue du Bœuf
+        pos: [45.76288, 4.82712]
         type: Renessansegård · Vieux Lyon
         tekst: "Byens mest kjente bakgård, med et rosa trappetårn og gallerier i flere etasjer. 5 min å gå fra leiligheten."
         apent: Gården er som regel åpen på dagtid
         adresse: 16 rue du Bœuf, 69005 Lyon
         sok: Tour Rose 16 rue du Boeuf Lyon
       - navn: Traboules og takbjelker i Saint-Jean
+        pos: [45.76207, 4.8274]
         type: Vandring · Vieux Lyon
         tekst: "Gå inn portene i rue Saint-Jean og rue du Bœuf. Se opp: synlige bjelkelag, utkragede gallerier og trappetårn. 54 rue Saint-Jean er den lengste traboulen."
         apent: Dagtid, mange porter er låst om kvelden
         adresse: 54 rue Saint-Jean, 69005 Lyon
         sok: 54 Rue Saint-Jean Lyon
       - navn: Pérouges
+        pos: [45.90354, 5.17931]
         type: Middelalderby · 40 min øst for Lyon
         tekst: "Perfekt bevart middelalderby med bindingsverkshus og brostein, brukt i en rekke filmer. Kjent for galette au sucre. Bare 20 min fra flyplassen."
         apent: Byen er åpen hele døgnet
@@ -716,30 +777,35 @@ gems:
   ingress: "Steder lyonnaisene helst holder for seg selv. Flere av dem ligger et steinkast fra leiligheten."
   steder:
     - navn: Bon-Secours Bar
+      pos: [45.76305, 4.82725]
       type: Skjult cocktailbar · Vieux Lyon
       tekst: "1930-tallsbar gjemt i en hvelvet kjeller under en sjokoladebutikk fra 1500-tallet. Cocktails laget på likører fra Crozet-destilleriet. 3 min fra leiligheten."
       apent: Fredag, lørdag og mandag 19:00–00:00
       adresse: 12 rue du Bœuf, 69005 Lyon
       sok: Ambassade Bonnat Crozet 12 rue du Boeuf Lyon
     - navn: Jardin Rosa Mir
+      pos: [45.78075, 4.83249]
       type: Hemmelig hage · Croix-Rousse
       tekst: "En spansk murer bygde denne hagen stein for stein i bakgården sin fra 1957, med skjell og rullestein. Fredet i dag. Ligger 5 min fra Carousel, så den passer fint lørdag ettermiddag."
       apent: "Bare lørdager 13:00–18:00, april–oktober. Gratis."
       adresse: 87 grande rue de la Croix-Rousse, 69004 Lyon
       sok: Jardin Rosa Mir Lyon
     - navn: Mur des Canuts
+      pos: [45.77803, 4.82828]
       type: Gigantisk veggmaleri · Croix-Rousse
       tekst: "Europas største trompe-l'oeil, 1200 m² med trapper, butikker og folk som ser helt ekte ut. Ta et gruppebilde der det ser ut som vi går opp trappa."
       apent: Døgnet rundt. Gratis.
       adresse: 36 boulevard des Canuts, 69004 Lyon
       sok: Mur des Canuts Lyon
     - navn: Fresque des Lyonnais
+      pos: [45.76815, 4.82809]
       type: Veggmaleri · Quai Saint-Vincent
       tekst: "Trompe-l'oeil med 30 kjente lyonnaiser i vinduene, blant dem Paul Bocuse, Lumière-brødrene og Den lille prinsen. 5 min fra leiligheten, over gangbrua."
       apent: Døgnet rundt. Gratis.
       adresse: 2 rue de la Martinière, 69001 Lyon
       sok: Fresque des Lyonnais
     - navn: Bouchon Palais Grillet
+      pos: [45.76314, 4.83508]
       type: Mâchon kl. 9 · Lyon-tradisjon
       tekst: "Silkevevernes gamle frokost: pølser, terrine, ost og en pot Beaujolais klokka ni om morgenen. Vi tar den lørdag morgen på Bouchon Palais Grillet. Det er like lyonsk som det blir."
       apent: "Lørdag og søndag 09:00–11:00. Må bookes."
@@ -747,12 +813,14 @@ gems:
       sok: Bouchon Palais Grillet Lyon
       chip: book
     - navn: Micro Sillon
+      pos: [45.76909, 4.82949]
       type: Vinbar · Presqu'île
       tekst: "Vinbar og vinhandel med terrasse på et lite torg, med østers, ost og charcuterie. Lokalfolk, ikke turister."
       apent: Kveld, sjekk dagens tider
       adresse: 6 place Fernand Rey, 69001 Lyon
       sok: Micro Sillon Lyon
     - navn: La Tête de Lard
+      pos: [45.76844, 4.83542]
       type: Bouchon for lokalfolk · Presqu'île
       tekst: "Familiedrevet bouchon med steinvegger og rutete duker. Ekte vare uten turistmenyen."
       apent: Sjekk og book
@@ -760,12 +828,14 @@ gems:
       sok: La Tête de Lard Lyon
       chip: book
     - navn: Soma
+      pos: [45.76633, 4.8276]
       type: Liten bistro · Saint-Paul
       tekst: "Middelhavsbistro med åpent kjøkken og kort meny, på torget rett ved leiligheten. Godt alternativ en kveld uten bouchon."
       apent: Sjekk og book
       adresse: 9 place Saint-Paul, 69005 Lyon
       sok: Soma 9 place Saint-Paul Lyon
     - navn: La Maison de Guignol
+      pos: [45.75941, 4.82536]
       type: Teater · Vieux Lyon
       tekst: "Guignol er Lyons egen dukke fra 1808, en frekk silkeveverarbeider som gjør narr av øvrigheten. Dukketeater om dagen, café-théâtre om kvelden. På fransk, men det er moro uansett."
       apent: Sjekk programmet
@@ -773,12 +843,14 @@ gems:
       sok: Théâtre La Maison de Guignol Lyon
       nettside: https://www.lamaisondeguignol.fr/
     - navn: Le Biniou Mercière
+      pos: [45.76227, 4.83289]
       type: Festbar · Presqu'île
       tekst: "Institusjon for sene kvelder: temakvelder og DJ som spiller hits fra 80- til 2000-tallet. Allsang garantert."
       apent: Sene kvelder, særlig i helgene
       adresse: 53 rue Mercière, 69002 Lyon
       sok: Le Biniou Mercière Lyon
     - navn: LOU Rugby
+      pos: [45.72464, 4.82998]
       type: Sport · Gerland
       tekst: "Lyons rugbylag spiller i toppdivisjonen Top 14 på det gamle Gerland-stadion. Billigere og mer folkelig enn fotballen. Sjekk om det er hjemmekamp helga 24.–26. september."
       apent: Sjekk terminlista når den slippes
@@ -811,6 +883,7 @@ speakeasy:
   ingress: "Barer uten skilt, med hemmelige dører og bartendere som tar cocktails på alvor. Det er lurt å komme tidlig eller ringe og reservere, for de er små og fylles fort."
   steder:
     - navn: L'Antiquaire
+      pos: [45.76787, 4.83068]
       type: Speakeasy · Pentes de la Croix-Rousse
       tekst: "Ser ut som en gammel antikvitetsbutikk utenfra. Innenfor er det Forbudstid-stemning og noen av byens beste cocktails."
       apent: "Alle dager fra 18:00, til 03:00 fredag og lørdag"
@@ -818,6 +891,7 @@ speakeasy:
       adresse: 20 rue Hippolyte Flandrin, 69001 Lyon
       sok: L'Antiquaire Lyon
     - navn: Soda Bar
+      pos: [45.76828, 4.82902]
       type: Speakeasy · Presqu'île
       tekst: "Inngangen er gjennom sykkelbutikken Baroudeur Cycles. Bak verkstedet åpner det seg en bar i 70-tallsstil med god cocktailmeny."
       apent: "Alle dager 18:00–01:00, torsdag til 02:00, fredag og lørdag til 03:00"
@@ -825,6 +899,7 @@ speakeasy:
       adresse: 7 rue de la Martinière, 69001 Lyon
       sok: Soda Bar 7 rue de la Martiniere Lyon
     - navn: La Baignoire
+      pos: [45.75397, 4.84287]
       type: Speakeasy · Guillotière
       tekst: "1930-tallsbar i art deco med Peaky Blinders-stemning. Lekre cocktails i skinnstoler og dempet lys."
       apent: "Tirsdag–torsdag 18:00–01:00, fredag og lørdag 18:00–02:30"
@@ -832,18 +907,21 @@ speakeasy:
       adresse: 11 rue des Trois Rois, 69007 Lyon
       sok: La Baignoire bar Lyon
     - navn: Le Fantôme de l'Opéra
+      pos: [45.77101, 4.83731]
       type: Speakeasy · Opéra
       tekst: "Tjuetallsbar med grammofon, fløyelsgardiner og cocktails servert i hodeskaller og enhjørningsglass. Teatralsk på den gode måten."
       apent: "Tirsdag–lørdag 18:00–01:00"
       adresse: 19 rue Royale, 69001 Lyon
       sok: Le Fantome de l'Opera bar Lyon
     - navn: Le Passage
+      pos: [45.76606, 4.83384]
       type: Cocktailbar · Cordeliers
       tekst: "Skjult i en smal gate, med fløyel, art deco og jazz. Rolig og elegant, fin for en siste drink."
       apent: "Tirsdag–torsdag 19:00–00:00, fredag og lørdag 19:00–02:00"
       adresse: 8 rue du Plâtre, 69001 Lyon
       sok: Le Passage bar 8 rue du Platre Lyon
     - navn: Le Secret
+      pos: [45.76733, 4.83529]
       type: Hemmelig bar · Terreaux
       tekst: "Den mest hemmelige av dem alle. Baren ligger bak skjønnhetssalongen Les Six Bar & Beauté, og du kommer inn gjennom en speilhylle som glir til side. Jazz fram til 22:30, så DJ."
       apent: "Kveldstid fra 19:00. Sjekk før dere går."
@@ -852,6 +930,7 @@ speakeasy:
       sok: Le Secret bar Lyon
       chip: sjekk
     - navn: Bon-Secours Bar
+      pos: [45.76305, 4.82725]
       type: Skjult kjellerbar · Vieux Lyon
       tekst: "Hvelvet kjeller under en sjokoladebutikk fra 1500-tallet, med cocktails på likører fra Crozet. Bare 3 minutter fra leiligheten."
       apent: "Fredag, lørdag og mandag 19:00–00:00. Sjekk før dere går."
@@ -866,6 +945,7 @@ hemmelig:
     - tittel: Skjulte bakgårder og passasjer
       steder:
         - navn: Cour des Voraces
+          pos: [45.77213, 4.83465]
           type: Traboule · Croix-Rousse
           tekst: "Lyons mest spektakulære traboule. En åtte etasjer høy, frittstående steintrapp i en bakgård der silkearbeiderne bodde. Silkeopprøret i 1848 ble planlagt her."
           apent: "På dagtid. Vær stille, folk bor her."
@@ -873,22 +953,26 @@ hemmelig:
           adresse: 9 place Colbert, 69001 Lyon
           sok: Cour des Voraces Lyon
         - navn: Hôtel de Bullioud
+          pos: [45.76542, 4.82727]
           type: Skjult renessansegalleri · Vieux Lyon
           tekst: "Innerst i en traboule ligger galleriet Philibert Delorme tegnet etter Italia-turen sin i 1536, Frankrikes første smak av renessansen. Et par minutter fra leiligheten."
           apent: "Bakgården er vanligvis åpen på dagtid."
           adresse: 8 rue Juiverie, 69005 Lyon
           sok: Hotel de Bullioud Lyon
         - navn: Maison Henri IV
+          pos: [45.76564, 4.82724]
           type: Bakgård · Vieux Lyon
           tekst: "Middelalderhus med en praktfull trapp i arkader på slanke søyler. Henri IV bodde faktisk aldri her, men det har ingen brydd seg om på 400 år."
           adresse: 4 rue Juiverie, 69005 Lyon
           sok: Maison Henri IV rue Juiverie Lyon
         - navn: Passage des Imprimeurs
+          pos: [45.76259, 4.83211]
           type: Smal passasje · Presqu'île
           tekst: "Trang passasje med steinbuer og små restauranter, oppkalt etter boktrykkerne som holdt til her. Snarvei fra Saône-kaia til rue Mercière."
           adresse: 26 quai Saint-Antoine, 69002 Lyon
           sok: Passage des Imprimeurs Lyon
         - navn: Escalier Prunelle
+          pos: [45.77016, 4.82572]
           type: Fargerik trapp · Croix-Rousse
           tekst: "En hel trapp malt i sterke farger av kunstneren Genaro Lopez. Fint fotostopp på vei til eller fra Carousel Beer."
           adresse: Rue Prunelle, 69001 Lyon
@@ -896,6 +980,7 @@ hemmelig:
     - tittel: Det rare og morsomme
       steder:
         - navn: Musée Cinéma et Miniature
+          pos: [45.76186, 4.82734]
           type: Filmrekvisitter og miniatyrer · Vieux Lyon
           tekst: "Over hundre miniatyrscener i skala 1:12 som er så detaljerte at du tror det er bilder, og ekte rekvisitter fra filmer, blant annet Alien-dronningen. Ligger i rue Saint-Jean, rett rundt hjørnet."
           apent: "Hverdager 10:00–18:30 (tirsdag fra 13:30), helg 10:00–19:00. Ca. 23 € per voksen."
@@ -903,11 +988,13 @@ hemmelig:
           sok: Musee Cinema et Miniature Lyon
           nettside: https://www.lyon.fr/lieu/musees/musee-cinema-et-miniature
         - navn: Likvognbroen og Loyasse
+          pos: [45.76249, 4.81167]
           type: Morbid historie · Fourvière
           tekst: "Passerelle des Quatre-Vents står der «likvognviadukten» gikk, som fraktet kistene til Loyasse-kirkegården. Kirkegården fra 1812 er full av storslåtte gravmæler, og tilhengerne til den mystiske healeren Maître Philippe legger fortsatt blomster på graven hans."
           adresse: Cimetière de Loyasse, 69005 Lyon
           sok: Cimetiere de Loyasse Lyon
         - navn: Hameau Dubœuf
+          pos: [46.17687, 4.74177]
           type: Vin-temapark · Beaujolais
           tekst: "Europas første temapark om vin, 25 min fra vingården. Det morsomste for oss: «vin mystère», der dere smaker en vin uten etikett og skal gjette navn og appellasjon. Perfekt konkurranse for Gourmetklubben. Minigolf med Beaujolais-cruene som hull."
           apent: "Onsdag–søndag 9:30–19:00, siste inngang 17:30. Passer torsdag."
@@ -920,18 +1007,21 @@ takbarer:
   ingress: "Sola går ned rundt 19:35 i slutten av september. Kom en halvtime før for å få bord, og ta med en jakke, for det blir fort kjølig på taket når sola er borte."
   steder:
     - navn: Les Muses de l'Opéra
+      pos: [45.76781, 4.83576]
       type: Takbar · Opéra, 7. etasje
       tekst: "Øverst i operahuset, under den buede glasskuppelen, med Fourvière rett imot. Bobler, franske viner, cocktails og småretter. Den beste solnedgangsbaren i byen."
       apent: "Mandag–tirsdag 17:30–23:00, onsdag–fredag 17:30–23:30, lørdag 14:00–23:30. Stengt søndag."
       adresse: 1 place de la Comédie, 69001 Lyon
       sok: Les Muses de l'Opera Lyon
     - navn: Le Melhor
+      pos: [45.75441, 4.83435]
       type: Takbar · Sofitel Bellecour
       tekst: "Øverste etasje på Sofitel, med utsikt over Rhône og byen. Elegante cocktails og live jazz. Litt finere stil, så ikke kom i shorts."
       apent: "Mandag–lørdag 18:00–01:00. Stengt søndag."
       adresse: 20 quai du Docteur Gailleton, 69002 Lyon
       sok: Le Melhor Sofitel Lyon
     - navn: Rooftop Têtedoie og Le Phosphore
+      pos: [45.75908, 4.82334]
       type: Takterrasse · Fourvière
       tekst: "Têtedoies takterrasse er åpen april til september, så vi rekker den akkurat. Utsikt over Saône og hele byen, og det er samme hus som middagen lørdag. Er taket stengt, er vinbaren Le Phosphore med terrasse i etasjen under."
       apent: "Tirsdag–søndag 12:00–16:00 og 19:00–00:00. Book gjerne."
@@ -939,6 +1029,7 @@ takbarer:
       sok: Rooftop Tetedoie Lyon
       chip: book
     - navn: Les Terrasses du Fort
+      pos: [45.77396, 4.83616]
       type: Takbar · Croix-Rousse
       tekst: "Takterrasse på det gamle Fort Saint-Laurent, med utsikt over takene i hele byen. Håndverksøl, naturvin og dipp fra småprodusenter i Croix-Rousse. Passer fint før eller etter Carousel Beer."
       apent: "Terrassen er åpen i godværssesongen. Sjekk før dere går."
@@ -947,6 +1038,7 @@ takbarer:
       nettside: https://www.hotelfortsaintlaurent.com/bien-etre
       chip: sjekk
     - navn: Rooftop Maison Nô
+      pos: [45.76616, 4.83556]
       type: Takbar · Presqu'île
       tekst: "Øverste etasje på Maison Nô, med utsikt til Fourvière, den rødlyste operakuppelen og klokketårnet på rådhuset. Egne cocktails og lokale viner."
       apent: "Tirsdag–lørdag om kvelden. Sjekk tider før dere går."
@@ -955,12 +1047,14 @@ takbarer:
       nettside: https://www.maisonno.com/
       chip: sjekk
     - navn: Mama Shelter
+      pos: [45.74692, 4.84511]
       type: Takterrasse · Guillotière
       tekst: "Avslappet og leken, med DJ eller live musikk om kvelden. Mindre utsikt enn de andre, men best stemning hvis kvelden skal bli lang."
       apent: "Alle dager 12:00–15:00 og 19:00–00:00"
       adresse: 13 rue Domer, 69007 Lyon
       sok: Mama Shelter Lyon
     - navn: Celest, 32. etasje
+      pos: [45.76089, 4.8539]
       type: Panoramarestaurant · Part-Dieu
       tekst: "Øverst i «Blyanten», Tour Part-Dieu, som er byens mest kjente skyskraper. Hele Lyon under føttene. Best ved solnedgang."
       apent: "Middag onsdag–lørdag 19:30–23:00"
@@ -969,6 +1063,7 @@ takbarer:
       sok: Celest Radisson Blu Lyon
       chip: book
     - navn: Le Sucre
+      pos: [45.73706, 4.81527]
       type: Klubb på taket · Confluence
       tekst: "Når solnedgangen er over og kvelden skal bli natt. Takterrasse og klubb på den gamle sukkerfabrikken, med nesten 360 graders utsikt."
       apent: "Fredag og lørdag 23:00–05:00"
@@ -983,30 +1078,35 @@ livemusikk:
     - tittel: Irske puber med trubadur
       steder:
         - navn: Fleming's
+          pos: [45.76462, 4.82785]
           type: Irsk pub · Vieux Lyon
           tekst: "Ligger vegg i vegg med leiligheten i rue de la Loge. Konserter med jevne mellomrom, og kortere vei hjem enn dette finnes ikke."
           apent: "Mandag–fredag 17:00–01:00, lørdag og søndag 14:00–01:00"
           adresse: 2 rue de la Loge, 69005 Lyon
           sok: Fleming's Irish Pub 2 rue de la Loge Lyon
         - navn: Johnny Walsh's
+          pos: [45.75738, 4.82478]
           type: Irsk pub · Saint-Georges
           tekst: "Gamlebyens mest kjente musikkpub, med live musikk nesten hver kveld. Trubadurer, irsk folk og allsang. 10 minutter å gå fra leiligheten langs Saône."
           apent: "Tirsdag–lørdag 21:00–03:00"
           adresse: 56 rue Saint-Georges, 69005 Lyon
           sok: Johnny Walsh's Lyon
         - navn: Johnny's Kitchen
+          pos: [45.7576, 4.8249]
           type: Irsk pub og mat · Saint-Georges
           tekst: "Søsterstedet noen dører unna, med mat og live musikk. Fint for å starte kvelden før dere går videre til Johnny Walsh's."
           apent: "Søndag–torsdag 12:00–01:00, fredag og lørdag 12:00–02:00"
           adresse: 48 rue Saint-Georges, 69005 Lyon
           sok: Johnny's Kitchen Lyon
         - navn: Kelly's
+          pos: [45.76361, 4.82894]
           type: Irsk pub · Quai Romain Rolland
           tekst: "Pub ved Saône-kaia med live musikk torsdag og fredag. Holder åpent til 03:00 de kveldene."
           apent: "Torsdag og fredag 18:00–03:00, lørdag 17:00–01:00"
           adresse: 12 quai Romain Rolland, 69005 Lyon
           sok: Kelly's Irish Pub Lyon
         - navn: Flan's
+          pos: [45.76867, 4.83624]
           type: Irsk pub · Terreaux
           tekst: "Tidligere Flanigan's. Konserter i helgene og åpent til 04:00 fredag og lørdag, så dette er stedet når de andre stenger."
           apent: "Alle dager fra 17:00, fredag og lørdag til 04:00"
@@ -1015,6 +1115,7 @@ livemusikk:
     - tittel: Jazzklubber
       steder:
         - navn: Hot Club de Lyon
+          pos: [45.76564, 4.83199]
           type: Jazzklubb · Presqu'île
           tekst: "Startet i 1948 og regnes som Europas eldste jazzklubb som fortsatt er i drift. Konserter i en hvelvet kjeller, fra bebop og manouche til salsa. Rundt 160 konserter i året."
           apent: "Konserter og jam sessions tirsdag–lørdag om kvelden"
@@ -1023,6 +1124,7 @@ livemusikk:
           sok: Hot Club de Lyon jazz
           nettside: http://www.hotclubjazzlyon.com/
         - navn: La Clef de Voûte
+          pos: [45.77087, 4.83436]
           type: Jazzkjeller · Croix-Rousse
           tekst: "Hvelvet kjeller fra 1700-tallet med over 150 konserter i året. Gratis inngang, men dere må reservere på nett."
           apent: "Onsdag–mandag, dørene åpner 19:30 og musikken starter 20:30"
@@ -1032,12 +1134,14 @@ livemusikk:
           nettside: https://www.laclefdevoute.fr/
           chip: book
         - navn: Le Bec de Jazz
+          pos: [45.77045, 4.83326]
           type: Nattjazz · Terreaux
           tekst: "Et lite, mørkt nattsted der musikerne fra de andre klubbene ender opp etter jobb. Åpner først 22:30 og holder på til morgenen."
           apent: "Torsdag–lørdag 22:30–05:00"
           adresse: 19 rue Burdeau, 69001 Lyon
           sok: Le Bec de Jazz Lyon
         - navn: Le Périscope
+          pos: [45.74698, 4.82754]
           type: Jazz og improvisasjon · Perrache
           tekst: "Scene for moderne jazz og eksperimentell musikk, med over 150 arrangementer i året. For de som vil høre noe nytt."
           apent: "Varierer etter program. Sjekk før dere går."
@@ -1045,6 +1149,7 @@ livemusikk:
           sok: Le Periscope Lyon
           chip: sjekk
         - navn: Le Melhor
+          pos: [45.75441, 4.83435]
           type: Takbar med jazz · Bellecour
           tekst: "Takbaren på Sofitel har live jazz til cocktailene. Det fineste valget hvis dere vil ha utsikt og musikk på én gang."
           apent: "Mandag–lørdag 18:00–01:00"
@@ -1056,6 +1161,7 @@ sport:
   ingress: "Rugby, fotball eller hesteløp, hvis det passer med en kamp eller et løp mens vi er der. Terminlistene for høsten 2027 kommer først sommeren 2027, og nøyaktige dager og tider settes ofte bare noen uker før, så sjekk nærmere avreise."
   steder:
     - navn: LOU Rugby
+      pos: [45.72464, 4.82998]
       type: Rugby, Top 14 · Gerland
       tekst: "Lyons rugbylag spiller i den franske toppdivisjonen. Sesongen starter i slutten av august, så det er stor sjanse for en runde helga 24.–26. september, enten hjemme eller borte. Billigere og mer folkelig enn fotballen, med god stemning og øl på tribunen."
       apent: "Kampene går som regel fredag kveld, lørdag eller søndag. Sjekk terminlista."
@@ -1064,6 +1170,7 @@ sport:
       sok: Matmut Stadium de Gerland
       nettside: https://www.lourugby.fr/
     - navn: Olympique Lyonnais
+      pos: [45.7679, 4.98169]
       type: Fotball, Ligue 1 · Décines
       tekst: "Den store fotballklubben i byen, på Groupama Stadium med plass til over 59 000. Ligue 1 spiller hver helg i september, så OL har enten hjemme- eller bortekamp. Stemningen på Virage Nord er verdt det alene."
       apent: "Kamper fredag–søndag. Dag og tid settes ca. en måned før."
@@ -1072,6 +1179,7 @@ sport:
       sok: Groupama Stadium Decines
       nettside: https://www.groupama-stadium.com/
     - navn: Hippodrome de Parilly
+      pos: [45.72205, 4.91338]
       type: Hesteløp · Bron
       tekst: "Lyons største hesteløpsbane, med galopp, trav og hinderløp. Sesongen åpner igjen i september. Et løpsprogram har 7–9 løp med omtrent en halvtime mellom hvert, og du kan spille på totoen på stedet. Ta med fem euro hver og velg hver vår hest."
       apent: "Løpsdager gjennom høsten. Se kalenderen på nettsiden."
@@ -1079,6 +1187,7 @@ sport:
       sok: Hippodrome de Parilly Bron
       nettside: https://www.leshippodromesdelyon.fr/
     - navn: Hippodrome Carré de Soie
+      pos: [45.76489, 4.91991]
       type: Hesteløp med kveldsløp · Vaulx-en-Velin
       tekst: "Søsterbanen til Parilly, med trav og galopp under flomlys. Her er det kveldsløp, så det kan passe etter middag eller som start på en lørdagskveld."
       apent: "Se kalenderen på nettsiden for kveldsløp."
