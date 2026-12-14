@@ -248,6 +248,42 @@ transport:
     - { fra: Vieux Lyon → Fourvière, hvordan: Kabelbanen (funiculaire) fra stasjonen Vieux Lyon, tid: ca. 5 min }
     - { fra: I byen, hvordan: "Metro, trikk og buss (TCL). Kjøp billett i TCL-appen eller betal med bankkort", tid: 10–20 min }
 
+parkering:
+  ingress: "Leiebilen skal etter planen leveres fredag 10:30. Beholder vi den til søndag, kjører vi rett til et parkeringshus i Vieux Lyon og lar bilen stå til vi drar til flyplassen søndag. Gatene rundt leiligheten er smale og delvis bilfrie, så ikke prøv å kjøre helt fram. Prisene er grove anslag. Sjekk igjen nærmere turen, for bestilling for september 2027 åpner først senere."
+  steder:
+    - navn: Parking Saint-Jean (LPA)
+      type: Parkeringshus · Vieux Lyon
+      tekst: "Nærmest leiligheten, ca. 5 min å gå til Rue de la Loge. 1 017 plasser langs Saône, under kaia ved Saint-Jean. Høydegrense 1,80 m, så en Golf Estate går fint."
+      apent: Døgnet rundt, alle dager
+      pris: "Ca. 20–30 € per døgn ved innkjøring, rundt 40–60 € fra fredag ettermiddag til søndag formiddag. Se LPAs prisliste."
+      adresse: 26 quai Romain Rolland, 69005 Lyon
+      sok: 26 Quai Romain Rolland 69005 Lyon
+      pos: [45.76155, 4.82878]
+      nettside: https://www.visiterlyon.com/sejourner/venir-et-se-deplacer-a-lyon/transport-et-transfert/parking-saint-jean
+      lenker:
+        - { tekst: LPA priser, url: "https://www.lpa.fr/se-garer-dans-un-parking/tarifs/" }
+
+    - navn: Parking Saint-Georges (LPA)
+      type: Parkeringshus · Vieux Lyon sør
+      tekst: "Reserven hvis Saint-Jean er full. 702 plasser over seks etasjer, ladepunkter for elbil. Ca. 8 min å gå til leiligheten. Kjør inn fra rue Adolphe Max eller quai Fulchiron."
+      apent: Døgnet rundt, alle dager
+      pris: "Omtrent som Saint-Jean: ca. 20–30 € per døgn, 40–60 € for helgen."
+      adresse: Inngang til fots 6 place Benoît Crépu, 69005 Lyon
+      sok: Parking Saint-Georges Quai Fulchiron Lyon
+      pos: [45.75985, 4.82749]
+      nettside: https://www.visiterlyon.com/sejourner/venir-et-se-deplacer-a-lyon/transport-et-transfert/parking-saint-georges
+      lenker:
+        - { tekst: LPA priser, url: "https://www.lpa.fr/se-garer-dans-un-parking/tarifs/" }
+
+    - navn: Zenpark Funiculaire Saint-Just
+      type: Forhåndsbestilling · Zenpark og Parclick
+      tekst: "Bestiller vi på nett, blir det ofte billigere, gjerne 15–25 € per døgn. Billigst nær oss nå er Zenpark ved Funiculaire Saint-Just (rue des Anges), ca. 16 € per døgn, og derfra går kabelbanen ned til Vieux Lyon på et par minutter."
+      pris: "Ca. 15–25 € per døgn. Prisene for september 2027 vises når bestillingen åpner."
+      sok: 30 rue des Anges 69005 Lyon
+      lenker:
+        - { tekst: Zenpark Vieux Lyon, url: "https://zenpark.com/parking-lyon/parking-vieux-lyon/poi209164" }
+        - { tekst: Parclick Vieux Lyon, url: "https://parclick.fr/parking/garez-vous-facilement-pres-du-vieux-lyon" }
+
 praktisk:
   - { etikett: Nødnummer, stor: "112", tekst: "Politi, brann og ambulanse. Legevakt: 15. Apotek har grønt kors." }
   - { etikett: Ambassade, tittel: Norges ambassade i Paris, tekst: "28 rue Bayard, 75008 Paris · +33 1 53 67 04 00" }
