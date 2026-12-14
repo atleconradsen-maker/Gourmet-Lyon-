@@ -24,7 +24,7 @@
 
   function render(d) {
     var oppslag = {};
-    [].concat(d.steder || [], d.overnatting || []).forEach(function (s) { oppslag[s.navn] = s.sok || s.adresse || s.navn; });
+    [].concat(d.steder || [], d.overnatting || [], (d.parkering && d.parkering.steder) || [], (d.kart && d.kart.ekstra) || []).forEach(function (s) { oppslag[s.navn] = s.sok || s.adresse || s.navn; });
     var finn = function (sted) { return oppslag[sted] || sted; };
     if (d.tur && d.tur.hjem) {
       document.querySelectorAll('[data-hjem]').forEach(function (a) { a.href = dir(d.tur.hjem); });

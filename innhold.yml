@@ -50,14 +50,12 @@ program:
 
   - dag: Fredag 24. september
     hvor: Beaujolais → Lyon
-    merke: Bil → Uber
+    merke: Leiebil → til fots
     punkter:
       - { tid: "08:15", tittel: Frokost og utsjekk, tekst: "Pakk bilen. Vi kjører fra vingården 09:15." }
-      - { tid: "09:15", tittel: Alle kjører til flyplassen, tekst: "Ca. 1 time rett til flyplassen, utenom Lyon sentrum. Det er langt kortere enn å kjøre via byen." }
-      - { tid: "10:15", tittel: Fyll tanken, sted: "TotalEnergies Relais Lyon Saint-Exupéry 600 Rue de France Colombier-Saugnieu", tekst: "TotalEnergies Relais Lyon St-Exupéry, 600 rue de France, rett ved flyplassen. Butikken er åpen hverdager 06:00–21:00, og kortautomaten er åpen døgnet rundt. Sjekk tanklokket for om bilen går på bensin eller diesel." }
-      - { tid: "10:30", tittel: Lever bilen, sted: "Aéroport Lyon-Saint Exupéry", tekst: "Lever bilen med full tank hos FLIZZR og ta vare på bensinkvitteringen. Shuttlebussen tar oss til terminalen." }
-      - { tid: "11:00", tittel: Uber til Vieux Lyon, sted: "Leilighet i Rue de la Loge", tekst: "Ca. 35–45 min, rett til døra med bagasjen. Bestill en UberXL eller to vanlige biler, ca. 80–90 € totalt. Alternativ: Rhônexpress til Part-Dieu (ca. 17 € per person) og metro B og D til Vieux Lyon, ca. 45 min." }
-      - { tid: "11:45", tittel: "Bagasjen av, og en øl før lunsj", sted: "Le Café de la Cathédrale 6 rue Saint-Etienne Lyon", tekst: "Spør Valérie om vi kan sette fra oss bagasjen før innsjekk 15:00. Hvis ikke: Bounce eller Nannybag har oppbevaring i gamlebyen, ca. 5–8 € per bag. Så en øl på Le Café de la Cathédrale, 4 min fra leiligheten." }
+      - { tid: "09:15", tittel: Kjør rett inn til Vieux Lyon, sted: "Parking Saint-Jean (LPA)", tekst: "Ca. 1 time via A6 og langs Saône. Vi beholder leiebilen til søndag, så vi slipper omveien om flyplassen og Uber inn til byen." }
+      - { tid: "10:30", tittel: Parker i Parking Saint-Jean, sted: "Parking Saint-Jean (LPA)", tekst: "26 quai Romain Rolland, åpent døgnet rundt. Bilen står her til søndag, ca. 40–60 € for helgen. Er det fullt, er Parking Saint-Georges reserven. Ikke kjør inn i de smale gatene rundt leiligheten. Derfra er det ca. 5 min å gå med bagasjen." }
+      - { tid: "10:45", tittel: "Bagasjen av, og en øl før lunsj", sted: "Le Café de la Cathédrale 6 rue Saint-Etienne Lyon", tekst: "Spør Valérie om vi kan sette fra oss bagasjen før innsjekk 15:00. Hvis ikke: Bounce eller Nannybag har oppbevaring i gamlebyen, ca. 5–8 € per bag. Så en øl på Le Café de la Cathédrale, 4 min fra leiligheten." }
       - { tid: "12:30", tittel: "Lang lunsj: Daniel et Denise Saint-Jean", sted: "Daniel et Denise Saint-Jean", chip: book, tekst: "Ekte bouchon i gamlebyen, ca. 10 min å gå fra leiligheten. Bestill pâté en croûte og quenelle." }
       - { tid: "15:00", tittel: Innsjekk i Rue de la Loge, sted: "Leilighet i Rue de la Loge", tekst: "4 rue de la Loge, Vieux Lyon. Vert er Valérie Stéphane." }
       - { tid: "15:45", tittel: Musée des Confluences, sted: "Musée des Confluences", tekst: "Vitenskap og antropologi i en bygning som er verdt turen alene. Uber ca. 15 min." }
@@ -70,7 +68,7 @@ program:
     hvor: Hele dagen i Lyon
     merke: Til fots + Uber
     punkter:
-      - { tid: "09:00", tittel: "Mâchon: Bouchon Palais Grillet", sted: "Bouchon Palais Grillet", chip: book, tekst: "Silkevevernes gamle frokost: saucisson, pølser, terrine, ost og en pot Beaujolais klokka ni om morgenen. Serveres lørdag og søndag 09:00–11:00, og må bookes på forhånd på 04 72 04 04 00. Ca. 12 min å gå fra leiligheten over Saône." }
+      - { tid: "09:00", tittel: "Mâchon: Bouchon Palais Grillet", sted: "Bouchon Palais Grillet", chip: book, tekst: "Silkevevernes gamle frokost: saucisson, pølser, terrine, ost og en pot Beaujolais klokka ni om morgenen. Serveres lørdag og søndag 09:00–11:00, og må bookes på forhånd på 04 72 04 04 00. Ca. 12 min å gå fra leiligheten over Saône. Fullt? Da har La Meunière og Daniel et Denise Saint-Jean også mâchon med vin på lørdager." }
       - { tid: "11:00", tittel: Les Halles Paul Bocuse, sted: "Les Halles Paul Bocuse", tekst: "Matmarkedet, ca. 10 min med Uber. Etter mâchon holder det med en titt og et glass hvitvin, eller et par østers for de som orker. Vi tar Uber til lunsj 12:10, ca. 15 min." }
       - { tid: "12:30", tittel: "Lang lunsj: Café Comptoir Abel", sted: "Café Comptoir Abel", chip: book, tekst: "Bouchon fra 1928 nær Ainay. Kjent for quenelle de brochet og kylling med morkler. Lunsj til 14:30 på lørdager." }
       - { tid: "15:00", tittel: Fritid, tekst: "Lunsjen trekker gjerne ut. Etterpå blir det en lur i leiligheten, shopping eller en kaffe på en terrasse." }
@@ -83,11 +81,13 @@ program:
 
   - dag: Søndag 26. september
     hvor: Hjemreise
-    merke: Uber
+    merke: Leiebil
     punkter:
       - { tid: "09:00", tittel: Croissant og kaffe, sted: "Boulangerie Saint-Vincent", tekst: Boulangerie Saint-Vincent er åpen til 15:00 på søndager. }
       - { tid: "11:00", tittel: Sjekk ut og pakk vinen godt, tekst: "Vin i innsjekket bagasje: pakk flaskene i klær eller vinbeskyttere." }
-      - { tid: "11:45", tittel: Uber til flyplassen, sted: "Aéroport Lyon-Saint Exupéry", tekst: "Ca. 35–45 min, så vi er der rundt 12:30. Alternativ: Rhônexpress fra Part-Dieu, ca. 30 min." }
+      - { tid: "11:15", tittel: Hent bilen i Parking Saint-Jean, sted: "Parking Saint-Jean (LPA)", tekst: "5 min å gå med bagasjen. Betal i automaten før vi går til bilen. Sjåføren har holdt seg unna mâchon-vinen." }
+      - { tid: "11:30", tittel: Kjør til flyplassen, sted: "TotalEnergies Relais Lyon St-Exupéry", tekst: "Ca. 35–45 min. Fyll full tank på TotalEnergies, 600 rue de France rett ved flyplassen. Kortautomaten er åpen døgnet rundt. Sjekk tanklokket for om bilen går på bensin eller diesel, og ta vare på kvitteringen." }
+      - { tid: "12:30", tittel: Lever bilen, sted: "Aéroport Lyon-Saint Exupéry", tekst: "Lever bilen med full tank hos FLIZZR. Shuttlebussen tar oss til terminalen." }
       - { tid: "14:40", tittel: "Fly hjem, DY 1455", sted: "Aéroport Lyon-Saint Exupéry", tekst: "Norwegian til Gardermoen, lander 17:10. Vær på flyplassen senest 12:40." }
 
 # Spisesteder og barer. Alle steder med adresse havner automatisk på kartet.
@@ -173,6 +173,31 @@ steder:
     sok: Bouchon Palais Grillet Lyon
     pos: [45.763142, 4.835085]
     chip: book
+    nettside: https://www.visiterlyon.com/se-regaler/restaurants-et-gastronomie/cuisine-lyonnaise/bouchon-palais-grillet
+
+  - navn: "Mâchon: Daniel et Denise Saint-Jean"
+    kartlag: frokost
+    pos: [45.76031, 4.8255]
+    type: Mâchon · Vieux Lyon
+    når: Alternativ lørdag morgen
+    tekst: "Samme bouchon som fredagslunsjen, 3 min å gå fra leiligheten. Mâchon fra kl. 08:00: lyonnais morgenmat med vin på pot, slik tradisjonen er. Stengt søndag."
+    apent: "Mâchon onsdag–lørdag fra 08:00."
+    bestill: "Ring 04 78 42 24 62 minst 24 timer før."
+    adresse: 36 rue Tramassac, 69005 Lyon
+    sok: Daniel et Denise Saint-Jean Lyon
+    nettside: https://danieletdenise.fr/daniel-denise-saint-jean/
+
+  - navn: "Mâchon: La Meunière"
+    kartlag: frokost
+    pos: [45.76528, 4.83522]
+    type: Mâchon · Presqu'île
+    når: Alternativ lørdag morgen
+    tekst: "Klassisk bouchon på Presqu'île. Mâchon kl. 09:00 ved felles bord: pâté en croûte, andouillette-grateng, linsesalat, quenelle og cervelle de canut, med pot av Beaujolais og Côtes du Rhône. Ca. 12 min å gå fra leiligheten. Stengt søndag."
+    apent: "Mâchon tirsdag–lørdag kl. 09:00."
+    bestill: "Ring 04 78 28 62 91 eller book på nettsiden."
+    adresse: 11 rue Neuve, 69001 Lyon
+    sok: La Meunière 11 rue Neuve Lyon
+    nettside: https://www.lameuniere.fr/
 
   - navn: Café Comptoir Abel
     pos: [45.75407, 4.82583]
@@ -233,13 +258,13 @@ kart:
     - navn: Lyon-Saint Exupéry (LYS)
       type: Flyplass
       når: Torsdag 09:35 inn · søndag 14:40 ut
-      tekst: Norwegian DY 1454 og DY 1455. FLIZZR-leiebilen hentes og leveres her.
+      tekst: "Norwegian DY 1454 og DY 1455. FLIZZR-leiebilen hentes torsdag og leveres søndag før flyet."
       pos: [45.7226, 5.0810]
       sok: Aéroport Lyon-Saint Exupéry
     - navn: TotalEnergies Relais Lyon St-Exupéry
       kartlag: bensin
       type: Bensin før levering av leiebilen
-      når: Fredag morgen, eller søndag hvis vi beholder bilen
+      når: Søndag ca. 12:15
       tekst: "Kortautomat døgnet rundt, butikk hverdager 06–21. Fyll full tank før bilen leveres."
       adresse: 600 rue de France, 69124 Colombier-Saugnieu
       pos: [45.72322, 5.07065]
@@ -269,22 +294,22 @@ overnatting:
     sok: 4 Rue de la Loge 69005 Lyon
 
 transport:
-  ingress: Bil i Beaujolais, beina og Uber i Lyon. Fem personer passer ikke i en vanlig Uber, så bestill to biler eller en UberXL.
+  ingress: Leiebil fra torsdag til søndag. Den står i p-hus i Vieux Lyon fra fredag til søndag, og i byen går vi eller tar Uber. Fem personer passer ikke i en vanlig Uber, så bestill to biler eller en UberXL.
   strekninger:
     - { fra: Oslo → Lyon, hvordan: "Norwegian DY 1454, tor 23.9, 07:00 → 09:35", tid: 2 t 35 min }
     - { fra: Lyon → Oslo, hvordan: "Norwegian DY 1455, søn 26.9, 14:40 → 17:10", tid: 2 t 30 min }
     - { fra: Flypris tur-retur, hvordan: "1 800 kr per person med håndbagasje, 2 800 kr med én innsjekket koffert (25 kg)", tid: per person }
-    - { fra: Leiebil, hvordan: "FLIZZR på flyplassen, VW Golf Estate eller lignende. Manuell girkasse, 5 seter, plass til 4 kofferter. Hentes tor 10:30 og leveres fre 10:30. Gratis shuttlebuss fra terminalen, innsjekking på nett. Full tank ut og full tank inn.", tid: "1 434 kr, ca. 287 kr per person" }
+    - { fra: Leiebil, hvordan: "FLIZZR på flyplassen, VW Golf Estate eller lignende. Manuell girkasse, 5 seter, plass til 4 kofferter. Hentes tor 10:30 og leveres søn ca. 12:30. Gratis shuttlebuss fra terminalen, innsjekking på nett. Full tank ut og full tank inn.", tid: "1 434 kr for ett døgn. Ny pris for tor–søn må sjekkes" }
     - { fra: Flyplass → Quincié, hvordan: Leiebil via A46 og A6, tid: ca. 1 t }
     - { fra: Quincié → Beaujeu, hvordan: Leiebil gjennom vinmarkene, tid: ca. 10 min }
-    - { fra: Quincié → flyplass, hvordan: "Fredag: alle kjører rett til flyplassen og leverer bilen 10:30. Kjør 09:15", tid: ca. 1 t }
-    - { fra: Bensin før levering, hvordan: "TotalEnergies Relais Lyon St-Exupéry, 600 rue de France, Colombier-Saugnieu. Kortautomat døgnet rundt, butikk hverdager 06–21.", tid: rett ved flyplassen }
-    - { fra: Flyplass → Lyon, hvordan: "UberXL eller to Uber til Rue de la Loge (ca. 80–90 € totalt). Eller Rhônexpress til Part-Dieu (ca. 17 € per person) og metro B og D.", tid: 35–45 min }
+    - { fra: Quincié → Vieux Lyon, hvordan: "Fredag: kjør 09:15 rett til Parking Saint-Jean, 26 quai Romain Rolland. Se Parkering.", tid: ca. 1 t }
+    - { fra: Parkering, hvordan: "Parking Saint-Jean fra fredag formiddag til søndag 11:15. Ca. 40–60 € ved innkjøring, ofte billigere forhåndsbestilt.", tid: ca. 5 min å gå }
+    - { fra: Vieux Lyon → flyplass, hvordan: "Søndag 11:30 med leiebilen. Fyll tanken på TotalEnergies, 600 rue de France, og lever bilen ca. 12:30.", tid: 35–45 min }
     - { fra: Vieux Lyon → Fourvière, hvordan: Kabelbanen (funiculaire) fra stasjonen Vieux Lyon, tid: ca. 5 min }
     - { fra: I byen, hvordan: "Metro, trikk og buss (TCL). Kjøp billett i TCL-appen eller betal med bankkort", tid: 10–20 min }
 
 parkering:
-  ingress: "Leiebilen skal etter planen leveres fredag 10:30. Beholder vi den til søndag, kjører vi rett til et parkeringshus i Vieux Lyon og lar bilen stå til vi drar til flyplassen søndag. Gatene rundt leiligheten er smale og delvis bilfrie, så ikke prøv å kjøre helt fram. Prisene er grove anslag. Sjekk igjen nærmere turen, for bestilling for september 2027 åpner først senere."
+  ingress: "Vi beholder leiebilen til søndag. Fredag kjører vi rett fra vingården til Parking Saint-Jean, og bilen står der til vi kjører til flyplassen søndag 11:15. Gatene rundt leiligheten er smale og delvis bilfrie, så ikke prøv å kjøre helt fram. Prisene er grove anslag. Sjekk igjen nærmere turen, for bestilling for september 2027 åpner først senere."
   steder:
     - navn: Parking Saint-Jean (LPA)
       type: Parkeringshus · Vieux Lyon
@@ -348,7 +373,7 @@ retter:
   - { navn: Tarte aux pralines, tekst: Rosa brente mandler smeltet til en pai. Obligatorisk dessert. }
 
 sjekkliste:
-  - Book leiebil på Lyon-Saint Exupéry med plass til fem og bagasje, med levering samme sted
+  - Book leiebil på Lyon-Saint Exupéry fra torsdag 10:30 til søndag ca. 12:30, med plass til fem og bagasje
   - Book lunsj i Beaujeu torsdag
   - Book torsdagsmiddag på Le Mont Brouilly, eller avtal grill med Yvan
   - Spør Valérie Stéphane om vi kan sette fra oss bagasjen før 15:00 fredag
