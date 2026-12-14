@@ -70,7 +70,7 @@ program:
     hvor: Hele dagen i Lyon
     merke: Til fots + Uber
     punkter:
-      - { tid: "09:00", tittel: "Mâchon: Bouchon Palais Grillet", sted: "Bouchon Palais Grillet 8 rue du Palais Grillet Lyon", chip: book, tekst: "Silkevevernes gamle frokost: saucisson, pølser, terrine, ost og en pot Beaujolais klokka ni om morgenen. Serveres lørdag og søndag 09:00–11:00, og må bookes på forhånd på 04 72 04 04 00. Ca. 12 min å gå fra leiligheten over Saône." }
+      - { tid: "09:00", tittel: "Mâchon: Bouchon Palais Grillet", sted: "Bouchon Palais Grillet", chip: book, tekst: "Silkevevernes gamle frokost: saucisson, pølser, terrine, ost og en pot Beaujolais klokka ni om morgenen. Serveres lørdag og søndag 09:00–11:00, og må bookes på forhånd på 04 72 04 04 00. Ca. 12 min å gå fra leiligheten over Saône." }
       - { tid: "11:00", tittel: Les Halles Paul Bocuse, sted: "Les Halles Paul Bocuse", tekst: "Matmarkedet, ca. 10 min med Uber. Etter mâchon holder det med en titt og et glass hvitvin, eller et par østers for de som orker. Vi tar Uber til lunsj 12:10, ca. 15 min." }
       - { tid: "12:30", tittel: "Lang lunsj: Café Comptoir Abel", sted: "Café Comptoir Abel", chip: book, tekst: "Bouchon fra 1928 nær Ainay. Kjent for quenelle de brochet og kylling med morkler. Lunsj til 14:30 på lørdager." }
       - { tid: "15:00", tittel: Fritid, tekst: "Lunsjen trekker gjerne ut. Etterpå blir det en lur i leiligheten, shopping eller en kaffe på en terrasse." }
@@ -154,6 +154,17 @@ steder:
     adresse: 102 cours Lafayette, 69003 Lyon
     sok: Les Halles de Lyon Paul Bocuse
     nettside: https://www.halles-de-lyon-paulbocuse.com/
+
+  - navn: Bouchon Palais Grillet
+    type: Mâchon · Presqu'île
+    når: Lørdag 09:00
+    tekst: "Silkevevernes gamle frokost: saucisson, pølser, terrine, ost og en pot Beaujolais klokka ni om morgenen. Ca. 12 min å gå fra leiligheten over Saône."
+    bestill: "Book på 04 72 04 04 00, mâchon serveres lørdag og søndag 09:00–11:00."
+    apent: "Mâchon lørdag og søndag 09:00–11:00."
+    adresse: 8 rue du Palais Grillet, 69002 Lyon
+    sok: Bouchon Palais Grillet Lyon
+    pos: [45.763142, 4.835085]
+    chip: book
 
   - navn: Café Comptoir Abel
     type: Bouchon · Ainay
@@ -728,8 +739,8 @@ gems:
       apent: Døgnet rundt. Gratis.
       adresse: 2 rue de la Martinière, 69001 Lyon
       sok: Fresque des Lyonnais
-    - navn: Mâchon kl. 9
-      type: Lyon-tradisjon · bouchon
+    - navn: Bouchon Palais Grillet
+      type: Mâchon kl. 9 · Lyon-tradisjon
       tekst: "Silkevevernes gamle frokost: pølser, terrine, ost og en pot Beaujolais klokka ni om morgenen. Vi tar den lørdag morgen på Bouchon Palais Grillet. Det er like lyonsk som det blir."
       apent: "Lørdag og søndag 09:00–11:00. Må bookes."
       adresse: 8 rue du Palais Grillet, 69002 Lyon
