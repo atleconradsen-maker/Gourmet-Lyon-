@@ -58,7 +58,7 @@ program:
       - { tid: "10:40", tittel: Bilmuseet Henri Malartre, sted: "Musée de l'Automobile Henri Malartre", tekst: "Rundt hundre biler, motorsykler og trikker i et slott ved Saône, blant annet Hitlers paradebil fra Mercedes. Åpner 10:30, 6 €. Vi kjører videre 11:25." }
       - { tid: "11:40", tittel: Parker i Parking Saint-Jean, sted: "Parking Saint-Jean (LPA)", tekst: "26 quai Romain Rolland, åpent døgnet rundt. Bilen står her til søndag, ca. 40–60 € for helgen. Er det fullt, er Parking Saint-Georges reserven. Ikke kjør inn i de smale gatene rundt leiligheten. Ca. 15 min fra museet. Bagasjen blir liggende i bilen til innsjekk 15:00." }
       - { tid: "11:50", tittel: "Østers og hvitvin: Marché Saint-Antoine", sted: "Marché Saint-Antoine Lyon", tekst: "Matmarkedet langs Saône, 5 min å gå fra p-huset over gangbrua ved Palais de Justice. Fredag 06:00–13:30 med over hundre boder. Et dusin østers og et glass hvitvin stående ved disken." }
-      - { tid: "12:45", tittel: "Lang lunsj: Daniel et Denise Saint-Jean", sted: "Daniel et Denise Saint-Jean", chip: book, tekst: "Ekte bouchon i gamlebyen, ca. 8 min å gå tilbake over gangbrua fra markedet. Bestill pâté en croûte og quenelle." }
+      - { tid: "13:00", tittel: "Lang lunsj: Daniel et Denise Saint-Jean", sted: "Daniel et Denise Saint-Jean", chip: book, tekst: "Ekte bouchon i gamlebyen, ca. 8 min å gå tilbake over gangbrua fra markedet. Bestill pâté en croûte og quenelle." }
       - { tid: "15:00", tittel: Innsjekk i Rue de la Loge, sted: "Leilighet i Rue de la Loge", tekst: "Hent bagasjen i bilen i Parking Saint-Jean på veien, 5 min å gå. 4 rue de la Loge, Vieux Lyon. Vert er Valérie Stéphane." }
       - { tid: "15:45", tittel: Musée des Confluences, sted: "Musée des Confluences", tekst: "Vitenskap og antropologi i en bygning som er verdt turen alene. Uber ca. 15 min." }
       - { tid: "17:45", tittel: Bateau Bellona, sted: "Bateau Bellona", chip: sjekk, tekst: "Péniche-bar ved museet med terrasse over Rhône. Åpningstidene varierer etter sesong, så sjekk før dere går." }
@@ -388,7 +388,7 @@ sjekkliste:
   - Book leiebil på Lyon-Saint Exupéry fra torsdag 10:30 til søndag ca. 12:30, med plass til fem og bagasje
   - Book lunsj i Beaujeu torsdag
   - Book torsdagsmiddag på Le Mont Brouilly, eller avtal grill med Yvan
-  - Book Daniel et Denise Saint-Jean, fredag 12:45, fem personer
+  - Book Daniel et Denise Saint-Jean, fredag 13:00, fem personer (lunsj 12:00–14:00, så ikke senere)
   - Book mâchon på Bouchon Palais Grillet, lørdag 09:00, fem personer
   - Book Café Comptoir Abel, lørdag 12:30, fem personer
   - Book Têtedoie, lørdag 20:00, fem personer
