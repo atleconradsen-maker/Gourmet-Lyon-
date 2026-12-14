@@ -22,9 +22,19 @@
   var chip = function (c) { return c ? ' <span class="chip ' + (chipKlasse[c] || 'check') + '">' + esc(chipNavn[c] || c) + '</span>' : ''; };
   var get = function (o, path) { return path.split('.').reduce(function (a, k) { return a ? a[k] : undefined; }, o); };
 
+  // Alle steder i innhold.yml, i samme rekkefølge som kartet bruker.
+  function alleSteder(d) {
+    var grupper = function (o) { return [].concat.apply([], ((o && o.grupper) || []).map(function (g) { return g.steder || []; })); };
+    return [].concat(d.overnatting || [], (d.kart && d.kart.ekstra) || [], (d.parkering && d.parkering.steder) || [], d.steder || [],
+      (d.ipa && d.ipa.steder) || [], d.barer || [], (d.speakeasy && d.speakeasy.steder) || [], (d.takbarer && d.takbarer.steder) || [],
+      grupper(d.livemusikk), (d.gems && d.gems.steder) || [], grupper(d.hemmelig),
+      [].concat.apply([], (d.gutta || []).map(function (g) { return g.steder || []; })),
+      (d.sport && d.sport.steder) || [], (d.vidar && d.vidar.steder) || []).filter(function (s) { return s && s.navn; });
+  }
+
   function render(d) {
     var oppslag = {};
-    [].concat(d.steder || [], d.overnatting || [], (d.parkering && d.parkering.steder) || [], (d.kart && d.kart.ekstra) || []).forEach(function (s) { oppslag[s.navn] = s.sok || s.adresse || s.navn; });
+    alleSteder(d).forEach(function (s) { if (!oppslag[s.navn]) oppslag[s.navn] = s.sok || s.adresse || s.navn; });
     var finn = function (sted) { return oppslag[sted] || sted; };
     if (d.tur && d.tur.hjem) {
       document.querySelectorAll('[data-hjem]').forEach(function (a) { a.href = dir(d.tur.hjem); });
@@ -417,6 +427,82 @@
       megMarkør = L.circleMarker(e.latlng, { radius: 9, color: '#fff', weight: 3, fillColor: '#1a73e8', fillOpacity: 1 }).addTo(map).bindPopup('Du er her');
     });
     map.on('locationerror', function () { status('Fant ikke posisjonen din. Gi nettleseren lov til å bruke posisjon.'); });
+
+    // Dagsruter: trykk på en dag, så tegnes programpunktene i rekkefølge med nummer og piler.
+    var dagerEl = document.getElementById('kart-dager');
+    var ruteListe = document.getElementById('kart-rute');
+    var ruteLag = L.layerGroup().addTo(map);
+    var nøkkel = function (t) { return String(t || '').toLowerCase().trim(); };
+    var posFor = function (sted) {
+      var k = nøkkel(sted), funnet = null;
+      steder.forEach(function (x) {
+        if (funnet || !x.pos) return;
+        var s = x.s;
+        if ([s.navn, s.sok, String(s.adresse || '').split(' · ')[0]].some(function (v) { return v && nøkkel(v) === k; })) funnet = x.pos;
+      });
+      return funnet;
+    };
+    var vinkel = function (a, b) {
+      var dy = b[0] - a[0], dx = (b[1] - a[1]) * Math.cos(a[0] * Math.PI / 180);
+      return 90 - Math.atan2(dy, dx) * 180 / Math.PI;
+    };
+    var visRute = function (i) {
+      ruteLag.clearLayers();
+      steder.forEach(function (x) { if (x.markør) x.markør.setOpacity(i < 0 ? 1 : 0.35); });
+      dagerEl.querySelectorAll('button').forEach(function (b) { b.classList.toggle('på', +b.dataset.dag === i); });
+      if (i < 0) { ruteListe.innerHTML = ''; ruteListe.hidden = true; return; }
+      var dag = d.program[i], stopp = [];
+      (dag.punkter || []).forEach(function (p) {
+        if (!p.sted && !p.pos) return;
+        var pos = p.pos || posFor(p.sted);
+        if (!pos) return;
+        var forrige = stopp[stopp.length - 1];
+        if (forrige && forrige.pos[0] === pos[0] && forrige.pos[1] === pos[1]) { forrige.punkter.push(p); return; }
+        stopp.push({ pos: pos, punkter: [p] });
+      });
+      if (!stopp.length) return;
+      var linje = stopp.map(function (s) { return s.pos; });
+      L.polyline(linje, { color: '#fff', weight: 7, opacity: 0.9 }).addTo(ruteLag);
+      L.polyline(linje, { color: '#7a1f3d', weight: 4, opacity: 0.95, dashArray: '8 7' }).addTo(ruteLag);
+      for (var n = 1; n < linje.length; n++) {
+        var a = linje[n - 1], b = linje[n];
+        L.marker([(a[0] + b[0]) / 2, (a[1] + b[1]) / 2], {
+          interactive: false, keyboard: false,
+          icon: L.divIcon({ className: 'rute-pil', iconSize: [18, 18], iconAnchor: [9, 9],
+            html: '<svg viewBox="0 0 24 24" style="transform:rotate(' + vinkel(a, b).toFixed(1) + 'deg)"><path d="M12 3l7 16-7-4-7 4z"/></svg>' })
+        }).addTo(ruteLag);
+      }
+      stopp.forEach(function (s, n) {
+        var først = s.punkter[0];
+        var html = '<div class="pop">' + s.punkter.map(function (p) {
+          return '<span class="pop-nar">' + esc(p.tid) + '</span><b>' + esc(p.tittel) + '</b>';
+        }).join('') + (først.sted ? '<span class="pop-knapper"><a class="mapbtn primary" href="' + dir(finnRute(først.sted)) + '" target="_blank" rel="noopener">Veibeskrivelse</a></span>' : '') + '</div>';
+        L.marker(s.pos, {
+          zIndexOffset: 2000,
+          icon: L.divIcon({ className: 'rute-nr', iconSize: [28, 28], iconAnchor: [14, 14], popupAnchor: [0, -14], html: '<span>' + (n + 1) + '</span>' })
+        }).bindPopup(html, { maxWidth: 280 }).addTo(ruteLag);
+      });
+      ruteListe.innerHTML = stopp.map(function (s, n) {
+        return '<li><b>' + (n + 1) + '</b><span>' + s.punkter.map(function (p) { return '<time>' + esc(p.tid) + '</time> ' + esc(p.tittel); }).join('<br>') + '</span></li>';
+      }).join('');
+      ruteListe.hidden = false;
+      if (linje.length > 1) map.fitBounds(linje, { padding: [36, 36] }); else map.setView(linje[0], 15);
+    };
+    var finnRute = function (sted) {
+      var k = nøkkel(sted), q = sted;
+      steder.forEach(function (x) { var s = x.s; if (nøkkel(s.navn) === k) q = s.sok || s.adresse || s.navn; });
+      return q;
+    };
+    if (dagerEl && d.program && d.program.length) {
+      dagerEl.innerHTML = '<span>Dagens rute:</span>' + d.program.map(function (dag, i) {
+        return '<button type="button" data-dag="' + i + '">' + esc(String(dag.dag).split(' ')[0]) + '</button>';
+      }).join('') + '<button type="button" data-dag="-1">Skjul</button>';
+      dagerEl.addEventListener('click', function (e) {
+        var b = e.target.closest('button'); if (!b) return;
+        visRute(+b.dataset.dag);
+        document.getElementById('lkart').scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+      });
+    }
 
     var statusEl = document.getElementById('kart-status');
     var status = function (t) { statusEl.textContent = t || ''; };

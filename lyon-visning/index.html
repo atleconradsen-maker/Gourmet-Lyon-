@@ -20,7 +20,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,500;0,700;0,800;1,500&family=Work+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
-<link rel="stylesheet" href="../style.css?v=1797233875">
+<link rel="stylesheet" href="../style.css?v=1797239008">
 </head>
 <body>
 <nav class="nav" aria-label="Hovedmeny">
@@ -69,10 +69,12 @@
     <button type="button" data-utsnitt="alt">Hele turen</button>
     <button type="button" data-utsnitt="meg">Hvor er jeg?</button>
   </div>
+  <div class="kart-dager" id="kart-dager" role="group" aria-label="Dagens rute"></div>
   <div class="lkart-boks">
     <div class="lkart" id="lkart" aria-label="Interaktivt kart over Lyon og Beaujolais"></div>
     <div class="lkart-hint" id="lkart-hint" hidden>Trykk for å bruke kartet</div>
   </div>
+  <ol class="kart-rute" id="kart-rute" hidden></ol>
   <div class="kart-filter" id="kart-filter" role="group" aria-label="Vis på kartet"></div>
   <p class="kart-status" id="kart-status"></p>
 </div></section>
@@ -315,7 +317,7 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/js-yaml/4.1.0/js-yaml.min.js"></script>
 <script>window.GK_VISNING = true; window.GK_KILDE = "../innhold.yml";</script>
-<script src="../app.js?v=1797233875"></script>
+<script src="../app.js?v=1797239008"></script>
 <script>
 (function () {
   var btn = document.getElementById('menu-btn'), m = document.getElementById('meny');
