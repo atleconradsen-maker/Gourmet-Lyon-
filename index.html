@@ -20,7 +20,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,500;0,700;0,800;1,500&family=Work+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
-<link rel="stylesheet" href="style.css?v=1796200000">
+<link rel="stylesheet" href="style.css?v=1797232574">
 </head>
 <body>
 <nav class="nav" aria-label="Hovedmeny">
@@ -29,12 +29,12 @@
     <a class="vidar-pill" href="#vidar">Vidars corner</a>
     <button class="menu-btn" id="menu-btn" aria-expanded="false" aria-controls="meny"><span class="burger" aria-hidden="true"><i></i><i></i><i></i></span>Meny</button>
   </div>
-  <div class="hurtig" id="hurtig"><div class="wrap"><a href="#kart">Kart</a><a href="#program">Program</a><a href="#bo">Bo</a><a href="#transport">Transport</a><a href="#taxi">Taxi</a><a href="#mat">Restauranter</a><a href="#ma">Må spise</a><a href="#ipa">IPA</a><a href="#leksikon">Leksikon</a><a href="#barer">Barer</a><a href="#speakeasy">Skjulte barer</a><a href="#takbarer">Takbarer</a><a href="#livemusikk">Musikk</a><a href="#gems">Gems</a><a href="#hemmelig">Hemmelig</a><a href="#sport">Sport</a><a href="#moro">Moro</a><a href="#gutta">Gutta</a><a href="#vidar">Vidar</a><a href="#praktisk">Praktisk</a><a href="#sjekkliste">Sjekkliste</a></div></div>
+  <div class="hurtig" id="hurtig"><div class="wrap"><a href="#kart">Kart</a><a href="#program">Program</a><a href="#bo">Bo</a><a href="#transport">Transport</a><a href="#parkering">Parkering</a><a href="#taxi">Taxi</a><a href="#mat">Restauranter</a><a href="#ma">Må spise</a><a href="#ipa">IPA</a><a href="#leksikon">Leksikon</a><a href="#barer">Barer</a><a href="#speakeasy">Skjulte barer</a><a href="#takbarer">Takbarer</a><a href="#livemusikk">Musikk</a><a href="#gems">Gems</a><a href="#hemmelig">Hemmelig</a><a href="#sport">Sport</a><a href="#moro">Moro</a><a href="#gutta">Gutta</a><a href="#vidar">Vidar</a><a href="#praktisk">Praktisk</a><a href="#sjekkliste">Sjekkliste</a></div></div>
   <div class="meny" id="meny" hidden>
     <div class="wrap">
       <a class="meny-vidar" href="#vidar"><span>Spesialavdeling</span>Vidars corner</a>
       <div class="meny-grid">
-        <div><h4>Turen</h4><a href="#kart">Kart</a><a href="#program">Program</a><a href="#bo">Overnatting</a><a href="#transport">Transport</a><a href="#taxi">Ring taxi</a></div>
+        <div><h4>Turen</h4><a href="#kart">Kart</a><a href="#program">Program</a><a href="#bo">Overnatting</a><a href="#transport">Transport</a><a href="#parkering">Parkering</a><a href="#taxi">Ring taxi</a></div>
         <div><h4>Mat og drikke</h4><a href="#mat">Restauranter</a><a href="#ma">Må spise og drikke</a><a href="#lokal">Drikk som en lokal</a><a href="#ipa">IPA-guiden</a><a href="#leksikon">Leksikon</a><h4 class="meny-h4-2">Ut på byen</h4><a href="#barer">Barer og utesteder</a><a href="#speakeasy">Skjulte barer</a><a href="#takbarer">Takbarer</a><a href="#livemusikk">Live musikk</a></div>
         <div><h4>Utforsk</h4><a href="#gems">Hidden gems</a><a href="#hemmelig">Hemmelige Lyon</a><a href="#sport">Sport</a><a href="#moro">Forslag til moro</a><a href="#gutta">Noe for gutta</a><h4 class="meny-h4-2">Før vi drar</h4><a href="#praktisk">Praktisk info</a><a href="#sjekkliste">Sjekkliste</a></div>
       </div>
@@ -103,6 +103,16 @@
   <p class="lead" data-f="transport.ingress"></p>
   <div class="legs" id="strekninger"></div>
   <button type="button" class="sek-lukk">Lukk transport</button>
+  </div>
+  </details>
+</div></section>
+<section id="parkering" class="sek-sec"><div class="wrap">
+  <details class="sek">
+  <summary class="sec-head"><span class="sek-tittel"><span class="eyebrow">Parkering</span><h2>Parkere bilen i Lyon</h2></span><span class="sek-toggle"><span class="sek-antall"></span><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></summary>
+  <div class="sek-body">
+  <p class="lead" id="parkering-ingress"></p>
+  <div class="grid" id="parkering-liste"></div>
+  <button type="button" class="sek-lukk">Lukk parkering</button>
   </div>
   </details>
 </div></section>
@@ -313,7 +323,7 @@
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/js-yaml/4.1.0/js-yaml.min.js"></script>
-<script src="app.js?v=1796720000"></script>
+<script src="app.js?v=1797232574"></script>
 <script>
 (function () {
   var btn = document.getElementById('menu-btn'), m = document.getElementById('meny');

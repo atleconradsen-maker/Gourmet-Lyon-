@@ -68,9 +68,16 @@
         (s['når'] ? '<span class="day-ref">' + esc(s['når']) + '</span>' : '') +
         (s.tekst ? '<p>' + esc(s.tekst) + '</p>' : '') +
         (s.apent ? '<div class="order"><b>Åpent:</b> ' + esc(s.apent) + '</div>' : '') +
+        (s.pris ? '<div class="order"><b>Pris:</b> ' + esc(s.pris) + '</div>' : '') +
         (s.bestill ? '<div class="order"><b>Tips:</b> ' + esc(s.bestill) + '</div>' : '') +
         (s.adresse ? '<span class="addr">' + esc(s.adresse) + '</span>' : '') +
-        knapper(s.sok || s.navn, s.nettside) + '</article>';
+        knapper(s.sok || s.navn, s.nettside) + lenkeKnapper(s.lenker) + '</article>';
+    };
+    var lenkeKnapper = function (liste) {
+      var ok = (liste || []).filter(function (l) { return l && trygg(l.url); });
+      return ok.length ? '<div class="mapbtns">' + ok.map(function (l) {
+        return '<a class="mapbtn" href="' + esc(l.url) + '" target="_blank" rel="noopener">' + webIkon + esc(l.tekst || 'Lenke') + '</a>';
+      }).join('') + '</div>' : '';
     };
     $('steder').innerHTML = (d.steder || []).map(kort).join('');
     $('barer-liste').innerHTML = (d.barer || []).map(kort).join('');
@@ -127,6 +134,10 @@
         return '<h3 class="ma-tittel">' + esc(g.tittel) + '</h3><div class="grid">' + (g.steder || []).map(kort).join('') + '</div>';
       }).join('');
     } else { $('hemmelig').hidden = true; }
+    if (d.parkering) {
+      $('parkering-ingress').textContent = d.parkering.ingress || '';
+      $('parkering-liste').innerHTML = (d.parkering.steder || []).map(kort).join('');
+    } else { $('parkering').hidden = true; }
     if (d.takbarer) {
       $('takbarer-ingress').textContent = d.takbarer.ingress || '';
       $('takbarer-liste').innerHTML = (d.takbarer.steder || []).map(kort).join('');
@@ -251,6 +262,7 @@
   var KATEGORIER = [
     { k: 'bo', navn: 'Overnatting', farge: '#2d5b4f', på: true },
     { k: 'reise', navn: 'Flyplass', farge: '#3b4a6b', på: true },
+    { k: 'parkering', navn: 'Parkering', farge: '#1d5fa8', på: true },
     { k: 'mat', navn: 'Restauranter', farge: '#7a1f3d', på: true },
     { k: 'ipa', navn: 'IPA', farge: '#a66a12', på: true },
     { k: 'bar', navn: 'Barer', farge: '#b5452f', på: true },
@@ -287,6 +299,7 @@
     var grupper = function (o) { return [].concat.apply([], ((o && o.grupper) || []).map(function (g) { return g.steder || []; })); };
     legg(d.overnatting, 'bo');
     legg(d.kart && d.kart.ekstra, 'reise');
+    legg(d.parkering && d.parkering.steder, 'parkering');
     legg(d.steder, 'mat');
     legg(d.ipa && d.ipa.steder, 'ipa');
     legg(d.barer, 'bar');
@@ -323,9 +336,11 @@
       var k = katInfo[x.kat[0]];
       var hjem = x.kat[0] === 'bo';
       var fly = x.kat[0] === 'reise';
+      var park = x.kat[0] === 'parkering';
       var inn = hjem ? '<svg viewBox="0 0 24 24"><path d="M4 11l8-6 8 6v8h-5v-5H9v5H4z"/></svg>' :
-        fly ? '<svg viewBox="0 0 24 24"><path d="M21 15v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V8l-8 5v2l8-2.5V18l-2 1.5V21l3.5-1 3.5 1v-1.5L13 18v-5.5z"/></svg>' : '';
-      var str = hjem || fly ? 34 : 22;
+        fly ? '<svg viewBox="0 0 24 24"><path d="M21 15v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V8l-8 5v2l8-2.5V18l-2 1.5V21l3.5-1 3.5 1v-1.5L13 18v-5.5z"/></svg>' :
+        park ? '<b class="nal-p">P</b>' : '';
+      var str = hjem || fly ? 34 : park ? 28 : 22;
       return L.divIcon({
         className: 'nal' + (hjem || fly ? ' stor' : ''),
         html: '<span style="--c:' + k.farge + '">' + inn + '</span>',
@@ -337,6 +352,7 @@
       return '<div class="pop"><span class="pop-kat">' + x.kat.map(function (k) { return esc(katInfo[k].navn); }).join(' · ') + '</span>' +
         '<b>' + esc(s.navn) + '</b>' + (s.type ? '<span class="pop-type">' + esc(s.type) + '</span>' : '') +
         (s['når'] ? '<span class="pop-nar">' + esc(s['når']) + '</span>' : '') +
+        (s.pris ? '<span class="pop-nar">' + esc(s.pris) + '</span>' : '') +
         (s.adresse || x.kat[0] === 'bo' ? '<span class="pop-adr">' + esc(String(s.adresse || s.sok).split(' · ')[0]) + '</span>' : '') +
         '<span class="pop-knapper"><a class="mapbtn primary" href="' + dir(q) + '" target="_blank" rel="noopener">Veibeskrivelse</a>' +
         (trygg(s.nettside) ? '<a class="mapbtn" href="' + esc(s.nettside) + '" target="_blank" rel="noopener">Nettside</a>' : '') + '</span></div>';
