@@ -62,8 +62,8 @@ program:
       - { tid: "15:00", tittel: Innsjekk i Rue de la Loge, sted: "Leilighet i Rue de la Loge", tekst: "Hent bagasjen i bilen i Parking Saint-Jean på veien, 5 min å gå. 4 rue de la Loge, Vieux Lyon. Vert er Valérie Stéphane." }
       - { tid: "15:45", tittel: Musée des Confluences, sted: "Musée des Confluences", tekst: "Vitenskap og antropologi i en bygning som er verdt turen alene. Uber ca. 15 min." }
       - { tid: "17:45", tittel: Bateau Bellona, sted: "Bateau Bellona", chip: sjekk, tekst: "Péniche-bar ved museet med terrasse over Rhône. Åpningstidene varierer etter sesong, så sjekk før dere går." }
-      - { tid: "19:30", tittel: Ninkasi Guillotière, sted: "Ninkasi Guillotière", chip: ipa, tekst: "Lyons eget bryggeri, ved Rhône med stor terrasse og utsikt til Fourvière. Burgere og husets øl. Ca. 15 min med Uber fra Confluence. (Ninkasi Gerland er stengt for oppussing til 2028.)" }
-      - { tid: "22:00", tittel: "Videre: La Baignoire", sted: "La Baignoire 11 rue des Trois Rois Lyon", tekst: "Speakeasy i 30-tallsstil, 5 min å gå fra Ninkasi. Åpen til 02:30 på fredager. Alternativ: Soda Bar på Presqu'île (gjennom sykkelbutikken, til 03:00) på vei hjem." }
+      - { tid: "19:30", tittel: "Middag: Odessa Comptoir", sted: "Odessa Comptoir", chip: book, tekst: "Naturvinbar på skråningen opp mot Croix-Rousse, ca. 15 min med Uber fra Confluence. Et dusin naturviner på glass (5–7 €), og vi bestiller mange småretter og deler. Kjøkkenet stenger 22:00. Ring 09 80 34 32 51 for bord." }
+      - { tid: "22:00", tittel: "Videre: Soda Bar", sted: "Soda Bar 7 rue de la Martinière Lyon", tekst: "Skjult cocktailbar gjennom sykkelbutikken på Presqu'île, ca. 5 min å gå fra Odessa og åpen til 03:00. Alternativ: speakeasyen La Baignoire i 7. arrondissement, ca. 15 min med Uber, åpen til 02:30 på fredager." }
       - { tid: "23:30", tittel: "Siste runde i gamlebyen", sted: "Johnny Walsh's Lyon", tekst: "Johnny Walsh's i rue Saint-Georges har live musikk og er åpen til 03:00. Er beina slitne, er Fleming's vegg i vegg med leiligheten og åpen til 01:00." }
 
   - dag: Lørdag 25. september
@@ -154,10 +154,32 @@ steder:
     sok: Bateau Bellona Lyon
     nettside: https://www.bateaubellona.fr/
 
+  - navn: Odessa Comptoir
+    pos: [45.7697, 4.83323]
+    type: Naturvinbar · Pentes de la Croix-Rousse
+    når: Fredag middag 19:30
+    tekst: "Uformell og livlig vinbar og vinhandel med naturvin fra små produsenter. Rundt et dusin viner på glass, flasker fra ca. 16 til 49 €. Småretter som tartare, ostefat og eplekake."
+    apent: "Tirsdag–lørdag 12:00–14:00 og 18:00–00:00, kjøkkenet til 22:00. Stengt søndag og mandag."
+    bestill: "ring 09 80 34 32 51 for bord til fem, og bestill mange småretter å dele."
+    adresse: 14 rue René Leynaud, 69001 Lyon
+    sok: Odessa Comptoir Lyon
+    chip: book
+
+  - navn: La Planche à Partager
+    pos: [45.75431, 4.82943]
+    type: Vinbar og delemat · Ainay
+    når: Lørdag middag
+    tekst: "Vinbar der hele konseptet er å dele: ost- og spekefat, tapas og varme småretter i fransk-spansk stil, vin fra mindre produsenter og håndverksøl. Uformelt og koselig. Ca. 20–30 € per person for mat."
+    apent: "Mandag–fredag 18:00–23:00, lørdag 12:00–14:00 og 18:00–23:00. Stengt søndag."
+    bestill: "seks–åtte forskjellige retter til bordet og del alt. Book på 06 01 37 31 67."
+    adresse: 5 rue d'Auvergne, 69002 Lyon
+    sok: La Planche à Partager Lyon
+    chip: book
+
   - navn: Ninkasi Guillotière
     pos: [45.75628, 4.8411]
     type: Bryggeri · Guillotière
-    når: Fredag kveld
+    når: Alternativ fredag kveld
     tekst: "Lyons egen brewpub, ved Rhône med over 200 plasser på terrassen og utsikt til Fourvière. Burgere og husets øl. Åpent alle dager 08:00–01:00, mat 11:00–23:00. Ca. 25 min å gå hjem over Presqu'île, eller en kort Uber."
     bestill: en smaksplanke med husets IPA-er.
     adresse: 2 place Antonin Jutard, 69003 Lyon
@@ -399,6 +421,7 @@ sjekkliste:
   - Book leiebil på Lyon-Saint Exupéry fra torsdag 10:30 til søndag ca. 12:30, med plass til fem og bagasje
   - Book lunsj i Beaujeu torsdag
   - Book torsdagsmiddag på Le Mont Brouilly, eller avtal grill med Yvan
+  - Book Odessa Comptoir, fredag 19:30, fem personer
   - Book Daniel et Denise Saint-Jean, fredag 13:00, fem personer (lunsj 12:00–14:00, så ikke senere)
   - Book mâchon på Bouchon Palais Grillet, lørdag 09:00, fem personer
   - Book Astral, lørdag 13:00, fem personer, og be om den private vinkjelleren
@@ -579,7 +602,7 @@ ipa:
     - navn: Ninkasi Guillotière
       pos: [45.75628, 4.8411]
       type: Bryggeri · Guillotière
-      tekst: "Lyons eget bryggeri. Husets IPA-er og sesongøl. Allerede i programmet fredag kveld. (Gerland er stengt for oppussing til 2028.)"
+      tekst: "Lyons eget bryggeri. Husets IPA-er og sesongøl. Alternativ til fredagsmiddagen. (Gerland er stengt for oppussing til 2028.)"
       apent: "Alle dager 08:00–01:00, mat 11:00–23:00"
       adresse: 2 place Antonin Jutard, 69003 Lyon
       sok: Ninkasi Guillotière Lyon
