@@ -54,12 +54,12 @@ program:
     punkter:
       - { tid: "08:15", tittel: Frokost og utsjekk, tekst: "Pakk bilen. Vi kjører fra vingården 09:10." }
       - { tid: "09:20", tittel: "Vinsmaking: Château des Ravatys", sted: "Château des Ravatys", tekst: "Brouilly-domene ca. 10 min fra vingården, åpent hverdager fra 09:00. Gratis omvisning i kjelleren med smaking. Sjåføren spytter." }
-      - { tid: "10:10", tittel: Kjør mot Lyon langs Saône, sted: "Musée de l'Automobile Henri Malartre", tekst: "Ca. 40 min via A6 til Rochetaillée-sur-Saône, like nord for Lyon." }
-      - { tid: "10:45", tittel: Bilmuseet Henri Malartre, sted: "Musée de l'Automobile Henri Malartre", tekst: "Rundt hundre biler, motorsykler og trikker i et slott ved Saône, blant annet Hitlers paradebil fra Mercedes. Åpner 10:30, 6 €. En time holder." }
-      - { tid: "11:45", tittel: Parker i Parking Saint-Jean, sted: "Parking Saint-Jean (LPA)", tekst: "26 quai Romain Rolland, åpent døgnet rundt. Bilen står her til søndag, ca. 40–60 € for helgen. Er det fullt, er Parking Saint-Georges reserven. Ikke kjør inn i de smale gatene rundt leiligheten. Ca. 15 min fra museet, og ca. 5 min å gå med bagasjen derfra." }
-      - { tid: "12:00", tittel: "Bagasjen av, og en øl før lunsj", sted: "Le Café de la Cathédrale 6 rue Saint-Etienne Lyon", tekst: "Spør Valérie om vi kan sette fra oss bagasjen før innsjekk 15:00. Hvis ikke: Bounce eller Nannybag har oppbevaring i gamlebyen, ca. 5–8 € per bag. Så en øl på Le Café de la Cathédrale, 4 min fra leiligheten." }
-      - { tid: "12:30", tittel: "Lang lunsj: Daniel et Denise Saint-Jean", sted: "Daniel et Denise Saint-Jean", chip: book, tekst: "Ekte bouchon i gamlebyen, ca. 10 min å gå fra leiligheten. Bestill pâté en croûte og quenelle." }
-      - { tid: "15:00", tittel: Innsjekk i Rue de la Loge, sted: "Leilighet i Rue de la Loge", tekst: "4 rue de la Loge, Vieux Lyon. Vert er Valérie Stéphane." }
+      - { tid: "10:00", tittel: Kjør mot Lyon langs Saône, sted: "Musée de l'Automobile Henri Malartre", tekst: "Ca. 40 min via A6 til Rochetaillée-sur-Saône, like nord for Lyon." }
+      - { tid: "10:40", tittel: Bilmuseet Henri Malartre, sted: "Musée de l'Automobile Henri Malartre", tekst: "Rundt hundre biler, motorsykler og trikker i et slott ved Saône, blant annet Hitlers paradebil fra Mercedes. Åpner 10:30, 6 €. Vi kjører videre 11:25." }
+      - { tid: "11:40", tittel: Parker i Parking Saint-Jean, sted: "Parking Saint-Jean (LPA)", tekst: "26 quai Romain Rolland, åpent døgnet rundt. Bilen står her til søndag, ca. 40–60 € for helgen. Er det fullt, er Parking Saint-Georges reserven. Ikke kjør inn i de smale gatene rundt leiligheten. Ca. 15 min fra museet. Bagasjen blir liggende i bilen til innsjekk 15:00." }
+      - { tid: "11:50", tittel: "Østers og hvitvin: Marché Saint-Antoine", sted: "Marché Saint-Antoine Lyon", tekst: "Matmarkedet langs Saône, 5 min å gå fra p-huset over gangbrua ved Palais de Justice. Fredag 06:00–13:30 med over hundre boder. Et dusin østers og et glass hvitvin stående ved disken." }
+      - { tid: "12:45", tittel: "Lang lunsj: Daniel et Denise Saint-Jean", sted: "Daniel et Denise Saint-Jean", chip: book, tekst: "Ekte bouchon i gamlebyen, ca. 8 min å gå tilbake over gangbrua fra markedet. Bestill pâté en croûte og quenelle." }
+      - { tid: "15:00", tittel: Innsjekk i Rue de la Loge, sted: "Leilighet i Rue de la Loge", tekst: "Hent bagasjen i bilen i Parking Saint-Jean på veien, 5 min å gå. 4 rue de la Loge, Vieux Lyon. Vert er Valérie Stéphane." }
       - { tid: "15:45", tittel: Musée des Confluences, sted: "Musée des Confluences", tekst: "Vitenskap og antropologi i en bygning som er verdt turen alene. Uber ca. 15 min." }
       - { tid: "17:45", tittel: Bateau Bellona, sted: "Bateau Bellona", chip: sjekk, tekst: "Péniche-bar ved museet med terrasse over Rhône. Åpningstidene varierer etter sesong, så sjekk før dere går." }
       - { tid: "19:30", tittel: Ninkasi Guillotière, sted: "Ninkasi Guillotière", chip: ipa, tekst: "Lyons eget bryggeri, ved Rhône med stor terrasse og utsikt til Fourvière. Burgere og husets øl. Ca. 15 min med Uber fra Confluence. (Ninkasi Gerland er stengt for oppussing til 2028.)" }
@@ -314,7 +314,7 @@ transport:
     - { fra: Leiebil, hvordan: "FLIZZR på flyplassen, VW Golf Estate eller lignende. Manuell girkasse, 5 seter, plass til 4 kofferter. Hentes tor 10:30 og leveres søn ca. 12:30. Gratis shuttlebuss fra terminalen, innsjekking på nett. Full tank ut og full tank inn.", tid: "1 434 kr for ett døgn. Ny pris for tor–søn må sjekkes" }
     - { fra: Flyplass → Quincié, hvordan: Leiebil via A46 og A6, tid: ca. 1 t }
     - { fra: Quincié → Beaujeu, hvordan: Leiebil gjennom vinmarkene, tid: ca. 10 min }
-    - { fra: Quincié → Vieux Lyon, hvordan: "Fredag: kjør 09:10, vinsmaking på Château des Ravatys og bilmuseet Henri Malartre underveis, parkering i Parking Saint-Jean ca. 11:45. Se Parkering.", tid: ca. 1 t kjøring }
+    - { fra: Quincié → Vieux Lyon, hvordan: "Fredag: kjør 09:10, vinsmaking på Château des Ravatys og bilmuseet Henri Malartre underveis, parkering i Parking Saint-Jean ca. 11:40. Se Parkering.", tid: ca. 1 t kjøring }
     - { fra: Parkering, hvordan: "Parking Saint-Jean fra fredag formiddag til søndag 11:15. Ca. 40–60 € ved innkjøring, ofte billigere forhåndsbestilt.", tid: ca. 5 min å gå }
     - { fra: Vieux Lyon → flyplass, hvordan: "Søndag 11:30 med leiebilen. Fyll tanken på TotalEnergies, 600 rue de France, og lever bilen ca. 12:30.", tid: 35–45 min }
     - { fra: Vieux Lyon → Fourvière, hvordan: Kabelbanen (funiculaire) fra stasjonen Vieux Lyon, tid: ca. 5 min }
@@ -388,8 +388,7 @@ sjekkliste:
   - Book leiebil på Lyon-Saint Exupéry fra torsdag 10:30 til søndag ca. 12:30, med plass til fem og bagasje
   - Book lunsj i Beaujeu torsdag
   - Book torsdagsmiddag på Le Mont Brouilly, eller avtal grill med Yvan
-  - Spør Valérie Stéphane om vi kan sette fra oss bagasjen før 15:00 fredag
-  - Book Daniel et Denise Saint-Jean, fredag 12:30, fem personer
+  - Book Daniel et Denise Saint-Jean, fredag 12:45, fem personer
   - Book mâchon på Bouchon Palais Grillet, lørdag 09:00, fem personer
   - Book Café Comptoir Abel, lørdag 12:30, fem personer
   - Book Têtedoie, lørdag 20:00, fem personer
