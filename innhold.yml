@@ -71,8 +71,8 @@ program:
     merke: Til fots + Uber
     punkter:
       - { tid: "09:00", tittel: "Mâchon: Bouchon Palais Grillet", sted: "Bouchon Palais Grillet", chip: book, tekst: "Silkevevernes gamle frokost: saucisson, pølser, terrine, ost og en pot Beaujolais klokka ni om morgenen. Serveres lørdag og søndag 09:00–11:00, og må bookes på forhånd på 04 72 04 04 00. Ca. 12 min å gå fra leiligheten over Saône. Fullt? Da har La Meunière og Daniel et Denise Saint-Jean også mâchon med vin på lørdager." }
-      - { tid: "11:00", tittel: Les Halles Paul Bocuse, sted: "Les Halles Paul Bocuse", tekst: "Matmarkedet, ca. 10 min med Uber. Etter mâchon holder det med en titt og et glass hvitvin, eller et par østers for de som orker. Vi tar Uber til lunsj 12:10, ca. 15 min." }
-      - { tid: "12:30", tittel: "Lang lunsj: Café Comptoir Abel", sted: "Café Comptoir Abel", chip: book, tekst: "Bouchon fra 1928 nær Ainay. Kjent for quenelle de brochet og kylling med morkler. Lunsj til 14:30 på lørdager." }
+      - { tid: "11:00", tittel: Les Halles Paul Bocuse, sted: "Les Halles Paul Bocuse", tekst: "Matmarkedet, ca. 10 min med Uber. Etter mâchon holder det med en titt og et glass hvitvin, eller et par østers for de som orker. Astral ved Operaen er ca. 10 min unna med Uber, eller 20 min å gå. Dra ca. 12:40." }
+      - { tid: "13:00", tittel: "Lang lunsj: Astral", sted: "Astral", chip: book, tekst: "Gourmetrestaurant ved Operaen, kjent for sausene. Book den private steinkjelleren for oss fem. Lunsjmenyen À l'Aube koster 39 € for fire retter, og vinpakke 60 €. Hold igjen litt, for middagen er på Têtedoie." }
       - { tid: "15:00", tittel: Fritid, tekst: "Lunsjen trekker gjerne ut. Etterpå blir det en lur i leiligheten, shopping eller en kaffe på en terrasse." }
       - { tid: "16:15", tittel: "Oppvarming: Dr Yeast", sted: "Dr Yeast 6 rue de Cuire Lyon", chip: ipa, tekst: "Ølbar på Croix-Rousse med god IPA-liste, åpen fra 11:00 på lørdager og 5 min å gå fra Carousel. Uber fra gamlebyen tar ca. 15 min." }
       - { tid: "17:30", tittel: "Carousel Beer, Croix-Rousse", sted: "Carousel Beer", chip: ipa, tekst: Taproom med ca. 12 roterende fat og stort utvalg på boks. Terrasse på torget. Metro C eller Uber. }
@@ -211,10 +211,21 @@ steder:
     sok: La Meunière 11 rue Neuve Lyon
     nettside: https://www.lameuniere.fr/
 
+  - navn: Astral
+    pos: [45.7712, 4.83722]
+    type: Gourmet · Opéra
+    når: Lørdag lunsj 13:00
+    tekst: "Liten gourmetrestaurant med ca. 26 plasser, åpnet i desember 2024 av folkene bak ART Restaurant. Kjent for sausene. En hvelvet steinkjeller kan bookes privat for grupper fra fire personer."
+    apent: "Fredag–søndag lunsj 12:00–14:00 og middag 19:00–21:30. Onsdag–torsdag bare middag. Stengt mandag og tirsdag."
+    bestill: "lunsjmenyen À l'Aube (39 €, fire retter) eller Beef Wellington i kjelleren (52–80 € per person). Vinpakke 60 €."
+    adresse: 14 rue Royale, 69001 Lyon
+    sok: Astral 14 rue Royale Lyon
+    chip: book
+
   - navn: Café Comptoir Abel
     pos: [45.75407, 4.82583]
     type: Bouchon · Ainay
-    når: Lørdag lunsj
+    når: Alternativ til lunsj
     tekst: "En lyonsk institusjon siden 1928, med trepanel og rutete duker. Store porsjoner. Book på nettsiden eller ring 04 78 37 46 18."
     bestill: "quenelle de brochet gratinert, poulet aux morilles eller ris de veau med morkler."
     apent: "Lunsj man–fre 12:00–14:00, lør–søn 12:00–14:30. Middag 19:00–22:00, fre–lør til 22:30."
@@ -390,7 +401,7 @@ sjekkliste:
   - Book torsdagsmiddag på Le Mont Brouilly, eller avtal grill med Yvan
   - Book Daniel et Denise Saint-Jean, fredag 13:00, fem personer (lunsj 12:00–14:00, så ikke senere)
   - Book mâchon på Bouchon Palais Grillet, lørdag 09:00, fem personer
-  - Book Café Comptoir Abel, lørdag 12:30, fem personer
+  - Book Astral, lørdag 13:00, fem personer, og be om den private vinkjelleren
   - Book Têtedoie, lørdag 20:00, fem personer
   - Kjøp billetter til Musée des Confluences på nett
   - Last ned Uber og TCL-appen
