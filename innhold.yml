@@ -62,8 +62,8 @@ program:
       - { tid: "15:00", tittel: Innsjekk i Rue de la Loge, sted: "Leilighet i Rue de la Loge", tekst: "Hent bagasjen i bilen i Parking Saint-Jean på veien, 5 min å gå. 4 rue de la Loge, Vieux Lyon. Vert er Valérie Stéphane." }
       - { tid: "15:45", tittel: Musée des Confluences, sted: "Musée des Confluences", tekst: "Vitenskap og antropologi i en bygning som er verdt turen alene. Uber ca. 15 min." }
       - { tid: "17:45", tittel: Bateau Bellona, sted: "Bateau Bellona", chip: sjekk, tekst: "Péniche-bar ved museet med terrasse over Rhône. Åpningstidene varierer etter sesong, så sjekk før dere går." }
-      - { tid: "19:30", tittel: Ninkasi Guillotière, sted: "Ninkasi Guillotière", chip: ipa, tekst: "Lyons eget bryggeri, ved Rhône med stor terrasse og utsikt til Fourvière. Burgere og husets øl. Ca. 15 min med Uber fra Confluence. (Ninkasi Gerland er stengt for oppussing til 2028.)" }
-      - { tid: "22:00", tittel: "Videre: La Baignoire", sted: "La Baignoire 11 rue des Trois Rois Lyon", tekst: "Speakeasy i 30-tallsstil, 5 min å gå fra Ninkasi. Åpen til 02:30 på fredager. Alternativ: Soda Bar på Presqu'île (gjennom sykkelbutikken, til 03:00) på vei hjem." }
+      - { tid: "19:30", tittel: "Middag: Odessa Comptoir", sted: "Odessa Comptoir", chip: book, tekst: "Naturvinbar på skråningen opp mot Croix-Rousse, ca. 15 min med Uber fra Confluence. Et dusin naturviner på glass (5–7 €), og vi bestiller mange småretter og deler. Kjøkkenet stenger 22:00. Ring 09 80 34 32 51 for bord." }
+      - { tid: "22:00", tittel: "Videre: Soda Bar", sted: "Soda Bar 7 rue de la Martinière Lyon", tekst: "Skjult cocktailbar gjennom sykkelbutikken på Presqu'île, ca. 5 min å gå fra Odessa og åpen til 03:00. Alternativ: speakeasyen La Baignoire i 7. arrondissement, ca. 15 min med Uber, åpen til 02:30 på fredager." }
       - { tid: "23:30", tittel: "Siste runde i gamlebyen", sted: "Johnny Walsh's Lyon", tekst: "Johnny Walsh's i rue Saint-Georges har live musikk og er åpen til 03:00. Er beina slitne, er Fleming's vegg i vegg med leiligheten og åpen til 01:00." }
 
   - dag: Lørdag 25. september
@@ -71,14 +71,13 @@ program:
     merke: Til fots + Uber
     punkter:
       - { tid: "09:00", tittel: "Mâchon: Bouchon Palais Grillet", sted: "Bouchon Palais Grillet", chip: book, tekst: "Silkevevernes gamle frokost: saucisson, pølser, terrine, ost og en pot Beaujolais klokka ni om morgenen. Serveres lørdag og søndag 09:00–11:00, og må bookes på forhånd på 04 72 04 04 00. Ca. 12 min å gå fra leiligheten over Saône. Fullt? Da har La Meunière og Daniel et Denise Saint-Jean også mâchon med vin på lørdager." }
-      - { tid: "11:00", tittel: Les Halles Paul Bocuse, sted: "Les Halles Paul Bocuse", tekst: "Matmarkedet, ca. 10 min med Uber. Etter mâchon holder det med en titt og et glass hvitvin, eller et par østers for de som orker. Vi tar Uber til lunsj 12:10, ca. 15 min." }
-      - { tid: "12:30", tittel: "Lang lunsj: Café Comptoir Abel", sted: "Café Comptoir Abel", chip: book, tekst: "Bouchon fra 1928 nær Ainay. Kjent for quenelle de brochet og kylling med morkler. Lunsj til 14:30 på lørdager." }
+      - { tid: "11:00", tittel: Les Halles Paul Bocuse, sted: "Les Halles Paul Bocuse", tekst: "Matmarkedet, ca. 10 min med Uber. Etter mâchon holder det med en titt og et glass hvitvin, eller et par østers for de som orker. Astral ved Operaen er ca. 10 min unna med Uber, eller 20 min å gå. Dra ca. 12:40." }
+      - { tid: "13:00", tittel: "Lang lunsj: Astral", sted: "Astral", chip: book, tekst: "Gourmetrestaurant ved Operaen, kjent for sausene. Book den private steinkjelleren for oss fem. Lunsjmenyen À l'Aube koster 39 € for fire retter, og vinpakke 60 €. Om kvelden blir det uformell delemat, så her kan vi slå på stortromma." }
       - { tid: "15:00", tittel: Fritid, tekst: "Lunsjen trekker gjerne ut. Etterpå blir det en lur i leiligheten, shopping eller en kaffe på en terrasse." }
       - { tid: "16:15", tittel: "Oppvarming: Dr Yeast", sted: "Dr Yeast 6 rue de Cuire Lyon", chip: ipa, tekst: "Ølbar på Croix-Rousse med god IPA-liste, åpen fra 11:00 på lørdager og 5 min å gå fra Carousel. Uber fra gamlebyen tar ca. 15 min." }
       - { tid: "17:30", tittel: "Carousel Beer, Croix-Rousse", sted: "Carousel Beer", chip: ipa, tekst: Taproom med ca. 12 roterende fat og stort utvalg på boks. Terrasse på torget. Metro C eller Uber. }
-      - { tid: "19:15", tittel: "Aperitiff: Le Phosphore", sted: "Le Phosphore Tetedoie Lyon", tekst: "Têtedoies vinbar med terrasse i samme hus. Et glass med utsikt over byen før vi går inn til middag." }
-      - { tid: "20:00", tittel: "Middag: Têtedoie", sted: "Têtedoie", chip: book, tekst: "Kveldens store middag, på Fourvière-høyden med vinduer over byen. Uber fra Croix-Rousse ca. 15 min." }
-      - { tid: "23:00", tittel: "Ned fra Fourvière: Bon-Secours Bar", sted: "Ambassade Bonnat Crozet 12 rue du Boeuf Lyon", tekst: "Gå ned trappene gjennom Jardin du Rosaire til gamlebyen, ca. 15 min, eller ta en Uber. Bon-Secours er en hvelvet kjellerbar 3 min fra leiligheten, åpen til midnatt. Er den full, ligger Fleming's på hjørnet." }
+      - { tid: "19:30", tittel: "Middag: La Planche à Partager", sted: "La Planche à Partager", chip: book, tekst: "Uformell vinbar i Ainay der alt deles: ost- og spekefat, tapas og varme småretter. Bestill seks–åtte retter til bordet. Uber fra Croix-Rousse ca. 15 min." }
+      - { tid: "22:30", tittel: "Tilbake til gamlebyen: Bon-Secours Bar", sted: "Ambassade Bonnat Crozet 12 rue du Boeuf Lyon", tekst: "Ca. 15 min å gå over Saône fra Ainay, eller en kort Uber. Bon-Secours er en hvelvet kjellerbar 3 min fra leiligheten, åpen til midnatt. Er den full, ligger Fleming's på hjørnet." }
       - { tid: "00:00", tittel: "Natta: velg nivå", sted: "Johnny Walsh's Lyon", tekst: "Rolig: allsang på Johnny Walsh's til 03:00. Fancy: L'Antiquaire på Croix-Rousse til 03:00. Full fest: Le Sucre, klubben på taket i Confluence, til 05:00. Eller Vidars corner." }
 
   - dag: Søndag 26. september
@@ -154,10 +153,32 @@ steder:
     sok: Bateau Bellona Lyon
     nettside: https://www.bateaubellona.fr/
 
+  - navn: Odessa Comptoir
+    pos: [45.7697, 4.83323]
+    type: Naturvinbar · Pentes de la Croix-Rousse
+    når: Fredag middag 19:30
+    tekst: "Uformell og livlig vinbar og vinhandel med naturvin fra små produsenter. Rundt et dusin viner på glass, flasker fra ca. 16 til 49 €. Småretter som tartare, ostefat og eplekake."
+    apent: "Tirsdag–lørdag 12:00–14:00 og 18:00–00:00, kjøkkenet til 22:00. Stengt søndag og mandag."
+    bestill: "ring 09 80 34 32 51 for bord til fem, og bestill mange småretter å dele."
+    adresse: 14 rue René Leynaud, 69001 Lyon
+    sok: Odessa Comptoir Lyon
+    chip: book
+
+  - navn: La Planche à Partager
+    pos: [45.75431, 4.82943]
+    type: Vinbar og delemat · Ainay
+    når: Lørdag middag
+    tekst: "Vinbar der hele konseptet er å dele: ost- og spekefat, tapas og varme småretter i fransk-spansk stil, vin fra mindre produsenter og håndverksøl. Uformelt og koselig. Ca. 20–30 € per person for mat."
+    apent: "Mandag–fredag 18:00–23:00, lørdag 12:00–14:00 og 18:00–23:00. Stengt søndag."
+    bestill: "seks–åtte forskjellige retter til bordet og del alt. Book på 06 01 37 31 67."
+    adresse: 5 rue d'Auvergne, 69002 Lyon
+    sok: La Planche à Partager Lyon
+    chip: book
+
   - navn: Ninkasi Guillotière
     pos: [45.75628, 4.8411]
     type: Bryggeri · Guillotière
-    når: Fredag kveld
+    når: Alternativ fredag kveld
     tekst: "Lyons egen brewpub, ved Rhône med over 200 plasser på terrassen og utsikt til Fourvière. Burgere og husets øl. Åpent alle dager 08:00–01:00, mat 11:00–23:00. Ca. 25 min å gå hjem over Presqu'île, eller en kort Uber."
     bestill: en smaksplanke med husets IPA-er.
     adresse: 2 place Antonin Jutard, 69003 Lyon
@@ -211,10 +232,21 @@ steder:
     sok: La Meunière 11 rue Neuve Lyon
     nettside: https://www.lameuniere.fr/
 
+  - navn: Astral
+    pos: [45.7712, 4.83722]
+    type: Gourmet · Opéra
+    når: Lørdag lunsj 13:00
+    tekst: "Liten gourmetrestaurant med ca. 26 plasser, åpnet i desember 2024 av folkene bak ART Restaurant. Kjent for sausene. En hvelvet steinkjeller kan bookes privat for grupper fra fire personer."
+    apent: "Fredag–søndag lunsj 12:00–14:00 og middag 19:00–21:30. Onsdag–torsdag bare middag. Stengt mandag og tirsdag."
+    bestill: "lunsjmenyen À l'Aube (39 €, fire retter) eller Beef Wellington i kjelleren (52–80 € per person). Vinpakke 60 €."
+    adresse: 14 rue Royale, 69001 Lyon
+    sok: Astral 14 rue Royale Lyon
+    chip: book
+
   - navn: Café Comptoir Abel
     pos: [45.75407, 4.82583]
     type: Bouchon · Ainay
-    når: Lørdag lunsj
+    når: Alternativ til lunsj
     tekst: "En lyonsk institusjon siden 1928, med trepanel og rutete duker. Store porsjoner. Book på nettsiden eller ring 04 78 37 46 18."
     bestill: "quenelle de brochet gratinert, poulet aux morilles eller ris de veau med morkler."
     apent: "Lunsj man–fre 12:00–14:00, lør–søn 12:00–14:30. Middag 19:00–22:00, fre–lør til 22:30."
@@ -244,8 +276,8 @@ steder:
   - navn: Têtedoie
     pos: [45.75908, 4.82334]
     type: Gastronomi · Fourvière
-    når: Lørdag middag
-    tekst: Christian Têtedoies restaurant på høyden, med glassvegger mot byen. Turens store middag.
+    når: Alternativ middag
+    tekst: Christian Têtedoies restaurant på høyden, med glassvegger mot byen.
     bestill: smaksmenyen med vinpakke, og ta en dram på terrassen etterpå.
     adresse: 4 rue du Professeur Pierre Marion, 69005 Lyon
     sok: Têtedoie Lyon
@@ -388,10 +420,11 @@ sjekkliste:
   - Book leiebil på Lyon-Saint Exupéry fra torsdag 10:30 til søndag ca. 12:30, med plass til fem og bagasje
   - Book lunsj i Beaujeu torsdag
   - Book torsdagsmiddag på Le Mont Brouilly, eller avtal grill med Yvan
+  - Book Odessa Comptoir, fredag 19:30, fem personer
   - Book Daniel et Denise Saint-Jean, fredag 13:00, fem personer (lunsj 12:00–14:00, så ikke senere)
   - Book mâchon på Bouchon Palais Grillet, lørdag 09:00, fem personer
-  - Book Café Comptoir Abel, lørdag 12:30, fem personer
-  - Book Têtedoie, lørdag 20:00, fem personer
+  - Book Astral, lørdag 13:00, fem personer, og be om den private vinkjelleren
+  - Book La Planche à Partager, lørdag 19:30, fem personer
   - Kjøp billetter til Musée des Confluences på nett
   - Last ned Uber og TCL-appen
   - Pakk vinbeskyttere til flaskene i innsjekket bagasje
@@ -499,7 +532,7 @@ moro:
   - tittel: Gourmetklubbens blindtest
     tekst: "Kjøp fem cru-flasker på Le Comptoir Beaujolais torsdag. Blindsmak på vingården om kvelden: hver gjetter landsby og pris, og taperen bærer vinkassa resten av turen."
   - tittel: Quenelle-kåringen
-    tekst: "Alle gir karakter 1–6 på hver bouchon-rett gjennom helga. Vinneren kåres over middagen på Têtedoie."
+    tekst: "Alle gir karakter 1–6 på hver bouchon-rett gjennom helga. Vinneren kåres over middagen på La Planche à Partager lørdag."
   - tittel: Pétanque i parken
     tekst: "Kjøp et sett kuler og spill på grusen langs Saône. Taperlaget spanderer pastis."
     sted: Quai Saint-Antoine Lyon
@@ -568,7 +601,7 @@ ipa:
     - navn: Ninkasi Guillotière
       pos: [45.75628, 4.8411]
       type: Bryggeri · Guillotière
-      tekst: "Lyons eget bryggeri. Husets IPA-er og sesongøl. Allerede i programmet fredag kveld. (Gerland er stengt for oppussing til 2028.)"
+      tekst: "Lyons eget bryggeri. Husets IPA-er og sesongøl. Alternativ til fredagsmiddagen. (Gerland er stengt for oppussing til 2028.)"
       apent: "Alle dager 08:00–01:00, mat 11:00–23:00"
       adresse: 2 place Antonin Jutard, 69003 Lyon
       sok: Ninkasi Guillotière Lyon
@@ -795,7 +828,7 @@ ma_drikke:
     tekst: Lys og frisk gamay-rosé. Godt på en terrasse i septembersola.
   - navn: Chartreuse
     type: Urtelikør · Alpene
-    tekst: "Grønn (55 %) eller gul (40 %), laget av munker i fjellene sørøst for Lyon etter en hemmelig oppskrift med 130 urter. Klassisk digestif etter Têtedoie."
+    tekst: "Grønn (55 %) eller gul (40 %), laget av munker i fjellene sørøst for Lyon etter en hemmelig oppskrift med 130 urter. Klassisk digestif etter en lang middag."
   - navn: Ninkasi IPA
     type: Øl · Lyon
     tekst: Lyons egen IPA. Ta en på Ninkasi Guillotière, og sjekk ut IPA-guiden for resten.
@@ -1059,7 +1092,7 @@ takbarer:
     - navn: Rooftop Têtedoie og Le Phosphore
       pos: [45.75908, 4.82334]
       type: Takterrasse · Fourvière
-      tekst: "Têtedoies takterrasse er åpen april til september, så vi rekker den akkurat. Utsikt over Saône og hele byen, og det er samme hus som middagen lørdag. Er taket stengt, er vinbaren Le Phosphore med terrasse i etasjen under."
+      tekst: "Têtedoies takterrasse er åpen april til september, så vi rekker den akkurat. Utsikt over Saône og hele byen, og Têtedoie-restauranten ligger i samme hus. Er taket stengt, er vinbaren Le Phosphore med terrasse i etasjen under."
       apent: "Tirsdag–søndag 12:00–16:00 og 19:00–00:00. Book gjerne."
       adresse: 4 rue du Professeur Pierre Marion, 69005 Lyon
       sok: Rooftop Tetedoie Lyon
