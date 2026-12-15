@@ -24,6 +24,12 @@ Kartet (OpenStreetMap) viser automatisk alle steder i `innhold.yml` som har en a
 - Ekstra punkter som ikke står andre steder (som flyplassen) legges under `kart:` → `ekstra:`.
 - Står det «Fant ikke på kartet: …» under kartet, mangler stedet en adresse som lar seg finne. Legg til `pos:`.
 
+## Nedtelling, parlør og cru-guide
+
+- **Nedtellingen** øverst styres av `tur:` → `avreise:` og `hjemkomst:` (norsk tid). Under turen viser den «Dag 1 av 4» osv., og etter hjemkomst forsvinner den.
+- **Parløren** ligger under `parlor:`. Hver gruppe har en liste `fraser:` med `fransk`, `uttale` og `norsk`. Gruppa med `ordbok: true` er menyordboka.
+- **Cru-guiden** ligger under `cru:`. Hver cru har `kropp:` 1–3 (lett, middels, fyldig), og `besok:` gir merket «Vi er der». Alle cruene har `pos:` og vises i kartlaget «Cru-landsbyer».
+
 ## Filene
 
 | Fil | Hva |

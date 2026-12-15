@@ -16,8 +16,13 @@
 
 tur:
   tittel: Lyon & Beaujolais
-  # Startdato brukes til nedtellingen (år-måned-dag)
+  # Første dag på turen (år-måned-dag). Åpner riktig dag i programmet under turen.
   start: 2027-09-23
+  # Nedtellingen øverst på siden teller ned til avreise (norsk tid, +02:00 er sommertid).
+  # Etter avreise viser den «Dag 1 av 4» osv. til vi lander hjemme.
+  avreise: "2027-09-23T07:00:00+02:00"
+  hjemkomst: "2027-09-26T17:10:00+02:00"
+  nedtelling: "Avgang fra Gardermoen torsdag 23. september kl. 07:00 · DY 1454"
   datoer: 23.–26. september 2027
   # «Ta meg hjem»-knappen gir veibeskrivelse hit (til fots)
   hjem: 4 Rue de la Loge 69005 Lyon
@@ -399,13 +404,195 @@ praktisk:
   - { etikett: Vær i slutten av september, tittel: "13–23 °C", tekst: "Som regel tørt og mildt, kjølig om kvelden. Ta med en lett jakke og gode sko til brosteinen." }
   - { etikett: Måltider, tittel: Franske tider, tekst: "Lunsj 12–14, middag fra 19:30. Kjøkken stenger ofte mellom 14 og 19." }
 
-fraser:
-  - { norsk: "Vi har bestilt bord til fem", fransk: Nous avons réservé pour cinq }
-  - { norsk: "En flaske av husets rødvin", fransk: "Un pot de rouge, s'il vous plaît" }
-  - { norsk: "Hva anbefaler du?", fransk: "Qu'est-ce que vous nous conseillez ?" }
-  - { norsk: "En stor øl fra fat / en IPA", fransk: "Une pinte / une IPA, s'il vous plaît" }
-  - { norsk: "Regningen, takk", fransk: "L'addition, s'il vous plaît" }
-  - { norsk: "Skål!", fransk: "Santé !" }
+# ─── FRANSK PARLØR ───────────────────────────────────────────
+# Hver frase har fransk, uttale (omtrentlig, på norsk) og norsk.
+# Under «Menyordbok» trengs bare fransk og norsk.
+parlor:
+  ingress: "Fraser for bordet, vinkjelleren og baren, pluss en ordbok for menyen så ingen bestiller kalvehode ved et uhell. Uttalen er omtrentlig og skrevet slik en nordmann ville lest den. Søk etter et ord du ser på menyen."
+  grupper:
+    - tittel: Ved bordet
+      fraser:
+        - { fransk: "Bonjour, nous avons réservé pour cinq, au nom de …", uttale: "bonsjur, nuz avong resservé pur sænk, o nong dø …", norsk: "Hei, vi har bestilt bord til fem, i navnet …" }
+        - { fransk: "Vous avez une table pour cinq ?", uttale: "vuz avé yn tabl pur sænk?", norsk: "Har dere et bord til fem?" }
+        - { fransk: "On peut s'asseoir en terrasse ?", uttale: "ong pø sasswar ang terass?", norsk: "Kan vi sitte ute?" }
+        - { fransk: "Qu'est-ce que vous nous conseillez ?", uttale: "kesskø vu nu kongsejé?", norsk: "Hva anbefaler du?" }
+        - { fransk: "C'est quoi, le plat du jour ?", uttale: "sé kwa, lø pla dy sjur?", norsk: "Hva er dagens rett?" }
+        - { fransk: "On va tous prendre le menu, s'il vous plaît.", uttale: "ong va tuss prangdr lø møny, sil vu plé", norsk: "Vi tar alle menyen (fast meny med flere retter)." }
+        - { fransk: "Encore du pain, s'il vous plaît.", uttale: "angkår dy pæng, sil vu plé", norsk: "Mer brød, takk." }
+        - { fransk: "C'était délicieux !", uttale: "setté delissjø!", norsk: "Det var nydelig!" }
+        - { fransk: "L'addition, s'il vous plaît.", uttale: "ladissjong, sil vu plé", norsk: "Regningen, takk." }
+        - { fransk: "On paie tout ensemble.", uttale: "ong pé tut angsangbl", norsk: "Vi betaler alt samlet. Å splitte regningen på fem kort er ikke populært i Frankrike." }
+
+    - tittel: Vin og øl
+      fraser:
+        - { fransk: "Un pot de rouge, s'il vous plaît.", uttale: "æng po dø rusj, sil vu plé", norsk: "En pot med husets rødvin (46 cl), takk." }
+        - { fransk: "Qu'est-ce que vous avez en cru du Beaujolais ?", uttale: "kesskø vuz avé ang kry dy bosjolé?", norsk: "Hvilke Beaujolais-cruer har dere?" }
+        - { fransk: "Une bouteille de Morgon, s'il vous plaît.", uttale: "yn butej dø mårgong, sil vu plé", norsk: "En flaske Morgon, takk." }
+        - { fransk: "Un verre de blanc sec.", uttale: "æng vær dø blang sekk", norsk: "Et glass tørr hvitvin." }
+        - { fransk: "Vous avez des vins nature ?", uttale: "vuz avé de væng natyr?", norsk: "Har dere naturvin?" }
+        - { fransk: "Un peu plus frais, s'il vous plaît.", uttale: "æng pø ply fré, sil vu plé", norsk: "Litt kaldere, takk. Fin beskjed hvis rødvinen er for varm." }
+        - { fransk: "Une pinte d'IPA, s'il vous plaît.", uttale: "yn pænt di-pe-a, sil vu plé", norsk: "En halvliter IPA, takk." }
+        - { fransk: "Un demi / une pression", uttale: "æng dømi / yn pressjong", norsk: "Et glass fatøl. Obs: un demi er bare 25 cl." }
+        - { fransk: "Vous avez des bières artisanales ?", uttale: "vuz avé de bjær artisanal?", norsk: "Har dere håndverksøl?" }
+        - { fransk: "On peut emporter la bouteille ?", uttale: "ong pø angpårté la butej?", norsk: "Kan vi ta med resten av flaska?" }
+        - { fransk: "Santé ! / À la vôtre !", uttale: "sangté! / a la våtr!", norsk: "Skål!" }
+
+    - tittel: På vingården
+      fraser:
+        - { fransk: "Bonjour, on peut faire une dégustation ?", uttale: "bonsjur, ong pø fær yn degystassjong?", norsk: "Hei, kan vi få smake vinene?" }
+        - { fransk: "On aimerait goûter vos crus.", uttale: "ong emmré guté vo kry", norsk: "Vi vil gjerne smake cruene deres." }
+        - { fransk: "Je conduis. Où est le crachoir ?", uttale: "sjø kongdyi. u é lø krasjwar?", norsk: "Jeg kjører. Hvor er spyttebøtta?" }
+        - { fransk: "C'est quel millésime ?", uttale: "sé kell milesim?", norsk: "Hvilken årgang er det?" }
+        - { fransk: "Ça se garde combien de temps ?", uttale: "sa sø gard kongbjæng dø tang?", norsk: "Hvor lenge kan den lagres?" }
+        - { fransk: "Vieilles vignes / élevé en fût", uttale: "vjej vinj / elløvé ang fy", norsk: "Gamle vinstokker / lagret på eikefat. Ord du ser på etiketten." }
+        - { fransk: "On en prend six bouteilles.", uttale: "ong ang prang si butej", norsk: "Vi tar seks flasker." }
+        - { fransk: "Vous pouvez faire un carton ?", uttale: "vu puvé fær æng kartong?", norsk: "Kan dere pakke det i en kasse?" }
+
+    - tittel: Stekegrad og spesialønsker
+      fraser:
+        - { fransk: "Bleu", uttale: "blø", norsk: "Nesten rå, bare brunet utenpå." }
+        - { fransk: "Saignant", uttale: "senjang", norsk: "Rød i midten. Det franske standardvalget." }
+        - { fransk: "À point", uttale: "a pwæng", norsk: "Rosa i midten, omtrent medium." }
+        - { fransk: "Bien cuit", uttale: "bjæng kyi", norsk: "Gjennomstekt. Kokken blir lei seg." }
+        - { fransk: "Je suis allergique aux noix / aux fruits de mer.", uttale: "sjø syi allærsjikk o nwa / o fryi dø mær", norsk: "Jeg er allergisk mot nøtter / skalldyr." }
+        - { fransk: "Sans …, s'il vous plaît.", uttale: "sang …, sil vu plé", norsk: "Uten …, takk." }
+
+    - tittel: Menyordbok
+      ordbok: true
+      fraser:
+        - { fransk: "Andouillette", norsk: "Grillet pølse av griseinnmat (tarm og mage). Kraftig lukt og smak, ofte med sennepssaus. Står det «AAAAA» på menyen, er den godkjent av andouillette-entusiastenes forening." }
+        - { fransk: "Tablier de sapeur", norsk: "Marinert, panert og stekt vom. Se Leksikon." }
+        - { fransk: "Gras-double", norsk: "Vom stekt med løk og persille." }
+        - { fransk: "Tête de veau", norsk: "Kalvehode, kokt og servert med saus gribiche." }
+        - { fransk: "Ris de veau", norsk: "Kalvebrissel. Mild og kremet, en delikatesse." }
+        - { fransk: "Rognons", norsk: "Nyrer, ofte i sennepssaus." }
+        - { fransk: "Cervelle", norsk: "Hjerne. Men cervelle de canut er en urteost!" }
+        - { fransk: "Pied de cochon", norsk: "Griselabb, gjerne panert og stekt." }
+        - { fransk: "Boudin noir", norsk: "Blodpølse, ofte servert med eple." }
+        - { fransk: "Gâteau de foies", norsk: "Flan av kyllinglever, gjerne med tomatsaus." }
+        - { fransk: "Saucisson chaud / pistaché", norsk: "Varm kokt pølse / pølse med pistasjnøtter, ofte med poteter i vinaigrette." }
+        - { fransk: "Os à moelle", norsk: "Margbein. Skrap ut margen og smør på brød." }
+        - { fransk: "Onglet / bavette / entrecôte", norsk: "Biffstykker: mellomgulvsbiff (mør og smakfull) / flankestek / entrecôte." }
+        - { fransk: "Volaille de Bresse", norsk: "Kylling fra Bresse, Frankrikes mest berømte (med blå føtter)." }
+        - { fransk: "Grenouilles", norsk: "Froskelår, ofte i hvitløk og persille." }
+        - { fransk: "Escargots", norsk: "Snegler i hvitløkssmør." }
+        - { fransk: "Œuf en meurette", norsk: "Posjert egg i rødvinssaus med bacon." }
+        - { fransk: "Salade lyonnaise", norsk: "Friséesalat med bacon, krutonger og posjert egg." }
+        - { fransk: "Gratin dauphinois", norsk: "Fløtegratinerte poteter." }
+        - { fransk: "Saint-Marcellin", norsk: "Liten, myk og rennende kumelkost fra regionen." }
+        - { fransk: "Fromage blanc", norsk: "Kvarg-aktig ost, til dessert med sukker eller som cervelle de canut." }
+        - { fransk: "Île flottante", norsk: "Pisket eggehvite som flyter på vaniljesaus." }
+        - { fransk: "Fait maison", norsk: "Hjemmelaget." }
+        - { fransk: "Au choix", norsk: "Valgfritt (du velger ett av alternativene)." }
+        - { fransk: "Formule / menu", norsk: "Fast meny med to eller tre retter til fast pris. Billigere enn à la carte." }
+
+# ─── CRU-GUIDE ──────────────────────────────────────────────
+# De ti Beaujolais-cruene fra nord mot sør.
+# kropp: 1 = lett, 2 = middels, 3 = fyldig. besok: vises som «Vi er der».
+cru:
+  ingress: "Alle cruene er 100 % gamay, men smaker forskjellig etter jordsmonn og høyde. På etiketten står navnet på cruen, sjelden ordet «Beaujolais». Server dem gjerne lett avkjølt, rundt 14–16 °C. Vi bor ved foten av Mont Brouilly, så de to sørligste er hjemmebane."
+  crus:
+    - navn: Saint-Amour
+      landsby: Saint-Amour-Bellevue
+      pos: [46.24526, 4.74296]
+      sok: Saint-Amour-Bellevue
+      kropp: 2
+      smak: "Myk og sjarmerende, med røde bær, fersken og litt krydder."
+      jord: "Granitt, skifer og leire"
+      lagring: 2–5 år
+      passer: "Charcuterie og saucisson."
+      fakta: "Nordligste cru. Navnet gjør den til en klassiker på Valentinsdagen."
+    - navn: Juliénas
+      landsby: Juliénas
+      pos: [46.23473, 4.71147]
+      sok: Juliénas 69840
+      kropp: 2
+      smak: "Saftig og fyldig, med kirsebær, bringebær, peon og krydder. Litt mer tannin enn naboene."
+      jord: "Granitt og skifer"
+      lagring: 3–6 år
+      passer: "Coq au vin og fjærkre."
+      fakta: "Ifølge legenden oppkalt etter Julius Cæsar."
+    - navn: Chénas
+      landsby: Chénas
+      pos: [46.21193, 4.71901]
+      sok: Chénas 69840
+      kropp: 3
+      smak: "Blomstrete (peon og rose) med skogbunn og krydder. Blir rundere med noen år."
+      jord: "Granitt"
+      lagring: 4–8 år
+      passer: "Andebryst og vilt."
+      fakta: "Minste cru. Navnet kommer fra eikeskogene (chênes) som en gang dekket åsene."
+    - navn: Moulin-à-Vent
+      landsby: Romanèche-Thorins og Chénas
+      pos: [46.20262, 4.727]
+      sok: Moulin à Vent Romanèche-Thorins
+      kropp: 3
+      smak: "«Kongen av Beaujolais». Kraftig og strukturert med mørke bær, krydder og mineralitet. Med noen år på flaske minner den om burgunder."
+      jord: "Rosa granitt med mangan"
+      lagring: 5–10 år eller mer
+      passer: "Entrecôte, okse og modne oster."
+      fakta: "Oppkalt etter en flere hundre år gammel vindmølle, ikke en landsby."
+    - navn: Fleurie
+      landsby: Fleurie
+      pos: [46.19203, 4.69812]
+      sok: Fleurie 69820
+      kropp: 1
+      smak: "«Dronningen». Silkemyk og parfymert, med fioler, iris og røde bær."
+      jord: "Rosa granitt"
+      lagring: 2–6 år
+      passer: "Quenelle, kylling og laks."
+      fakta: "Kapellet La Madone på toppen over landsbyen har en av de fineste utsiktene i Beaujolais."
+    - navn: Chiroubles
+      landsby: Chiroubles
+      pos: [46.18074, 4.66536]
+      sok: Chiroubles 69115
+      kropp: 1
+      smak: "Den letteste og friskeste. Syrlig og blomstrete. Perfekt lunsjvin, gjerne godt avkjølt."
+      jord: "Granitt i høyden, opp mot 450 moh."
+      lagring: 1–3 år
+      passer: "Salade lyonnaise og charcuterie."
+      fakta: "Høyest beliggende cru."
+    - navn: Morgon
+      landsby: Villié-Morgon
+      pos: [46.16124, 4.68127]
+      sok: Villié-Morgon 69910
+      kropp: 3
+      smak: "Kjøttfull og jordaktig med moden kirsebær og plomme. De mest konsentrerte kommer fra åsen Côte du Py. Med alderen sier lokalfolk at vinen «morgonnerer» og får et preg av kirsebær og kirsch."
+      jord: "«Roche pourrie», forvitret skifer"
+      lagring: 5–10 år
+      passer: "Andouillette, tablier de sapeur og okse."
+      fakta: "Hjemmet til naturvin-pionerene Marcel Lapierre og Jean Foillard."
+    - navn: Régnié
+      landsby: Régnié-Durette
+      pos: [46.13832, 4.64136]
+      sok: Régnié-Durette 69430
+      kropp: 2
+      smak: "Saftig og fruktig med bringebær, rips og litt pepper."
+      jord: "Granitt og sand"
+      lagring: 2–5 år
+      passer: "Saucisson brioché og lyse kjøttretter."
+      fakta: "Yngste cru (1988), og nabolandsbyen rett nord for Quincié."
+    - navn: Côte de Brouilly
+      landsby: Mont Brouilly (Odenas, Saint-Lager, Cercié og Quincié)
+      pos: [46.10737, 4.65485]
+      sok: Mont Brouilly
+      kropp: 2
+      smak: "Fra skråningene på den gamle vulkanen Mont Brouilly. Mer konsentrert og mineralsk enn Brouilly, med blåbær, solbær og et snev av grafitt."
+      jord: "Blå vulkansk stein (dioritt)"
+      lagring: 3–7 år
+      passer: "Grillet kjøtt og pot-au-feu."
+      besok: "Torsdag: vi bor på skråningen i Quincié. Bestill den til middag på Le Mont Brouilly."
+    - navn: Brouilly
+      landsby: Odenas, Saint-Lager og nabolandsbyene
+      pos: [46.08876, 4.64593]
+      sok: Odenas 69460
+      kropp: 1
+      smak: "Største og sørligste cru. Fruktig, saftig og lettdrikkelig, med rips, bringebær og plomme."
+      jord: "Granitt og sand rundt foten av Mont Brouilly"
+      lagring: 1–4 år
+      passer: "Alt på bouchon-menyen. Den klassiske vinen i en pot."
+      besok: "Fredag 09:20: smaking i kjelleren på Château des Ravatys i Saint-Lager."
+  tips: "Torsdag på Le Comptoir Beaujolais i Beaujeu (over 40 viner fra 15 domener) kan vi smake flere cruer side om side. Be om en Fleurie, en Morgon og en Moulin-à-Vent etter hverandre, så kjenner dere forskjellen på lett, kjøttfull og kraftig."
 
 retter:
   - { navn: Quenelle de brochet, tekst: Luftig gjeddefarse bakt i krepsesaus (sauce Nantua). Lyons signaturrett. }

@@ -29,7 +29,7 @@
       (d.ipa && d.ipa.steder) || [], d.barer || [], (d.speakeasy && d.speakeasy.steder) || [], (d.takbarer && d.takbarer.steder) || [],
       grupper(d.livemusikk), (d.gems && d.gems.steder) || [], grupper(d.hemmelig),
       [].concat.apply([], (d.gutta || []).map(function (g) { return g.steder || []; })),
-      (d.sport && d.sport.steder) || [], (d.vidar && d.vidar.steder) || []).filter(function (s) { return s && s.navn; });
+      (d.sport && d.sport.steder) || [], (d.vidar && d.vidar.steder) || [], cruSteder(d)).filter(function (s) { return s && s.navn; });
   }
 
   function render(d) {
@@ -40,13 +40,7 @@
       document.querySelectorAll('[data-hjem]').forEach(function (a) { a.href = dir(d.tur.hjem); });
     }
     document.querySelectorAll('[data-f]').forEach(function (el) { el.textContent = get(d, el.dataset.f) || ''; });
-    if (d.tur && d.tur.start) {
-      var start = new Date(d.tur.start), now = new Date();
-      start.setHours(0, 0, 0, 0); now.setHours(0, 0, 0, 0);
-      var dager = Math.round((start - now) / 86400000);
-      var nedtelling = dager > 1 ? 'om ' + dager + ' dager' : dager === 1 ? 'i morgen!' : dager > -4 ? 'nå!' : '';
-      if (nedtelling) document.querySelector('[data-f="tur.undertittel"]').textContent += ' · ' + nedtelling;
-    }
+    nedtelling(d.tur || {});
     var t = (d.tur && d.tur.tittel) || '';
     $('tittel').innerHTML = esc(t).replace('&amp;', '<em>&amp;</em>');
 
@@ -184,8 +178,10 @@
 
     $('praktiskgrid').innerHTML = (d.praktisk || []).map(function (p) {
       return '<div class="card"><span class="kind">' + esc(p.etikett) + '</span>' + (p.stor ? '<span class="big mono">' + esc(p.stor) + '</span>' : '<h3>' + esc(p.tittel) + '</h3>') + '<p>' + esc(p.tekst) + '</p></div>';
-    }).join('') + (d.fraser ? '<div class="card" style="grid-column:1/-1"><span class="kind">Fransk for gourmeter</span><h3>Fraser som hjelper</h3><div class="phr">' +
-      d.fraser.map(function (f) { return '<div><span>' + esc(f.norsk) + '</span><i>' + esc(f.fransk) + '</i></div>'; }).join('') + '</div></div>' : '');
+    }).join('');
+
+    parlor(d.parlor);
+    cruGuide(d.cru);
 
     var saved = {};
     try { saved = JSON.parse(localStorage.getItem('gk-lyon-todo') || '{}'); } catch (e) {}
@@ -208,7 +204,7 @@
     document.querySelectorAll('details.sek').forEach(function (det) {
       var n = det.querySelectorAll('.card .mapbtn.primary').length;
       var dager = det.querySelectorAll('.day').length;
-      det.querySelector('.sek-antall').textContent = dager ? dager + ' dager' : n ? n + ' steder' : '';
+      det.querySelector('.sek-antall').textContent = det.dataset.antall || (dager ? dager + ' dager' : n ? n + ' steder' : '');
       var lukk = det.querySelector('.sek-lukk');
       if (lukk) lukk.addEventListener('click', function () {
         det.open = false;
@@ -266,6 +262,102 @@
   }
 
 
+  // ─── Nedtelling til avreise (øverst på forsiden) ───────────────────
+  var nedtellingTimer;
+  function nedtelling(tur) {
+    var el = document.getElementById('nedtelling');
+    if (!el || !tur.avreise) return;
+    var t0 = new Date(tur.avreise).getTime();
+    var t1 = tur.hjemkomst ? new Date(tur.hjemkomst).getTime() : t0 + 4 * 86400000;
+    if (isNaN(t0)) return;
+    var antDager = Math.max(1, Math.round((t1 - t0) / 86400000) + 1);
+    var to = function (n) { return (n < 10 ? '0' : '') + n; };
+    var boks = function (n, ord) { return '<div><b>' + n + '</b><span>' + ord + '</span></div>'; };
+    var tikk = function () {
+      var nå = Date.now(), ms = t0 - nå;
+      if (ms > 0) {
+        var sek = Math.floor(ms / 1000), dg = Math.floor(sek / 86400), t = Math.floor(sek % 86400 / 3600),
+          m = Math.floor(sek % 3600 / 60), s = sek % 60;
+        el.innerHTML = '<span class="ned-tittel">' + (dg === 0 ? 'Vi drar i dag!' : 'Nedtelling til Lyon') + '</span>' +
+          '<div class="ned-tall">' + boks(dg, dg === 1 ? 'dag' : 'dager') + boks(to(t), t === 1 ? 'time' : 'timer') + boks(to(m), 'min') + boks(to(s), 'sek') + '</div>' +
+          (tur.nedtelling ? '<span class="ned-under">' + esc(tur.nedtelling) + '</span>' : '');
+      } else if (nå < t1) {
+        var d0 = new Date(t0); d0.setHours(0, 0, 0, 0);
+        var dagNr = Math.min(antDager, Math.floor((nå - d0.getTime()) / 86400000) + 1);
+        el.innerHTML = '<span class="ned-tittel">Vi er på tur!</span><div class="ned-tall"><div><b>Dag ' + dagNr + '</b><span>av ' + antDager + '</span></div></div>';
+        clearInterval(nedtellingTimer); nedtellingTimer = null;
+      } else { el.hidden = true; clearInterval(nedtellingTimer); return; }
+      el.hidden = false;
+    };
+    tikk();
+    clearInterval(nedtellingTimer);
+    if (t0 > Date.now()) nedtellingTimer = setInterval(tikk, 1000);
+  }
+
+  // ─── Fransk parlør med søk ───────────────────────────────────────
+  function parlor(p) {
+    var liste = document.getElementById('parlor-liste');
+    if (!liste) return;
+    if (!p) { document.getElementById('parlor').hidden = true; return; }
+    document.getElementById('parlor-ingress').textContent = p.ingress || '';
+    liste.innerHTML = (p.grupper || []).map(function (g) {
+      return '<div class="card parlor-gruppe' + (g.ordbok ? ' ordbok' : '') + '"><h3>' + esc(g.tittel) + '</h3>' + (g.fraser || []).map(function (f) {
+        var søk = [f.fransk, f.uttale, f.norsk].join(' ').toLowerCase();
+        return '<div class="parlor-rad" data-sok="' + esc(søk) + '"><i lang="fr">' + esc(f.fransk) + '</i>' +
+          (f.uttale ? '<small>' + esc(f.uttale) + '</small>' : '') + '<span>' + esc(f.norsk) + '</span></div>';
+      }).join('') + '</div>';
+    }).join('');
+    var ant = (p.grupper || []).reduce(function (a, g) { return a + (g.fraser || []).length; }, 0);
+    document.querySelector('#parlor details').dataset.antall = ant + ' ord og fraser';
+    var felt = document.getElementById('parlor-sok'), ingen = document.getElementById('parlor-ingen');
+    // Søk uten aksenter: «paté» finner «pate» og omvendt.
+    var vask = function (t) { return String(t).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, ''); };
+    liste.querySelectorAll('.parlor-rad').forEach(function (r) { r.dataset.sok = vask(r.dataset.sok); });
+    felt.oninput = function () {
+      var q = vask(felt.value.trim()), treff = 0;
+      liste.querySelectorAll('.parlor-gruppe').forEach(function (g) {
+        var n = 0;
+        g.querySelectorAll('.parlor-rad').forEach(function (r) { var vis = !q || r.dataset.sok.indexOf(q) >= 0; r.hidden = !vis; if (vis) n++; });
+        g.hidden = !n; treff += n;
+      });
+      ingen.hidden = !!treff;
+    };
+  }
+
+  // ─── Cru-guide ───────────────────────────────────────────────────
+  var KROPP = ['', 'Lett', 'Middels', 'Fyldig'];
+  function cruSteder(d) {
+    return ((d.cru && d.cru.crus) || []).map(function (c) {
+      return { navn: c.navn, type: 'Beaujolais-cru · ' + (KROPP[c.kropp] || '') + (c.landsby ? ' · ' + c.landsby : ''), 'når': c.besok, pos: c.pos, sok: c.sok || c.landsby || c.navn };
+    });
+  }
+  function cruGuide(c) {
+    var liste = document.getElementById('cru-liste');
+    if (!liste) return;
+    if (!c) { document.getElementById('cru').hidden = true; return; }
+    document.getElementById('cru-ingress').textContent = c.ingress || '';
+    document.getElementById('cru-tips').textContent = c.tips || '';
+    document.querySelector('#cru details').dataset.antall = (c.crus || []).length + ' cruer';
+    liste.innerHTML = (c.crus || []).map(function (x, i) {
+      var k = Math.max(0, Math.min(3, +x.kropp || 0));
+      var prikker = [1, 2, 3].map(function (n) { return '<i' + (n <= k ? ' class="på"' : '') + '></i>'; }).join('');
+      var q = x.sok || x.landsby || x.navn;
+      return '<article class="card cru-kort' + (x.besok ? ' besok' : '') + '">' +
+        '<div class="cru-topp"><span class="cru-nr mono">' + (i + 1) + '</span><span class="kind">' + esc(x.landsby || '') + '</span></div>' +
+        '<h3>' + esc(x.navn) + (x.besok ? ' <span class="chip cru-vi">Vi er der</span>' : '') + '</h3>' +
+        '<div class="cru-kropp" title="Kropp"><span class="prikker">' + prikker + '</span>' + esc(KROPP[k] || '') + '</div>' +
+        '<p>' + esc(x.smak || '') + '</p>' +
+        '<dl class="cru-fakta">' +
+        (x.jord ? '<dt>Jord</dt><dd>' + esc(x.jord) + '</dd>' : '') +
+        (x.lagring ? '<dt>Lagring</dt><dd>' + esc(x.lagring) + '</dd>' : '') +
+        (x.passer ? '<dt>Passer til</dt><dd>' + esc(x.passer) + '</dd>' : '') + '</dl>' +
+        (x.besok ? '<div class="order"><b>Vi besøker:</b> ' + esc(x.besok) + '</div>' : '') +
+        (x.fakta ? '<p class="cru-visste">' + esc(x.fakta) + '</p>' : '') +
+        '<div class="mapbtns"><a class="mapbtn" href="' + dir(q) + '" target="_blank" rel="noopener">' + navIkon + 'Veibeskrivelse</a></div>' +
+        '</article>';
+    }).join('');
+  }
+
   // ─── Interaktivt kart (Leaflet + OpenStreetMap) ───────────────────
   // Steder med pos: [lat, lng] i innhold.yml brukes direkte. Andre slås opp
   // på adressen hos den franske adressetjenesten og huskes i nettleseren.
@@ -277,6 +369,7 @@
     { k: 'bensin', navn: 'Bensin', farge: '#5b5b5b', på: true },
     { k: 'mat', navn: 'Restauranter', farge: '#7a1f3d', på: true },
     { k: 'ipa', navn: 'IPA', farge: '#a66a12', på: true },
+    { k: 'cru', navn: 'Cru-landsbyer', farge: '#5b1430', på: true },
     { k: 'bar', navn: 'Barer', farge: '#b5452f', på: true },
     { k: 'speakeasy', navn: 'Skjulte barer', farge: '#4a2f5c', på: false },
     { k: 'tak', navn: 'Takbarer', farge: '#2f6f8f', på: false },
@@ -290,7 +383,7 @@
   ];
   var UTSNITT = {
     lyon: [[45.748, 4.815], [45.782, 4.862]],
-    beaujolais: [[46.07, 4.55], [46.2, 4.72]]
+    beaujolais: [[46.07, 4.55], [46.25, 4.76]]
   };
   var GEO_NØKKEL = 'gk-lyon-geo-v1';
 
@@ -317,6 +410,7 @@
     legg(d.parkering && d.parkering.steder, 'parkering');
     legg(d.steder, 'mat');
     legg(d.ipa && d.ipa.steder, 'ipa');
+    legg(cruSteder(d), 'cru');
     legg(d.barer, 'bar');
     legg(d.speakeasy && d.speakeasy.steder, 'speakeasy');
     legg(d.takbarer && d.takbarer.steder, 'tak');
@@ -355,11 +449,13 @@
       var fly = x.kat[0] === 'reise';
       var park = x.kat[0] === 'parkering';
       var frokost = x.kat[0] === 'frokost';
+      var cru = x.kat[0] === 'cru';
       var inn = hjem ? '<svg viewBox="0 0 24 24"><path d="M4 11l8-6 8 6v8h-5v-5H9v5H4z"/></svg>' :
         fly ? '<svg viewBox="0 0 24 24"><path d="M21 15v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V8l-8 5v2l8-2.5V18l-2 1.5V21l3.5-1 3.5 1v-1.5L13 18v-5.5z"/></svg>' :
         park ? '<b class="nal-p">P</b>' :
+        cru ? '<svg viewBox="0 0 24 24"><path d="M12 2c1 1.5 2.5 2 4 2-1 1-2.5 1.5-4 1z"/><circle cx="8.5" cy="8.5" r="2.6"/><circle cx="14.5" cy="8.5" r="2.6"/><circle cx="11.5" cy="12.5" r="2.6"/><circle cx="6.5" cy="12.5" r="2.4"/><circle cx="16.5" cy="12.5" r="2.4"/><circle cx="9" cy="16.5" r="2.4"/><circle cx="14" cy="16.5" r="2.4"/><circle cx="11.5" cy="20" r="2.2"/></svg>' :
         frokost ? '<svg viewBox="0 0 24 24"><path d="M4 8h13v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5zM17 9h1.5a2.5 2.5 0 0 1 0 5H17v-2h1.5a.5.5 0 0 0 0-1H17zM3 20h15v1.5H3z"/></svg>' : '';
-      var str = hjem || fly ? 34 : park || frokost ? 28 : 22;
+      var str = hjem || fly ? 34 : park || frokost || cru ? 28 : 22;
       return L.divIcon({
         className: 'nal' + (hjem || fly ? ' stor' : ''),
         html: '<span style="--c:' + k.farge + '">' + inn + '</span>',

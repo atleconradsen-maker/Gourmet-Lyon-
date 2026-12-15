@@ -347,3 +347,54 @@ footer{margin-top:40px}
 .kart-rute li{display:flex;gap:10px;align-items:flex-start;font-size:.92rem}
 .kart-rute li b{flex:none;display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:#7a1f3d;color:#fff;font-size:.8rem}
 .kart-rute time{font-family:var(--f-mono);color:var(--muted);font-size:.82rem}
+
+/* ─── Nedtelling til avreise ─── */
+.nedtelling{display:grid;justify-items:center;gap:10px;text-align:center;color:#f3e7cf;margin-bottom:20px}
+.nedtelling[hidden]{display:none}
+.ned-tittel{font-size:.78rem;letter-spacing:.18em;text-transform:uppercase;font-weight:600;color:#e8c27a}
+.ned-tall{display:flex;gap:10px;justify-content:center}
+.ned-tall div{display:grid;justify-items:center;min-width:72px;padding:10px 12px 8px;border:1px solid #6b5326;border-radius:12px;background:rgb(255 255 255 / .04)}
+.ned-tall b{font-family:var(--f-display);font-weight:800;font-size:clamp(1.9rem,7vw,2.8rem);line-height:1;font-variant-numeric:tabular-nums;color:#fbfaf8}
+.ned-tall span{font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:#cbb791;margin-top:4px}
+.ned-under{font-size:.85rem;color:#cbb791}
+@media (max-width:420px){.ned-tall{gap:6px}.ned-tall div{min-width:0;flex:1;padding:8px 6px 6px}}
+
+/* ─── Fransk parlør ─── */
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.parlor-sok{display:block;margin-bottom:16px}
+.parlor-sok input{width:100%;font:inherit;font-size:1rem;padding:12px 16px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--ink)}
+.parlor-sok input:focus{outline:2px solid var(--gamay);outline-offset:1px}
+.parlor-ingen{color:var(--muted)}
+.parlor{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:16px;align-items:start}
+.parlor-gruppe{gap:0}
+.parlor-gruppe h3{margin-bottom:6px}
+.parlor-gruppe.ordbok{grid-column:1/-1}
+.parlor-rad{display:grid;gap:2px;padding:10px 0;border-bottom:1px dashed var(--line)}
+.parlor-rad:last-child{border-bottom:0}
+.parlor-rad[hidden],.parlor-gruppe[hidden]{display:none}
+.parlor-rad i{font-style:normal;font-weight:600;color:var(--gamay);font-size:1rem}
+.parlor-rad small{font-family:var(--f-mono);font-size:.78rem;color:var(--muted)}
+.parlor-rad span{font-size:.92rem}
+.ordbok{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));column-gap:28px}
+.ordbok h3{grid-column:1/-1}
+@media (max-width:420px){.parlor{grid-template-columns:1fr}}
+
+/* ─── Cru-guiden ─── */
+.cru-skala{display:flex;align-items:center;gap:10px;font-size:.74rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:12px}
+.cru-skala i{flex:1;height:1px;background:linear-gradient(90deg,var(--line),var(--gamay))}
+.cru-topp{display:flex;align-items:center;gap:10px}
+.cru-nr{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--sunk);font-size:.8rem;color:var(--muted);flex:none}
+.cru-kort.besok{border-color:var(--gamay);box-shadow:0 0 0 1px var(--gamay) inset}
+.cru-kort.besok .cru-nr{background:var(--gamay);color:var(--bg)}
+.chip.cru-vi{background:var(--gamay);color:var(--bg)}
+.cru-kropp{display:flex;align-items:center;gap:8px;font-size:.85rem;font-weight:600;color:var(--gamay)}
+.prikker{display:inline-flex;gap:4px}
+.prikker i{width:10px;height:10px;border-radius:50%;border:1.5px solid var(--gamay)}
+.prikker i.på{background:var(--gamay)}
+.cru-fakta{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;margin:0;font-size:.88rem}
+.cru-fakta dt{color:var(--muted)}
+.cru-fakta dd{margin:0}
+.cru-visste{font-size:.86rem;color:var(--muted);font-style:italic}
+.cru-tips{margin-top:16px;padding:14px 16px;border-radius:12px;background:var(--gold-soft);font-size:.93rem}
+.cru-tips:empty{display:none}
+.cru-fakta dt{font-family:var(--f-body,inherit);font-weight:500}
