@@ -11,7 +11,7 @@ Ligger på GitHub Pages: https://atleconradsen-maker.github.io/Gourmet-Lyon-/rei
 | `index.html` | Forsiden |
 | `reisemal.html`, `barliste.html`, `ipa.html`, `restauranter.html`, `golfliste.html` | Menysidene |
 | `manchester.html`, `york.html`, `san-sebastian.html`, `barolo.html`, `fanabe.html`, `algarve.html`, `st-andrews.html`, `the-open.html`, `doolin-galway.html` | Reisemålene |
-| `onsker.html`, `catskiing.html`, `japan.html` | Ønskereisemål |
+| `bucket-list.html`, `catskiing.html`, `japan.html` | Bucket list (`onsker.html` sender videre dit) |
 | `style.css` | Utseende for alle sider |
 | `site.js` | Landfilter på listene og «Del denne turen»-knappen |
 | `img/` | Bilder, kart og video. Ansikter på fremmede er sladdet. |
@@ -26,3 +26,8 @@ Ligger på GitHub Pages: https://atleconradsen-maker.github.io/Gourmet-Lyon-/rei
 
 Mappen er selvstendig, med relative lenker. Når domenet er kjøpt, kan mappen flyttes til et eget repo
 med GitHub Pages og en `CNAME`-fil med domenenavnet, eller hele mappen legges på Vercel/Netlify som den er.
+
+## Legge til et sted på bucket lista
+
+Åpne `bucket-list.html`, kopier et av kortene (`<a class="dest" ...>...</a>`) og lim det inn under de andre.
+Bytt land, navn og stikkord. Instruksjonene står også som en kommentar rett over kortene i fila.
